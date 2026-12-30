@@ -1,5 +1,6 @@
 // Offline cache for VDM PDF. Bump VERSION whenever index.html changes.
-const VERSION = 'vdmpdf-6';
+const VERSION = 'vdmpdf-8';
+const LIBS = 'vdmpdf-libs'; // fixed versions, kept when the app is updated
 const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const CORE = [
   './',
@@ -12,7 +13,7 @@ const CORE = [
 const CDN_HOSTS = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, u === './' ? { cache: 'reload' } : {})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -25,13 +26,15 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then(async r => {
-      if (r.ok) (await caches.open(VERSION)).put('./', r.clone());
+    const fresh = fetch('./', { cache: 'no-cache' }).then(async r => {
+      if (r.ok) await (await caches.open(VERSION)).put('./', r.clone());
       return r;
-    }).catch(() => caches.match('./')));
+    });
+    e.waitUntil(fresh.catch(() => {}));
+    e.respondWith(caches.open(VERSION).then(c => c.match('./')).then(hit => hit || fresh));
   } else if (CDN_HOSTS.includes(url.hostname) && !url.pathname.endsWith('.ttf')) {
     e.respondWith(caches.match(url.href).then(hit => hit || fetch(url.href, { mode: 'cors', credentials: 'omit' }).then(async r => {
-      if (r.ok) (await caches.open(VERSION)).put(url.href, r.clone());
+      if (r.ok) (await caches.open(LIBS)).put(url.href, r.clone());
       return r;
     })));
   }
