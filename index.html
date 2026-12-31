@@ -246,6 +246,8 @@ dialog.leave{width:min(360px,calc(100vw - 24px))} .leave .dbody{align-items:cent
 .dbody{padding:17px;display:flex;flex-direction:column;gap:14px}
 .dbody p{margin:0;white-space:pre-line}
 .dfoot{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;padding:0 17px 17px}
+.lvs{display:grid;gap:7px} .lvs label{display:flex;gap:11px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer} .lvs label:has(:checked){background:var(--act);border-color:var(--act-line)} .lvs input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--red)} .lvs b,.lvs small{display:block} .lvs small{color:var(--mut);font-size:12.5px} .lvs label:has(:checked) small{color:var(--txt)}
+.rzl{display:grid;gap:6px;max-height:min(230px,30dvh);overflow:auto} .rzl:empty{display:none} .rzl>div{display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;font-size:13.5px} .rzl span{flex:1;min-width:0;overflow-wrap:anywhere} .rzl small{display:block;color:var(--mut)} .rzl b{white-space:nowrap} .rzl .ok{color:#12803c} [data-theme=dark] .rzl .ok{color:#6fdc9a} .rzl button{display:grid;place-items:center;width:32px;height:32px;border-radius:8px} .rzl button:hover{background:var(--hover)}
 .chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .chk input{width:19px;height:19px;accent-color:var(--red);flex:none;margin:1px 0}
 #pad{width:100%;aspect-ratio:2.2;background:#fff;border:1px dashed var(--gold-d);border-radius:9px;touch-action:none;cursor:crosshair}
@@ -756,7 +758,7 @@ const T = {
   q4: ["Chữ đã xóa có mất hẳn khỏi tệp không?","Is deleted text really gone from the file?","删除的文字会从文件中彻底消失吗？"],
   a4: ["Chữ gốc của PDF chỉ được che đi và vẫn có thể bị sao chép ra. Với thông tin mật, khi lưu hãy đánh dấu ô \"Xóa hẳn chữ cũ…\". Các trang đó sẽ thành ảnh.","Original PDF text is only hidden and could still be copied out. For confidential content, tick \"Permanently remove replaced text…\" when saving. Those pages become images.","PDF 原有文字只是被遮盖，仍可能被复制。如涉及机密，保存时请勾选“彻底移除被替换的旧文字…”，这些页面将变为图片。"],
   q5: ["Tệp đã lưu nằm ở đâu?","Where is the saved file?","保存的文件在哪里？"],
-  a5: ["Trong thư mục tải về (Downloads) của trình duyệt, trừ khi bạn đã đổi nơi lưu trong cài đặt trình duyệt.","In your browser's Downloads folder, unless you changed the location in the browser settings.","在浏览器的下载文件夹 (Downloads) 中，除非您在浏览器设置中更改过位置。"],
+  a5: ["Trên máy tính dùng Edge hoặc Chrome, ứng dụng hỏi ổ đĩa và thư mục mỗi lần lưu. Trên trình duyệt không có tính năng này, ví dụ Firefox và Safari, tệp nằm trong thư mục tải về (Downloads).","On a computer with Edge or Chrome the app asks for the drive and folder each time. Browsers without this feature, such as Firefox and Safari, put the file in the Downloads folder.","在电脑上使用 Edge 或 Chrome 时，每次保存都会询问磁盘和文件夹。Firefox、Safari 等不支持此功能的浏览器会将文件放入下载文件夹 (Downloads)。"],
   q6: ["Cài ứng dụng ra màn hình chính thế nào?","How do I install the app?","如何安装到主屏幕？"],
   q7: ["Vì sao phông chữ không tải được?","Why does a font fail to load?","为什么字体无法加载？"],
   a7: ["29 phông thông dụng đã có sẵn trong ứng dụng, không cần tải. Riêng phông chữ Hán cần mạng ở lần dùng đầu tiên.","The common fonts are built into the app. Only the Chinese font needs a connection the first time.","常用字体已内置，仅中文字体首次使用需要联网。"],
@@ -816,12 +818,20 @@ const T = {
   cropHint: ["Kéo các mép khung để chọn phần giữ lại. Phần bị cắt chỉ được ẩn đi, bấm \"Cả trang\" để lấy lại.","Drag the frame edges to choose what stays. The rest is only hidden; press \"Whole page\" to bring it back.","拖动边框选择保留区域。被裁部分只是隐藏，点击“整页”可恢复。"],
   cropNone: ["Trang này trống, không tìm thấy nội dung.","This page is empty.","此页为空白，未找到内容。"],
   cropDone: ["Đã cắt lề","Page cropped","已裁剪"],
-  shrink: ["Giảm dung lượng","Reduce size","压缩文件"],
-  shrinkTip: ["Thu nhỏ ảnh trong tệp để gửi nhanh hơn","Shrink the pictures in the file so it sends faster","缩小文件中的图片，便于发送"],
+  shrink: ["Nén tệp","Compress","压缩文件"],
+  shrinkTip: ["Nén ảnh JPG, PNG, tệp PDF, Word, Excel, PowerPoint","Compress JPG, PNG, PDF, Word, Excel and PowerPoint files","压缩 JPG、PNG、PDF、Word、Excel、PowerPoint 文件"],
   fileSize: ["Dung lượng","File size","文件大小"],
   sizeKeep: ["Giữ nguyên ảnh","Keep pictures as they are","保持图片原样"],
-  sizeMid: ["Nhẹ hơn, ảnh vẫn rõ","Smaller, pictures stay clear","较小，图片仍清晰"],
-  sizeMin: ["Nhẹ nhất, ảnh giảm nét","Smallest, pictures less sharp","最小，图片清晰度降低"],
+  lv1: ["Nén thấp","Low compression","低压缩"], lv1d: ["Ảnh nét gần như gốc, dung lượng giảm ít","Pictures almost as sharp as the original, smaller saving","图片接近原始清晰度，减小较少"],
+  lv2: ["Nén tiêu chuẩn","Standard compression","标准压缩"], lv2d: ["Cân bằng, ảnh và chữ vẫn rõ. Nên dùng","Balanced, pictures and text stay clear. Recommended","平衡，图片和文字仍清晰，推荐"],
+  lv3: ["Nén cao","High compression","高压缩"], lv3d: ["Nhẹ nhất, ảnh giảm nét một chút, chữ vẫn đọc được","Smallest, pictures a little softer, text stays readable","最小，图片略微变软，文字仍可阅读"],
+  pagesWhat: ["Trang cần xuất","Pages to export","导出页面"], pgAll: ["Tất cả các trang","All pages","所有页面"], pgCur: ["Trang đang xem","Current page","当前页"], pgSome: ["Nhập số trang…","Enter page numbers…","输入页码…"], rangeHow: ["Số trang (vd: 1-3, 5)","Page numbers (e.g. 1-3, 5)","页码（如 1-3, 5）"],
+  outHow: ["Cách xuất","Output","导出方式"], imgEach: ["Mỗi trang một ảnh","One picture per page","每页一张图片"], imgLong: ["Gộp tất cả vào một ảnh dài","All pages in one long picture","所有页面合成一张长图"], offOne: ["Tất cả trang chung một tệp","All pages in one file","所有页面在一个文件"], offEach: ["Mỗi trang một tệp riêng","One file per page","每页一个文件"], xlOne: ["Một tệp, mỗi trang một sheet","One file, one sheet per page","一个文件，每页一个工作表"], xlSheet: ["Một tệp, tất cả chung một sheet","One file, everything on one sheet","一个文件，全部在一个工作表"],
+  packHow: ["Lưu nhiều tệp","Several files","多个文件"], packDir: ["Vào thư mục tôi chọn","Into a folder I choose","保存到所选文件夹"], packZip: ["Gộp thành một tệp ZIP","As one ZIP file","打包为 ZIP 文件"],
+  whereHint: ["Bấm nút bên dưới để chọn ổ đĩa, thư mục và tên tệp.","Press the button below to choose the drive, folder and file name.","点击下方按钮选择磁盘、文件夹和文件名。"], dirHint: ["Trình duyệt không cho lưu thẳng vào gốc ổ C hay thư mục Downloads. Hãy chọn hoặc tạo một thư mục con.","The browser does not allow the root of drive C or the Downloads folder itself. Choose or create a folder inside.","浏览器不允许直接保存到 C 盘根目录或下载文件夹，请选择或新建子文件夹。"], pickPlace: ["Chọn nơi lưu","Choose where to save","选择保存位置"], saveDir: ["Lưu vào thư mục","Save to a folder","保存到文件夹"], saveZip: ["Lưu tệp ZIP","Save as ZIP","保存为 ZIP"],
+  imgBig: ["ảnh quá lớn, hãy chọn dpi thấp hơn hoặc ít trang hơn.","the picture is too large, choose a lower dpi or fewer pages.","图片过大，请选择较低分辨率或更少页面。"], dpiCut: ["Ảnh quá lớn nên đã giảm độ phân giải còn (dpi): ","The picture was too large, resolution lowered to (dpi): ","图片过大，分辨率已降至 (dpi)："],
+  rzOpen: ["Tệp đang mở","Open document","当前文档"], rzAdd: ["Chọn tệp từ máy…","Choose files…","选择文件…"], rzTypes: ["JPG, PNG, PDF, Word, Excel, PowerPoint. Chọn được nhiều tệp cùng lúc.","JPG, PNG, PDF, Word, Excel, PowerPoint. You can choose several files.","JPG、PNG、PDF、Word、Excel、PowerPoint，可多选。"], rzNone: ["Bạn chưa chọn tệp nào để nén.","Choose at least one file.","请至少选择一个文件。"], rzLevel: ["Mức nén","Compression level","压缩级别"], rzGo: ["Nén","Compress","压缩"], rzWork: ["Đang nén","Compressing","正在压缩"], saveFile: ["Lưu tệp","Save file","保存文件"], rzDone: ["Kết quả nén","Result","压缩结果"], rzOff: ["Bỏ tệp này","Remove this file","移除此文件"],
+  rzSame: ["Đã gọn sẵn, giữ nguyên","Already compact, left as it is","已是最小，保持不变"], rzSigned: ["Có chữ ký số, nén sẽ làm hỏng chữ ký nên giữ nguyên","Digitally signed, compressing would break the signature","含数字签名，压缩会破坏签名，保持不变"], rzPass: ["Có mật khẩu, không nén được","Password protected, cannot be compressed","有密码保护，无法压缩"], rzOld: ["Có mật khẩu hoặc là định dạng Office cũ (.doc, .xls, .ppt). Hãy lưu lại thành .docx, .xlsx, .pptx","Password protected or an old Office format (.doc, .xls, .ppt). Save it as .docx, .xlsx or .pptx first","有密码或为旧版 Office 格式 (.doc/.xls/.ppt)，请先另存为 .docx/.xlsx/.pptx"], rzBad: ["Không đọc được tệp này","This file could not be read","无法读取此文件"], rzOnly: ["Chỉ lưu các tệp đã nhẹ hơn. Tệp gốc không bị thay đổi.","Only files that became smaller are saved. Your originals are not changed.","仅保存变小的文件，原文件不会更改。"],
   sizeDone: ["Dung lượng:","File size:","文件大小："],
   sizeSame: ["Tệp này không có ảnh lớn để giảm thêm.","This file has no large pictures to shrink.","此文件没有可压缩的大图片。"],
   lock: ["Đặt mật khẩu","Set password","设置密码"],
@@ -2093,17 +2103,18 @@ async function mergeFiles(files) {
 }
 async function splitPdf() {
   finishEdit(); const n = S.pages.length; if (n < 2) return toast(t('splitOne'), true);
-  const how = opts([['n', t('splitN')], ['r', t('splitR')]], 'n'), each = h('input', { type: 'number', min: 1, max: n - 1, value: 1 }), rg = h('input', { type: 'text', placeholder: '1-' + Math.ceil(n / 2) + ', ' + (Math.ceil(n / 2) + 1) + '-' + n }), A = field('splitEach', each), B = field('splitList', rg); B.hidden = true; how.onchange = () => { A.hidden = how.value !== 'n'; B.hidden = !A.hidden; };
+  const how = opts([['n', t('splitN')], ['r', t('splitR')]], 'n'), each = h('input', { type: 'number', min: 1, max: n - 1, value: 1 }), rg = h('input', { type: 'text', placeholder: '1-' + Math.ceil(n / 2) + ', ' + (Math.ceil(n / 2) + 1) + '-' + n }), A = field('splitEach', each), B = field('splitList', rg); B.hidden = true; how.onchange = () => { A.hidden = how.value !== 'n'; B.hidden = !A.hidden; }; const pk = packPick();
   let parts; for (;;) {
-    if (await dialog(t('split'), [field('splitBy', how), A, B], [['cancel'], ['split', true]]) !== 'split') return;
+    if (await dialog(t('split'), [field('splitBy', how), A, B, field('packHow', pk), ...(window.showDirectoryPicker ? [h('p', { class: 'hint' }, t('dirHint'))] : [])], [['cancel'], ['split', true]]) !== 'split') return;
     if (how.value === 'n') { const k = Math.max(1, Math.floor(+each.value) || 1); parts = []; for (let i = 0; i < n; i += k) parts.push(Array.from({ length: Math.min(k, n - i) }, (_, j) => i + j)); if (parts.length > 1) break; toast(t('splitOne'), true); }
     else { parts = rg.value.split(/[,;，]/).filter(x => x.trim()).map(x => parseRange(x, n)); if (parts.length && parts.every(Boolean)) break; toast(t('badRange'), true); }
   }
+  const nm = S.name.replace(/\.pdf$/i, ''), to = await saveAt(parts.length > 1 ? nm + '_split' : nm + '_p' + (parts[0][0] + 1) + '.pdf', 'application/pdf', parts.length > 1 && pk.value); if (!to) return;
   await withBusy('saving', async () => {
-    const nm = S.name.replace(/\.pdf$/i, ''), used = new Map(), out = [], lost = new Set();
+    const used = new Map(), out = [], lost = new Set();
     for (const [i, a] of parts.entries()) { busy(t('saving') + ' ' + (i + 1) + '/' + parts.length); await nextFrame(); const r = await buildPdf(a.map(k => S.pages[k]), false); r.missing.forEach(c => lost.add(c)); const key = a.length > 1 ? a[0] + 1 + '-' + (a.at(-1) + 1) : String(a[0] + 1).padStart(String(n).length, '0'), c = used.get(key) || 0; used.set(key, c + 1); out.push([nm + '_p' + key + (c ? '_' + (c + 1) : '') + '.pdf', r.bytes]); }
-    const one = out.length === 1, name = one ? out[0][0] : nm + '_split.zip'; download(one ? out[0][1] : zip(out), name, one ? undefined : 'application/zip'); toast(t('saved') + ': ' + name); if (lost.size) toast(t('missGlyph') + [...lost].join(' '), true);
-  });
+    await to.put(out); toast(t('saved') + ': ' + to.name); if (lost.size) toast(t('missGlyph') + [...lost].join(' '), true);
+  }); to.drop();
 }
 
 /* ===== PDF EXPORT ===== */
@@ -2196,26 +2207,54 @@ async function writeObjs(L, out, g, view, objs, { fonts, pics, missing }) {
 function download(bytes, name, type = 'application/pdf') {
   const a = h('a', { href: URL.createObjectURL(new Blob([bytes], { type })), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
+/* Asks for drive, folder and name before the work starts, because browsers allow it only right after a click. Gives null when cancelled.
+   many: false = one file, 'zip' = one ZIP, 'dir' = loose files in a folder. Without this browser feature the file goes to the Downloads folder. */
+async function saveAt(name, type, many) {
+  const clean = q => q.replace(/[\\/:*?"<>|]/g, '_'), body = files => many === 'zip' ? zip(files) : files[0][1]; if (many === 'zip') { name = name + '.zip'; type = 'application/zip'; } name = clean(name);
+  const plain = { name, drop() {}, async put(files) { download(body(files), name, type); } };
+  const write = async (f, b) => { const w = await f.createWritable(); try { await w.write(new Blob([b])); await w.close(); } catch (e) { await w.abort().catch(() => {}); throw e; } };
+  try {
+    if (many === 'dir') {
+      const d = await showDirectoryPicker({ id: 'vdmdir', mode: 'readwrite' });
+      return { name: d.name, drop() {}, async put(files) { for (const [n, b] of files) { const m = clean(n).match(/^(.*?)(\.[^.]*)?$/); let q = m[0]; for (let i = 2; ; i++) { try { await d.getFileHandle(q); } catch (e) { if (e.name === 'NotFoundError') break; if (e.name !== 'TypeMismatchError') throw e; } q = m[1] + ' (' + i + ')' + (m[2] || ''); } await write(await d.getFileHandle(q, { create: true }), b); } } };
+    }
+    if (!window.showSaveFilePicker) return plain;
+    const ext = name.match(/\.\w+$/)[0].toLowerCase(), f = await showSaveFilePicker({ id: 'vdmsave', suggestedName: name, types: [{ description: ext.slice(1).toUpperCase(), accept: { [type.split(';')[0]]: [ext] } }] }); let done = false;
+    return { name: f.name, async put(files) { await write(f, body(files)); done = true; }, async drop() { if (!done) try { if (!(await f.getFile()).size) await f.remove(); } catch {} } };
+  } catch (e) { if (e.name === 'AbortError') return null; if (many === 'dir') { toast(e.message, true); return null; } console.info('Save dialog not available:', e.message); return plain; }
+}
+const packPick = () => opts([...(window.showDirectoryPicker ? [['dir', t('packDir')]] : []), ['zip', t('packZip')]], window.showDirectoryPicker ? 'dir' : 'zip'), u8of = async x => new Uint8Array(await new Blob([x]).arrayBuffer());
+/* Which pages: all, the current one, or typed numbers. */
+function pagePick(change) {
+  const n = S.pages.length, how = opts(['pgAll', 'pgCur', 'pgSome'].map(k => [k, t(k)]), 'pgAll'), rg = h('input', { type: 'text', placeholder: '1-3, 5', inputmode: 'text' }), B = field('rangeHow', rg); B.hidden = true;
+  how.onchange = () => { B.hidden = how.value !== 'pgSome'; if (!B.hidden) rg.focus(); change?.(); }; rg.oninput = () => change?.();
+  return { fields: n > 1 ? [field('pagesWhat', how), B] : [], get: () => how.value === 'pgAll' ? S.pages.map((_, i) => i) : how.value === 'pgCur' ? [S.cur] : parseRange(rg.value, n) };
+}
 /* ===== SMALLER FILE AND PASSWORD ===== */
 const sizeOf = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+/* max = longest side of a picture in pixels, q = JPG quality, n = colours of a PNG, db = how close a PNG must stay to the original. */
+const LV = { 1: { max: 4096, q: .86, n: 256, db: 30, pmax: 3000, pq: .82 }, 2: { max: 2560, q: .76, n: 256, db: 0, pmax: 2100, pq: .72 }, 3: { max: 1800, q: .6, n: 128, db: 0, pmax: 1500, pq: .55 } };
+/* The browser would turn photos by their EXIF tag, PDF readers and Office do not. */
+function plainJpeg(b) { const out = [b.subarray(0, 2)]; let i = 2; while (i + 4 < b.length && b[i] === 255 && b[i + 1] !== 0xDA) { const n = 2 + b[i + 2] * 256 + b[i + 3]; if (b[i + 1] !== 0xE1) out.push(b.subarray(i, i + n)); i += n; } out.push(b.subarray(i)); return new Blob(out); }
 /* Large pictures inside the PDF are made smaller; text and drawings stay sharp. */
 async function shrinkPdf(L, doc, level) {
-  const N = L.PDFName.of, [max, q] = level === '2' ? [1200, .5] : [1800, .72], cx = doc.context, all = cx.enumerateIndirectObjects(), masks = new Set(); let saved = 0;
+  const N = L.PDFName.of, { pmax: max, pq: q } = LV[level], cx = doc.context, all = cx.enumerateIndirectObjects(), masks = new Set(); let saved = 0;
   for (const [, o] of all) if (o instanceof L.PDFRawStream) for (const k of ['SMask', 'Mask']) { const r = o.dict.get(N(k)); if (r) masks.add(r); }
   for (const [ref, o] of all) {
     if (!(o instanceof L.PDFRawStream) || masks.has(ref) || o.dict.lookup(N('Subtype')) !== N('Image') || o.contents.length < 20000) continue; const d = o.dict, get = k => d.lookup(N(k)); if (get('ImageMask') === L.PDFBool.True || get('Decode') || get('Mask') instanceof L.PDFArray) continue;
     try {
       let f = get('Filter'); if (f instanceof L.PDFArray) { if (f.size() !== 1) continue; f = f.lookup(0); } const w = get('Width').asNumber(), hh = get('Height').asNumber(), cs = get('ColorSpace'), icc = cs instanceof L.PDFArray && cs.lookup(0) === N('ICCBased') ? cs.lookup(1).dict.lookup(N('N')).asNumber() : 0, n = cs === N('DeviceRGB') || icc === 3 ? 3 : cs === N('DeviceGray') || icc === 1 ? 1 : 0; if (!n || w * hh > 12e7) continue;
-      let pic; if (f === N('DCTDecode')) pic = await createImageBitmap(new Blob([plainJpeg(o.contents)], { type: 'image/jpeg' }), { colorSpaceConversion: 'none' });
-      else if (f === N('FlateDecode') && get('BitsPerComponent')?.asNumber() === 8) { const raw = rows(L.decodePDFRawStream(o).decode(), w, hh, n, get('DecodeParms')); if (!raw) continue; const im = new ImageData(w, hh), out = im.data; for (let i = 0, a = 0, b = 0; i < w * hh; i++, a += n, b += 4) { out[b] = raw[a]; out[b + 1] = raw[n > 1 ? a + 1 : a]; out[b + 2] = raw[n > 1 ? a + 2 : a]; out[b + 3] = 255; } pic = await createImageBitmap(im); }
-      else continue; if (pic.width !== w || pic.height !== hh) continue;
+      let pic, raster; if (f === N('DCTDecode')) pic = await createImageBitmap(new Blob([plainJpeg(o.contents)], { type: 'image/jpeg' }), { colorSpaceConversion: 'none' });
+      else if (f === N('FlateDecode') && get('BitsPerComponent')?.asNumber() === 8) { const raw = rows(L.decodePDFRawStream(o).decode(), w, hh, n, get('DecodeParms')); if (!raw) continue; const im = new ImageData(w, hh), out = im.data; for (let i = 0, a = 0, b = 0; i < w * hh; i++, a += n, b += 4) { out[b] = raw[a]; out[b + 1] = raw[n > 1 ? a + 1 : a]; out[b + 2] = raw[n > 1 ? a + 2 : a]; out[b + 3] = 255; } raster = im; pic = await createImageBitmap(im); }
+      else continue;
+      if (f === N('FlateDecode') && window.CompressionStream) { const few = fewColours(raster.data); if (few) { pic.close(); const z = await flow(few.map, 'deflate'); if (z.length < o.contents.length * .95) { saved += o.contents.length - z.length; const e = d.clone(cx); e.set(N('ColorSpace'), cx.obj([N('Indexed'), N('DeviceRGB'), few.pal.length - 1, L.PDFHexString.of(few.pal.map(c => [c & 255, c >> 8 & 255, c >> 16 & 255].map(v => v.toString(16).padStart(2, '0')).join('')).join(''))])); e.delete(N('DecodeParms')); cx.assign(ref, L.PDFRawStream.of(e, z)); } continue; } }
+      if (pic.width !== w || pic.height !== hh) continue;
       const k = Math.min(1, max / Math.max(w, hh)), c = h('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(hh * k)); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(pic, 0, 0, c.width, c.height); pic.close(); const bytes = new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/jpeg', q))).arrayBuffer());
       if (bytes.length < o.contents.length * .9) { saved += o.contents.length - bytes.length; const e = d.clone(cx); for (const [k, v] of Object.entries({ Filter: N('DCTDecode'), ColorSpace: N('DeviceRGB'), Width: L.PDFNumber.of(c.width), Height: L.PDFNumber.of(c.height), BitsPerComponent: L.PDFNumber.of(8) })) e.set(N(k), v); e.delete(N('DecodeParms')); cx.assign(ref, L.PDFRawStream.of(e, bytes)); } c.width = 0;
     } catch (x) { console.info('Picture kept as it is:', x.message); }
   }
+  if (window.CompressionStream) for (const [ref, o] of cx.enumerateIndirectObjects()) if (o instanceof L.PDFRawStream && !o.dict.has(N('Filter')) && !o.dict.has(N('F')) && o.contents.length > 300 && o.dict.lookup(N('Type')) !== N('Metadata')) { const z = await flow(o.contents, 'deflate'); if (z.length < o.contents.length * .95) { saved += o.contents.length - z.length; const e = o.dict.clone(cx); e.set(N('Filter'), N('FlateDecode')); e.delete(N('DecodeParms')); cx.assign(ref, L.PDFRawStream.of(e, z)); } }
   return saved;
-  /* The browser would turn photos by their EXIF tag, PDF readers do not. */
-  function plainJpeg(b) { const out = [b.subarray(0, 2)]; let i = 2; while (i + 4 < b.length && b[i] === 255 && b[i + 1] !== 0xDA) { const n = 2 + b[i + 2] * 256 + b[i + 3]; if (b[i + 1] !== 0xE1) out.push(b.subarray(i, i + n)); i += n; } out.push(b.subarray(i)); return new Blob(out); }
   function rows(b, w, hh, n, parms) {
     const num = (k, v) => parms?.lookup?.(N(k))?.asNumber() ?? v, pr = parms ? num('Predictor', 1) : 1, line = w * n; if (parms && !(parms instanceof L.PDFDict)) return null; if (pr === 1) return b.length >= line * hh ? b : null; if (pr < 10 || num('Colors', 1) !== n || num('Columns', 1) !== w || b.length < (line + 1) * hh) return null;
     const out = new Uint8Array(line * hh); for (let y = 0, i = 0; y < hh; y++) { const ft = b[i++], at = y * line; for (let x = 0; x < line; x++, i++) { const A = x >= n ? out[at + x - n] : 0, B = y ? out[at + x - line] : 0, C = y && x >= n ? out[at + x - line - n] : 0; let v = 0; if (ft === 1) v = A; else if (ft === 2) v = B; else if (ft === 3) v = A + B >> 1; else if (ft === 4) { const e = A + B - C, pa = Math.abs(e - A), pb = Math.abs(e - B), pc = Math.abs(e - C); v = pa <= pb && pa <= pc ? A : pb <= pc ? B : C; } out[at + x] = b[i] + v; } } return out;
@@ -2240,8 +2279,8 @@ async function lockPdf(L, doc, pass) {
 /* One dialog for saving and sharing. Returns null when cancelled. */
 async function askSave(title, okKey, pages, suffix, { level = '0', lock = false } = {}) {
   finishEdit(); const covers = pages.flatMap(p => p.objs).filter(o => o.type === 'cover' || o.erase), nm = h('input', { type: 'text', value: S.name.replace(/\.pdf$/i, '') + suffix }), sec = h('input', { type: 'checkbox', checked: covers.some(o => !o.erase && o.color !== '#ffffff') });
-  const lv = opts([['0', t('sizeKeep')], ['1', t('sizeMid')], ['2', t('sizeMin')]], level), on = h('input', { type: 'checkbox', checked: lock }), a = h('input', { type: 'password', class: 'pw', autocomplete: 'new-password' }), b = h('input', { type: 'password', class: 'pw', autocomplete: 'new-password' }), box = h('div', { class: 'lockb', hidden: !lock }, field('passNew', a), field('passAgain', b), h('p', { class: 'hint' }, t('passLost'))); on.onchange = () => { box.hidden = !on.checked; if (on.checked) a.focus(); };
-  const body = [field('fileName', nm), field('fileSize', lv), h('label', { class: 'chk' }, on, h('span', {}, t('passSet'))), box]; if (covers.length) body.push(h('label', { class: 'chk' }, sec, h('span', {}, t('secure'))), h('p', { class: 'hint' }, t('secureOff')));
+  const lv = opts([['0', t('sizeKeep')], ...[1, 2, 3].map(k => [String(k), t('lv' + k) + ': ' + t('lv' + k + 'd')])], level), on = h('input', { type: 'checkbox', checked: lock }), a = h('input', { type: 'password', class: 'pw', autocomplete: 'new-password' }), b = h('input', { type: 'password', class: 'pw', autocomplete: 'new-password' }), box = h('div', { class: 'lockb', hidden: !lock }, field('passNew', a), field('passAgain', b), h('p', { class: 'hint' }, t('passLost'))); on.onchange = () => { box.hidden = !on.checked; if (on.checked) a.focus(); };
+  const asks = okKey === 'save' && !!window.showSaveFilePicker, body = [...(asks ? [] : [field('fileName', nm)]), field('fileSize', lv), h('label', { class: 'chk' }, on, h('span', {}, t('passSet'))), box]; if (covers.length) body.push(h('label', { class: 'chk' }, sec, h('span', {}, t('secure'))), h('p', { class: 'hint' }, t('secureOff'))); if (asks) body.push(h('p', { class: 'hint' }, t('whereHint')));
   for (;;) {
     if (await dialog(title, body, [['cancel'], [okKey, true]]) !== okKey) return null; if (on.checked && (!a.value || a.value !== b.value)) { toast(t(a.value ? 'passDiffer' : 'passEmpty'), true); continue; }
     return { name: (nm.value.trim() || 'document').replace(/[\\/:*?"<>|]/g, '_') + '.pdf', secure: covers.length > 0 && sec.checked, level: lv.value, pass: on.checked ? a.value : '' };
@@ -2267,7 +2306,8 @@ async function sharePdf() {
 }
 async function savePdf(pages, suffix, preset) {
   const all = pages === S.pages, o = await askSave(t(preset?.title || 'save'), 'save', pages, suffix, preset); if (!o) return;
-  const at = H.i, r = await withBusy('saving', () => makePdf(pages, o)); if (!r) return; download(r.bytes, o.name); if (all) { H.saved = at; histUi(); } toast(t('saved') + ': ' + o.name); saveNotes(r, o);
+  const to = await saveAt(o.name, 'application/pdf'); if (!to) return;
+  const at = H.i, r = await withBusy('saving', async () => { const r = await makePdf(pages, o); await to.put([[o.name, r.bytes]]); return r; }); to.drop(); if (!r) return; if (all) { H.saved = at; histUi(); } toast(t('saved') + ': ' + to.name); saveNotes(r, o);
 }
 
 /* ===== FIND ===== */
@@ -2330,42 +2370,48 @@ async function printPdf() {
 const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ n >>> 1 : n >>> 1; return n >>> 0; });
 function zip(files) {
   const parts = [], dir = []; let at = 0, dirLen = 0;
-  for (const [name, data] of files) {
+  for (const [name, data, packed] of files) { const kept = packed || data;
     let c = ~0; for (const b of data) c = CRC[(c ^ b) & 255] ^ c >>> 8; c = ~c >>> 0;
-    const n = new TextEncoder().encode(name), mk = (sig, len) => { const v = new DataView(new ArrayBuffer(len)), o = sig === 0x02014b50 ? 2 : 0; v.setUint32(0, sig, true); if (o) v.setUint16(4, 20, true); v.setUint16(4 + o, 20, true); v.setUint16(6 + o, 0x800, true); v.setUint16(12 + o, 0x21, true); v.setUint32(14 + o, c, true); v.setUint32(18 + o, data.length, true); v.setUint32(22 + o, data.length, true); v.setUint16(26 + o, n.length, true); return v; };
-    const cd = mk(0x02014b50, 46); cd.setUint32(42, at, true); dir.push(cd, n); dirLen += 46 + n.length; parts.push(mk(0x04034b50, 30), n, data); at += 30 + n.length + data.length;
+    const n = new TextEncoder().encode(name), mk = (sig, len) => { const v = new DataView(new ArrayBuffer(len)), o = sig === 0x02014b50 ? 2 : 0; v.setUint32(0, sig, true); if (o) v.setUint16(4, 20, true); v.setUint16(4 + o, 20, true); v.setUint16(6 + o, 0x800, true); v.setUint16(12 + o, 0x21, true); v.setUint32(14 + o, c, true); if (packed) v.setUint16(8 + o, 8, true); v.setUint32(18 + o, kept.length, true); v.setUint32(22 + o, data.length, true); v.setUint16(26 + o, n.length, true); return v; };
+    const cd = mk(0x02014b50, 46); cd.setUint32(42, at, true); dir.push(cd, n); dirLen += 46 + n.length; parts.push(mk(0x04034b50, 30), n, kept); at += 30 + n.length + kept.length;
   }
   const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, dirLen, true); e.setUint32(16, at, true);
   return new Blob([...parts, ...dir, e]);
 }
 const opts = (list, val) => h('select', {}, ...list.map(([v, n]) => h('option', { value: v, selected: v === val }, n))), field = (k, el) => h('div', { class: 'fld' }, h('label', {}, t(k)), el);
 async function toImages() {
-  finishEdit(); const n = S.pages.length, rg = h('input', { type: 'text', value: n > 1 ? '1-' + n : '1' }), ty = opts([['png', 'PNG'], ['jpeg', 'JPG']], 'png'), dpi = opts([['96', '96 dpi'], ['150', '150 dpi'], ['200', '200 dpi'], ['300', '300 dpi']], '150');
-  if (await dialog(t('toImg'), [field('rangeAny', rg), field('format', ty), field('quality', dpi)], [['cancel'], ['ok', true]]) !== 'ok') return;
-  const list = parseRange(rg.value, n); if (!list) return toast(t('badRange'), true);
+  finishEdit(); const n = S.pages.length, how = opts([['each', t('imgEach')], ['long', t('imgLong')]], 'each'), ty = opts([['png', 'PNG'], ['jpeg', 'JPG']], 'png'), dpi = opts([75, 100, 150, 200, 250, 300].map(v => [String(v), v + ' dpi']), '150'), pk = packPick(), H1 = field('outHow', how), P1 = field('packHow', pk), hint = h('p', { class: 'hint' });
+  const sync = () => { const c = pg.get()?.length || 2; H1.hidden = c < 2; P1.hidden = c < 2 || how.value === 'long'; hint.textContent = !P1.hidden && pk.value === 'dir' ? t('dirHint') : window.showSaveFilePicker ? t('whereHint') : ''; hint.hidden = !hint.textContent; }, pg = pagePick(sync); how.onchange = pk.onchange = sync; sync();
+  let list; for (;;) { if (await dialog(t('toImg'), [...pg.fields, H1, field('format', ty), field('quality', dpi), P1, hint], [['cancel'], ['ok', true]]) !== 'ok') return; if (list = pg.get()) break; toast(t('badRange'), true); }
+  const many = list.length > 1, long = many && how.value === 'long', ext = ty.value === 'png' ? '.png' : '.jpg', mime = 'image/' + ty.value, nm = S.name.replace(/\.pdf$/i, ''), nameOf = i => nm + '_' + String(i + 1).padStart(String(n).length, '0') + ext;
+  const to = await saveAt(!many ? nameOf(list[0]) : long ? nm + '_all' + ext : nm + '_images', mime, many && !long && pk.value); if (!to) return;
   await withBusy('saving', async () => {
-    const { bytes } = await buildPdf(list.map(i => S.pages[i]), false), d = await pdfjsLib.getDocument({ data: bytes, cMapUrl: CDN.data + 'cmaps/', cMapPacked: true, standardFontDataUrl: CDN.data + 'standard_fonts/', isEvalSupported: false }).promise, out = [], nm = S.name.replace(/\.pdf$/i, '');
-    for (let i = 1; i <= d.numPages; i++) {
-      const g = await d.getPage(i), v = g.getViewport({ scale: 1 }), vp = g.getViewport({ scale: Math.min(dpi.value / 72, Math.sqrt(16e6 / (v.width * v.height))) }), c = h('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
-      await g.render({ canvasContext: c.getContext('2d'), viewport: vp, intent: 'print' }).promise;
-      const b = await new Promise(r => c.toBlob(r, 'image/' + ty.value, .92)); out.push([nm + '_' + String(list[i - 1] + 1).padStart(String(n).length, '0') + (ty.value === 'png' ? '.png' : '.jpg'), new Uint8Array(await b.arrayBuffer())]); c.width = 0; busy(t('saving') + ' ' + i + '/' + d.numPages);
-    }
-    d.destroy(); const one = out.length === 1, name = one ? out[0][0] : nm + '_images.zip'; download(one ? out[0][1] : zip(out), name, one ? 'image/' + ty.value : 'application/zip'); toast(t('saved') + ': ' + name);
-  });
+    const { bytes } = await buildPdf(list.map(i => S.pages[i]), false), d = await pdfjsLib.getDocument({ data: bytes, cMapUrl: CDN.data + 'cmaps/', cMapPacked: true, standardFontDataUrl: CDN.data + 'standard_fonts/', isEvalSupported: false }).promise, out = [];
+    try {
+      const small = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform), sizes = []; for (let i = 1; i <= d.numPages; i++) { const v = (await d.getPage(i)).getViewport({ scale: 1 }); sizes.push([v.width, v.height]); }
+      const W = Math.max(...sizes.map(q => q[0])), T = sizes.reduce((a, q) => a + q[1], 0), area = long ? W * T : Math.max(...sizes.map(q => q[0] * q[1])), k = Math.min(dpi.value / 72, Math.sqrt((small ? 16e6 : long ? 1.2e8 : 5e7) / area), (small ? 8000 : 32000) / (long ? Math.max(W, T) : Math.max(...sizes.flat()))), real = Math.round(k * 72);
+      const shot = async c => { const b = await new Promise(r => c.toBlob(r, mime, .92)); if (!b) throw new Error(t('imgBig')); return setDpi(new Uint8Array(await b.arrayBuffer()), real); }, mk = (w, hh) => { const c = h('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(hh * k)); return c; };
+      const all = long && mk(W, T), g0 = all && all.getContext('2d'); if (all) { g0.fillStyle = '#fff'; g0.fillRect(0, 0, all.width, all.height); } let y = 0;
+      for (let i = 1; i <= d.numPages; i++) {
+        const g = await d.getPage(i), c = mk(...sizes[i - 1]); await g.render({ canvasContext: c.getContext('2d'), viewport: g.getViewport({ scale: k }), intent: 'print' }).promise;
+        if (all) { g0.drawImage(c, Math.round((all.width - c.width) / 2), Math.round(y * k)); y += sizes[i - 1][1]; } else out.push([nameOf(list[i - 1]), await shot(c)]);
+        c.width = 0; g.cleanup(); busy(t('saving') + ' ' + i + '/' + d.numPages); await nextFrame();
+      }
+      if (all) { out.push([to.name, await shot(all)]); all.width = 0; } if (real < dpi.value) toast(t('dpiCut') + real);
+    } finally { d.destroy(); }
+    await to.put(out); toast(t('saved') + ': ' + to.name);
+  }); to.drop();
 }
-async function toText() {
-  await withBusy('saving', async () => {
+async function textPages(list) {
     const pages = []; let any = false;
-    for (const p of S.pages) {
+    for (const p of list) {
       const its = (await pageItems(uncovered(p))).filter(i => i.s.trim()).map(i => { const a = angOf(i.tx), [x, y] = turn(i.tx[4], i.tx[5], -a); return { s: i.s, x, x1: x + i.w, y, fs: Math.hypot(i.tx[2], i.tx[3]) || 10 }; });
       for (const o of p.objs) if (o.type === 'text' && !o.wm) its.push(...editedLines(p, o).map(l => ({ ...l, y: l.y - S.pages.indexOf(p) * 1e5 })));
       its.sort((a, b) => a.y - b.y); const rows = []; for (const i of its) { const r = rows.at(-1); if (r && Math.abs(i.y - r.y) < Math.min(i.fs, r.fs) * .5) r.list.push(i); else rows.push({ y: i.y, fs: i.fs, list: [i] }); }
       any ||= rows.length > 0;
       pages.push(rows.map(r => { let s = '', x1 = null; for (const i of r.list.sort((a, b) => a.x - b.x)) { const g = x1 == null ? 0 : i.x - x1; s += (g > i.fs * 1.4 ? '\t' : g > i.fs * .16 && !/\s$/.test(s) ? ' ' : '') + plainHan(i.s); x1 = i.x1; } return s.trimEnd(); }).join('\r\n'));
     }
-    if (!any) return toast(t('noText'), true);
-    const name = S.name.replace(/\.pdf$/i, '') + '.txt'; download('\ufeff' + pages.join('\r\n\r\n'), name, 'text/plain;charset=utf-8'); toast(t('saved') + ': ' + name);
-  });
+    return any ? pages : null;
 }
 /* Words hidden under a cover must not come back in an export. */
 const uncovered = p => ({ ...p, objs: [...p.objs, ...p.objs.filter(o => o.type === 'cover').map(o => patch({ x: o.x, y: o.y, w: o.w, h: o.h, rot: o.rot || 0 }))] });
@@ -2375,14 +2421,14 @@ const clean = s => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\ufff
 const LISTED = /^([•▪●○■□◆➢✓*\-–+]|\(?([\dIVXivx]{1,5}|[a-zA-ZđĐ]|\d+(\.\d+)+)[.)]?)$/, STARTS = /^\s*([•▪●○■□◆➢✓*–+-]\s|\(?(\d{1,3}|[a-zđA-ZĐ]|[IVX]{1,5})[.)]\s|(Điều|Chương|Mục|Phần|Article|Chapter|Section)\s)/;
 const SYSF = { Arimo: 'Arial', 'Liberation Sans': 'Arial', Helvetica: 'Arial', Tinos: 'Times New Roman', 'Liberation Serif': 'Times New Roman', Times: 'Times New Roman', Carlito: 'Calibri', Cousine: 'Courier New', 'Liberation Mono': 'Courier New', Courier: 'Courier New', Gelasio: 'Georgia', MS: 'MS Gothic', 'Free Serif': 'Segoe UI Symbol', 'Noto Color Emoji': 'Segoe UI Emoji' }, sysFont = f => SYSF[f.replace(/ (Regular|Bold|Italic|Bold Italic)$/, '')] || f;
 const plainOf = runs => runs.map(r => r.s).join('');
-async function officePages() {
-  const { bytes } = await buildPdf(S.pages, false); let hide = false, d = null; const out = [];
+async function officePages(list = S.pages) {
+  const { bytes } = await buildPdf(list, false); let hide = false, d = null; const out = [];
   const quiet = c => { const g = c.getContext('2d', { willReadFrequently: true }); for (const k of ['fillText', 'strokeText']) { const f = g[k]; g[k] = (...a) => { if (!hide) f.apply(g, a); }; } return g; };
   const canvasFactory = { create(w, hh) { const canvas = h('canvas'); canvas.width = w; canvas.height = hh; return { canvas, context: quiet(canvas) }; }, reset(c, w, hh) { c.canvas.width = w; c.canvas.height = hh; }, destroy(c) { c.canvas.width = c.canvas.height = 0; c.canvas = c.context = null; } };
   try {
     d = await pdfjsLib.getDocument({ data: bytes, cMapUrl: CDN.data + 'cmaps/', cMapPacked: true, standardFontDataUrl: CDN.data + 'standard_fonts/', isEvalSupported: false, canvasFactory }).promise;
-    for (let i = 0; i < S.pages.length; i++) {
-      busy(t('saving') + ' ' + (i + 1) + '/' + S.pages.length); await nextFrame(); const p = S.pages[i], g = await d.getPage(i + 1), [W, HH] = dispSize(p), K = Math.min(2, Math.sqrt(9e6 / (W * HH))), vp = g.getViewport({ scale: K }), shot = async off => { hide = off; const c = h('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height); const x = quiet(c); await g.render({ canvasContext: x, viewport: vp, intent: 'print' }).promise; hide = false; return [c, x]; };
+    for (let i = 0; i < list.length; i++) {
+      busy(t('saving') + ' ' + (i + 1) + '/' + list.length); await nextFrame(); const p = list[i], g = await d.getPage(i + 1), [W, HH] = dispSize(p), K = Math.min(2, Math.sqrt(9e6 / (W * HH))), vp = g.getViewport({ scale: K }), shot = async off => { hide = off; const c = h('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height); const x = quiet(c); await g.render({ canvasContext: x, viewport: vp, intent: 'print' }).promise; hide = false; return [c, x]; };
       const [ca, xa] = await shot(false), [cb, xb] = await shot(true), A = xa.getImageData(0, 0, ca.width, ca.height).data, B = xb.getImageData(0, 0, cb.width, cb.height).data; ca.width = 0;
       out.push(await officePage({ p, g, W, HH, K, vp, A, B, cb, xb, w: cb.width, hh: cb.height })); g.cleanup();
     }
@@ -2649,13 +2695,23 @@ function compound(name, data) {
 const OFFICE = [['docx', 'Word', 'file-text', '#1f5fbf'], ['doc', 'Word 97-2003', 'file-text', '#1f5fbf'], ['pptx', 'PowerPoint', 'presentation', '#c4471f'], ['ppt', 'PowerPoint 97-2003', 'presentation', '#c4471f'], ['xlsx', 'Excel', 'sheet', '#12803c'], ['xls', 'Excel 97-2003', 'sheet', '#12803c'], ['txt', '', 'text', '#4b5d73']];
 const MIME = { docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', doc: 'application/msword', ppt: 'application/vnd.ms-powerpoint', xls: 'application/vnd.ms-excel' };
 async function toOffice(kind) {
-  finishEdit(); if (kind === 'txt') return toText(); const scans = [];
-  await withBusy('loading', async () => { for (const p of S.pages) if (p.src && !(await pageItems(p)).some(i => i.s.trim()) && !p.objs.some(o => o.type === 'text')) { const l = await (await getPg(p)).getOperatorList(); if (l.fnArray.some(f => [pdfjsLib.OPS.paintImageXObject, pdfjsLib.OPS.paintInlineImageXObject, pdfjsLib.OPS.paintImageMaskXObject].includes(f))) scans.push(p); } });
-  if (scans.length) { const r = await dialog(t('scanTitle'), [h('p', {}, t('scanText') + ' ' + scans.length + '/' + S.pages.length)], [['cancel'], ['scanKeep'], ['ocrGo', true]]); if (!r || r === 'cancel') return; if (r === 'ocrGo') for (const p of scans) if (await ocrPage(p) === false && !ocrChosen) return; }
+  finishEdit(); const n = S.pages.length, xl = kind.startsWith('xls'), txt = kind === 'txt', nm = S.name.replace(/\.pdf$/i, ''), how = opts([['one', t(xl ? 'xlOne' : 'offOne')], ...(xl ? [['sheet', t('xlSheet')]] : []), ['each', t('offEach')]], 'one'), pk = packPick(), H1 = field('outHow', how), P1 = field('packHow', pk), hint = h('p', { class: 'hint' });
+  const sync = () => { const c = pg.get()?.length || 2; H1.hidden = c < 2; P1.hidden = c < 2 || how.value !== 'each'; hint.textContent = !P1.hidden && pk.value === 'dir' ? t('dirHint') : window.showSaveFilePicker ? t('whereHint') : ''; hint.hidden = !hint.textContent; }, pg = pagePick(sync); how.onchange = pk.onchange = sync; sync();
+  const info = OFFICE.find(q => q[0] === kind); let list = [0]; if (n > 1) for (;;) { if (await dialog(t('toTxt') + ': ' + (info[1] || t('plainText')) + ' .' + kind, [...pg.fields, H1, P1, hint], [['cancel'], ['ok', true]]) !== 'ok') return; if (list = pg.get()) break; toast(t('badRange'), true); }
+  const src = list.map(i => S.pages[i]), each = src.length > 1 && how.value === 'each', num = i => String(i + 1).padStart(String(n).length, '0'), type = txt ? 'text/plain;charset=utf-8' : MIME[kind], to = await saveAt(each ? nm + '_' + kind : nm + (src.length < n ? '_p' + (list.length > 1 ? num(list[0]) + '-' + num(list.at(-1)) : num(list[0])) : '') + '.' + kind, type, each && pk.value); if (!to) return;
+  const scans = [], quit = () => to.drop();
+  if (!txt) {
+    await withBusy('loading', async () => { for (const p of src) if (p.src && !(await pageItems(p)).some(i => i.s.trim()) && !p.objs.some(o => o.type === 'text')) { const l = await (await getPg(p)).getOperatorList(); if (l.fnArray.some(f => [pdfjsLib.OPS.paintImageXObject, pdfjsLib.OPS.paintInlineImageXObject, pdfjsLib.OPS.paintImageMaskXObject].includes(f))) scans.push(p); } });
+    if (scans.length) { const r = await dialog(t('scanTitle'), [h('p', {}, t('scanText') + ' ' + scans.length + '/' + src.length)], [['cancel'], ['scanKeep'], ['ocrGo', true]]); if (!r || r === 'cancel') return quit(); if (r === 'ocrGo') for (const p of scans) if (await ocrPage(p) === false && !ocrChosen) return quit(); }
+  }
   await withBusy('saving', async () => {
-    const pages = await officePages(); if (kind.startsWith('xls') && !pages.some(p => p.text)) return toast(t('noText'), true);
-    const out = kind === 'docx' ? makeDocx(pages) : kind === 'doc' ? makeDoc(pages) : kind.startsWith('ppt') ? makePptx(pages) : kind === 'xlsx' ? makeXlsx(sheetsOf(pages)) : makeXls(sheetsOf(pages)), name = S.name.replace(/\.pdf$/i, '') + '.' + kind; download(out, name, MIME[kind]); toast(t('saved') + ': ' + name);
-  });
+    const pages = txt ? await textPages(src) : await officePages(src); if (txt ? !pages : xl && !pages.some(p => p.text)) return toast(t('noText'), true);
+    /* On one sheet the pages follow each other with an empty row between. */
+    const joinAll = ps => { let y = 0; const blocks = []; for (const p of ps) { let end = y; for (const b of p.blocks) { blocks.push({ ...b, y: b.y + y, y1: b.y1 + y }); end = Math.max(end, b.y1 + y); } y = end + 40; } return [{ ...ps[0], blocks }]; };
+    const make = async ps => { if (txt) return '\ufeff' + ps.join('\r\n\r\n'); const f = kind === 'docx' ? makeDocx(ps) : kind === 'doc' ? makeDoc(ps) : kind.startsWith('ppt') ? makePptx(ps) : kind === 'xlsx' ? makeXlsx(sheetsOf(ps)) : makeXls(sheetsOf(ps)); if (!kind.endsWith('x') || !window.CompressionStream) return f; try { return zip(await packed(await unzip(await u8of(f)))); } catch (e) { console.error(e); return f; } };
+    const out = []; if (each) for (const [i, p] of pages.entries()) out.push([nm + '_' + num(list[i]) + '.' + kind, await u8of(await make([p]))]); else out.push([to.name, await make(how.value === 'sheet' && src.length > 1 ? joinAll(pages) : pages)]);
+    await to.put(out); toast(t('saved') + ': ' + to.name);
+  }); quit();
 }
 /* List that drops down from the button. */
 function officeMenu() {
@@ -2663,6 +2719,108 @@ function officeMenu() {
   const shut = () => { m.remove(); btn.setAttribute('aria-expanded', 'false'); removeEventListener('pointerdown', away, true); removeEventListener('keydown', key, true); removeEventListener('resize', shut); }, away = e => { if (!m.contains(e.target) && !btn.contains(e.target)) shut(); }, key = e => { const all = [...m.querySelectorAll('button')], i = all.indexOf(document.activeElement); if (e.key === 'Escape') { e.stopPropagation(); shut(); btn.focus(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); all[(i + (e.key === 'ArrowDown' ? 1 : -1) + all.length) % all.length].focus(); } };
   const m = h('div', { id: 'offMenu', role: 'menu' }, ...OFFICE.map(([k, n, ic, c]) => h('button', { role: 'menuitem', 'data-kind': k, onclick: () => { shut(); ribShut(); toOffice(k); } }, h('span', { class: 'ic', style: '--c:' + c }, h('i', { 'data-lucide': ic })), h('span', {}, n || t('plainText')), h('b', {}, '.' + k)))); m._shut = shut;
   document.body.append(m); icons(); const r = btn.getBoundingClientRect(); m.style.left = clamp(r.left, 6, Math.max(6, innerWidth - m.offsetWidth - 6)) + 'px'; m.style.top = r.bottom + 4 + 'px'; m.style.maxHeight = innerHeight - r.bottom - 12 + 'px'; btn.setAttribute('aria-expanded', 'true'); m.querySelector('button').focus({ preventScroll: true }); addEventListener('pointerdown', away, true); addEventListener('keydown', key, true); addEventListener('resize', shut);
+}
+/* ===== COMPRESS =====
+   Works on JPG, PNG, PDF, Word, Excel and PowerPoint, all on this device. A result that is not smaller is never used. */
+const flow = async (b, kind, C = CompressionStream) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new C(kind))).arrayBuffer()), crcOf = b => { let c = ~0; for (const x of b) c = CRC[(c ^ x) & 255] ^ c >>> 8; return ~c >>> 0; }, halt = k => Object.assign(new Error(t(k)), { known: true });
+async function unzip(b) {
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength); let e = b.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw halt('rzBad'); const n = v.getUint16(e + 10, true); let p = v.getUint32(e + 16, true); if (n === 65535 || p === 0xffffffff) throw halt('rzBad'); const out = [];
+  for (let i = 0; i < n; i++) {
+    const flag = v.getUint16(p + 8, true), way = v.getUint16(p + 10, true), len = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), at = v.getUint32(p + 42, true), name = new TextDecoder().decode(b.subarray(p + 46, p + 46 + nl)); p += 46 + nl + v.getUint16(p + 30, true) + v.getUint16(p + 32, true); if (flag & 1) throw halt('rzPass'); if (name.endsWith('/')) continue; if (way !== 0 && way !== 8) throw halt('rzBad');
+    const s = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true), raw = b.subarray(s, s + len); out.push([name, way ? await flow(raw, 'deflate-raw', DecompressionStream) : raw]);
+  }
+  return out;
+}
+async function packed(files) { const out = []; for (const [n, d] of files) { if (d.length < 60 || /\.(jpe?g|png|gif|mp[34]|m4[av]|wmv|zip)$/i.test(n)) { out.push([n, d]); continue; } const z = await flow(d, 'deflate-raw'); out.push(z.length < d.length ? [n, d, z] : [n, d]); } return out; }
+/* Resolution stored in a picture, so that it keeps its size on paper. */
+const isPng = b => b[0] === 137 && b[1] === 80, isJpg = b => b[0] === 255 && b[1] === 216, jfif = b => b[2] === 255 && b[3] === 0xE0 && b[6] === 74 && b[7] === 70;
+function pngPart(b, id) { for (let i = 8; i + 8 < b.length;) { const n = (b[i] << 24 | b[i + 1] << 16 | b[i + 2] << 8 | b[i + 3]) >>> 0, k = String.fromCharCode(...b.subarray(i + 4, i + 8)); if (k === id) return b.subarray(i + 8, i + 8 + n); if (k === 'IDAT') return null; i += 12 + n; } return null; }
+function getDpi(b) { if (isJpg(b)) return jfif(b) && b[13] ? (b[14] * 256 + b[15]) * (b[13] === 2 ? 2.54 : 1) : 0; const p = pngPart(b, 'pHYs'); return p && p[8] === 1 ? (p[0] << 24 | p[1] << 16 | p[2] << 8 | p[3]) * .0254 : 0; }
+const chunk = (id, data) => { const o = new Uint8Array(12 + data.length), v = new DataView(o.buffer); v.setUint32(0, data.length); for (let i = 0; i < 4; i++) o[4 + i] = id.charCodeAt(i); o.set(data, 8); v.setUint32(8 + data.length, crcOf(o.subarray(4, 8 + data.length))); return o; };
+function setDpi(b, dpi) {
+  if (!(dpi > 1 && dpi < 60000)) return b; if (isJpg(b)) { if (!jfif(b)) return b; b = b.slice(); const d = Math.round(dpi); b[13] = 1; b[14] = b[16] = d >> 8; b[15] = b[17] = d & 255; return b; }
+  if (!isPng(b) || pngPart(b, 'pHYs')) return b; const d = new Uint8Array(9), v = new DataView(d.buffer), m = Math.round(dpi / .0254); v.setUint32(0, m); v.setUint32(4, m); d[8] = 1; const c = chunk('pHYs', d), o = new Uint8Array(b.length + c.length); o.set(b.subarray(0, 33)); o.set(c, 33); o.set(b.subarray(33), 33 + c.length); return o;
+}
+/* A picture with at most 256 colours can be stored smaller without any loss. */
+function fewColours(d) { const px = new Uint32Array(d.buffer, d.byteOffset, d.length >> 2), ids = new Map(), map = new Uint8Array(px.length); let last = -1, li = 0; for (let i = 0; i < px.length; i++) { const c = px[i]; if (c !== last) { let k = ids.get(c); if (k === undefined) { if (ids.size === 256) return null; ids.set(c, k = ids.size); } last = c; li = k; } map[i] = li; } return { map, pal: [...ids.keys()] }; }
+/* Otherwise the best n colours are chosen; small errors are spread to the neighbours so gradients stay smooth. */
+function quantize(d, w, hh, n) {
+  const N = 1 << 17, cnt = new Uint32Array(N), sum = new Float64Array(N * 4), key = i => (d[i] >> 3) | (d[i + 1] >> 3) << 5 | (d[i + 2] >> 3) << 10 | (d[i + 3] >> 6) << 15;
+  for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) d[i] = d[i + 1] = d[i + 2] = 0; const k = key(i); cnt[k]++; for (let c = 0; c < 4; c++) sum[k * 4 + c] += d[i + c]; }
+  const bins = []; for (let k = 0; k < N; k++) if (cnt[k]) bins.push({ n: cnt[k], c: [0, 1, 2, 3].map(c => sum[k * 4 + c] / cnt[k]) });
+  const box = list => { let t = 0; const m = [0, 0, 0, 0], v = [0, 0, 0, 0]; for (const b of list) { t += b.n; for (let c = 0; c < 4; c++) m[c] += b.n * b.c[c]; } for (let c = 0; c < 4; c++) m[c] /= t; for (const b of list) for (let c = 0; c < 4; c++) v[c] += b.n * (b.c[c] - m[c]) ** 2; const ax = v.indexOf(Math.max(...v)); return { list, m, ax, e: list.length > 1 ? v[ax] : 0 }; };
+  const boxes = [box(bins)]; while (boxes.length < n) { let i = 0; boxes.forEach((b, k) => { if (b.e > boxes[i].e) i = k; }); const b = boxes[i]; if (b.e <= 0) break; const lo = b.list.filter(q => q.c[b.ax] <= b.m[b.ax]), hi = b.list.filter(q => q.c[b.ax] > b.m[b.ax]); if (!lo.length || !hi.length) { b.e = 0; continue; } boxes[i] = box(lo); boxes.push(box(hi)); }
+  let pal = boxes.map(b => b.m); const near = (r, g, b, a) => { let best = 0, min = 1e9; for (let i = 0; i < pal.length; i++) { const p = pal[i], x = r - p[0], y = g - p[1], z = b - p[2], q = a - p[3], e = x * x * .8 + y * y * 1.4 + z * z * .6 + q * q; if (e < min) { min = e; best = i; } } return best; };
+  for (let r = 0; r < 2; r++) { const acc = pal.map(() => [0, 0, 0, 0, 0]); for (const b of bins) { const q = acc[near(...b.c)]; q[4] += b.n; for (let c = 0; c < 4; c++) q[c] += b.c[c] * b.n; } pal = pal.map((p, i) => acc[i][4] ? acc[i].slice(0, 4).map(v => v / acc[i][4]) : p); }
+  pal = pal.map(p => p.map(Math.round)); const memo = new Int16Array(1 << 20).fill(-1), map = new Uint8Array(w * hh); let cur = new Float32Array(w * 3 + 6), nxt = new Float32Array(w * 3 + 6), err = 0; const lim = v => v < 0 ? 0 : v > 255 ? 255 : v;
+  for (let y = 0; y < hh; y++) { nxt.fill(0); for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, e = x * 3 + 3, r = lim(d[i] + cur[e]), g = lim(d[i + 1] + cur[e + 1]), b = lim(d[i + 2] + cur[e + 2]), a = d[i + 3], k = r >> 2 | (g >> 2) << 6 | (b >> 2) << 12 | (a >> 6) << 18; let q = memo[k]; if (q < 0) q = memo[k] = near((r >> 2) * 4.048, (g >> 2) * 4.048, (b >> 2) * 4.048, a); map[y * w + x] = q; const p = pal[q];
+    for (let c = 0; c < 3; c++) { const z = d[i + c] - p[c], f = ((c ? c > 1 ? b : g : r) - p[c]) * .7; err += z * z; cur[e + 3 + c] += f * .4375; nxt[e - 3 + c] += f * .1875; nxt[e + c] += f * .3125; nxt[e + 3 + c] += f * .0625; }
+  } [cur, nxt] = [nxt, cur]; }
+  return { map, pal: pal.map(p => (p[0] | p[1] << 8 | p[2] << 16 | p[3] << 24) >>> 0), db: 10 * Math.log10(65025 * w * hh * 3 / (err || 1)) };
+}
+async function palettePng({ map, pal }, w, hh) {
+  const bits = pal.length > 16 ? 8 : pal.length > 4 ? 4 : pal.length > 2 ? 2 : 1, per = 8 / bits, line = Math.ceil(w / per), raw = new Uint8Array((line + 1) * hh); for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) raw[y * (line + 1) + 1 + (x / per | 0)] |= map[y * w + x] << 8 - bits - x % per * bits;
+  const head = new Uint8Array(13), v = new DataView(head.buffer); v.setUint32(0, w); v.setUint32(4, hh); head[8] = bits; head[9] = 3; const alpha = pal.some(c => c >>> 24 < 255), parts = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('PLTE', Uint8Array.from(pal.flatMap(c => [c & 255, c >> 8 & 255, c >> 16 & 255]))), ...(alpha ? [chunk('tRNS', Uint8Array.from(pal, c => c >>> 24))] : []), chunk('IDAT', await flow(raw, 'deflate')), chunk('IEND', new Uint8Array(0))];
+  return u8of(new Blob(parts));
+}
+function exifTurn(b) { for (let i = 2; i + 4 < b.length && b[i] === 255 && b[i + 1] !== 0xDA;) { const n = 2 + b[i + 2] * 256 + b[i + 3]; if (b[i + 1] === 0xE1 && b[i + 4] === 69 && b[i + 5] === 120) try { const v = new DataView(b.buffer, b.byteOffset + i + 10, n - 10), le = v.getUint16(0) === 0x4949, at = v.getUint32(4, le); for (let k = 0; k < v.getUint16(at, le); k++) if (v.getUint16(at + 2 + k * 12, le) === 0x112) return v.getUint16(at + 10 + k * 12, le); } catch {} i += n; } return 1; }
+/* Gives { b, jpg } with the smaller picture, or null to keep the original. */
+async function shrinkPic(b, level, office) {
+  const { max, q, n, db } = LV[level], jpg = isJpg(b); if (!jpg && !isPng(b) || !jpg && (pngPart(b, 'acTL') || !window.CompressionStream) || office && jpg && exifTurn(b) > 1) return null;
+  const pic = await createImageBitmap(jpg && office ? plainJpeg(b) : new Blob([b], { type: jpg ? 'image/jpeg' : 'image/png' })), k = Math.min(1, max / Math.max(pic.width, pic.height)); if (pic.width * pic.height > 12e7) return pic.close(), null;
+  const c = h('canvas'), dpi = getDpi(b) * k; c.width = Math.max(1, Math.round(pic.width * k)); c.height = Math.max(1, Math.round(pic.height * k)); const g = c.getContext('2d', { willReadFrequently: !jpg }), w = c.width, hh = c.height; g.imageSmoothingQuality = 'high'; g.drawImage(pic, 0, 0, w, hh);
+  const enc = async (type, z) => u8of(await new Promise(r => c.toBlob(r, type, z))); let out = null, toJpg = false;
+  if (jpg) out = await enc('image/jpeg', q);
+  else {
+    const full = h('canvas'); full.width = pic.width; full.height = pic.height; const f = full.getContext('2d', { willReadFrequently: true }); f.drawImage(pic, 0, 0); const few = fewColours(f.getImageData(0, 0, pic.width, pic.height).data);
+    if (few) { out = await palettePng(few, pic.width, pic.height); full.width = 0; pic.close(); c.width = 0; out = setDpi(out, getDpi(b)); return out.length < b.length * .97 ? { b: out, jpg: false } : null; } full.width = 0;
+    const im = g.getImageData(0, 0, w, hh); let solid = true; for (let i = 3; i < im.data.length; i += 4) if (im.data[i] < 255) { solid = false; break; }
+    const z = quantize(im.data, w, hh, n); if (z.db >= db) out = await palettePng(z, w, hh); else out = await enc('image/png');
+    if (office && level > 1 && solid && z.db < 40) { const j = await enc('image/jpeg', q); if (j.length < Math.min(out.length, b.length) * .7) { out = j; toJpg = true; } }
+  }
+  pic.close(); c.width = 0; out = setDpi(out, dpi); return out.length < b.length * .97 ? { b: out, jpg: jpg || toJpg } : null;
+}
+async function shrinkOffice(b, level) {
+  const files = await unzip(b), dec = x => new TextDecoder().decode(x), enc = x => new TextEncoder().encode(x), types = files.find(f => f[0] === '[Content_Types].xml'); if (!types) throw halt('rzBad'); if (files.some(f => f[0].startsWith('_xmlsignatures/'))) throw halt('rzSigned');
+  /* Pictures used as a repeated pattern depend on their pixel size, so they stay. */
+  const rels = files.filter(f => f[0].endsWith('.rels')), fixed = new Set(); for (const f of files) if (f[0].endsWith('.xml') && dec(f[1]).includes('<a:tile')) { const r = rels.find(q => q[0] === f[0].replace(/([^/]+)$/, '_rels/$1.rels')); if (r) for (const m of dec(r[1]).matchAll(/media\/([^"]+)"/g)) fixed.add(m[1]); }
+  for (const f of files) {
+    const m = f[0].match(/^(?:word|ppt|xl)\/media\/([^/]+)\.(jpe?g|png)$/i); if (!m || fixed.has(m[1] + '.' + m[2]) || f[1].length < 4000) continue; let r; try { r = await shrinkPic(f[1], level, true); } catch (e) { console.info('Picture kept as it is:', f[0], e.message); } if (!r) continue;
+    if (r.jpg && /png/i.test(m[2])) { const old = 'media/' + m[1] + '.' + m[2] + '"', nw = m[1] + '_vdm.jpg', use = rels.filter(q => dec(q[1]).includes(old)); if (!use.length || dec(types[1]).includes(old) || files.some(q => q[0].endsWith('/media/' + nw))) continue; for (const q of use) q[1] = enc(dec(q[1]).split(old).join('media/' + nw + '"')); f[0] = f[0].replace(/[^/]+$/, nw); if (!/Extension="jpg"/i.test(dec(types[1]))) types[1] = enc(dec(types[1]).replace(/(<Types[^>]*>)/, '$1<Default Extension="jpg" ContentType="image/jpeg"/>')); }
+    f[1] = r.b; await nextFrame();
+  }
+  return u8of(zip(await packed(files)));
+}
+async function shrinkFile(b, level) {
+  if (isJpg(b) || isPng(b)) return (await shrinkPic(b, level))?.b || null;
+  if (b[0] === 0xD0 && b[1] === 0xCF) throw halt('rzOld'); if (b[0] === 80 && b[1] === 75) { if (!window.CompressionStream) throw halt('rzBad'); return shrinkOffice(b, level); }
+  const text = new TextDecoder('latin1').decode(b); if (!text.slice(0, 1100).includes('%PDF')) throw halt('rzBad'); if (/\/ByteRange\s*\[/.test(text)) throw halt('rzSigned');
+  await lib('pdflib'); const L = PDFLib; let doc; try { doc = await L.PDFDocument.load(b, { updateMetadata: false }); } catch (e) { throw halt(/encrypt/i.test(e.message) ? 'rzPass' : 'rzBad'); }
+  if ([...doc.context.enumerateIndirectObjects()].some(([, o]) => o instanceof L.PDFDict && o.has(L.PDFName.of('ByteRange')))) throw halt('rzSigned'); await shrinkPdf(L, doc, level); return doc.save({ updateFieldAppearances: false, useObjectStreams: true });
+}
+async function compressDialog() {
+  finishEdit(); let files = []; const doc = S.pages.length > 0, use = h('input', { type: 'checkbox', checked: doc }), covers = S.pages.flatMap(p => p.objs).filter(o => o.type === 'cover' || o.erase), sec = h('input', { type: 'checkbox', checked: covers.some(o => !o.erase && o.color !== '#ffffff') });
+  const list = h('div', { class: 'rzl' }), pickF = h('input', { type: 'file', multiple: true, hidden: true, accept: '.jpg,.jpeg,.png,.pdf,.docx,.docm,.xlsx,.xlsm,.pptx,.pptm,.doc,.xls,.ppt' }), show = () => { list.replaceChildren(...files.map(f => h('div', {}, h('span', {}, f.name, h('small', {}, sizeOf(f.size))), h('button', { type: 'button', title: t('rzOff'), 'aria-label': t('rzOff'), onclick: () => { files = files.filter(q => q !== f); show(); } }, h('i', { 'data-lucide': 'x' }))))); icons(); };
+  pickF.onchange = () => { files.push(...[...pickF.files].filter(f => !files.some(q => q.name === f.name && q.size === f.size && q.lastModified === f.lastModified))); pickF.value = ''; show(); };
+  const lv = h('div', { class: 'lvs', role: 'radiogroup', 'aria-label': t('rzLevel') }, ...[1, 2, 3].map(k => h('label', {}, h('input', { type: 'radio', name: 'rzlv', value: k, checked: k === 2 }), h('span', {}, h('b', {}, t('lv' + k)), h('small', {}, t('lv' + k + 'd'))))));
+  const body = [...(doc ? [h('label', { class: 'chk' }, use, h('span', { style: 'overflow-wrap:anywhere' }, t('rzOpen') + ': ', h('b', {}, S.name)))] : []), ...(covers.length ? [h('label', { class: 'chk' }, sec, h('span', {}, t('secure')))] : []), h('button', { class: 'btn', type: 'button', onclick: () => pickF.click() }, h('i', { 'data-lucide': 'folder-open' }), t('rzAdd')), pickF, h('p', { class: 'hint' }, t('rzTypes')), list, field('rzLevel', lv)];
+  for (;;) { if (await dialog(t('shrink'), body, [['cancel'], ['rzGo', true]]) !== 'rzGo') return; if (doc && use.checked || files.length) break; toast(t('rzNone'), true); }
+  const level = lv.querySelector(':checked').value, jobs = [...(doc && use.checked ? [null] : []), ...files], rows = [];
+  await withBusy('rzWork', async () => {
+    for (const [i, f] of jobs.entries()) {
+      busy(t('rzWork') + ' ' + (i + 1) + '/' + jobs.length + (f ? ': ' + f.name : '')); await nextFrame(); const row = { name: f ? f.name : S.name.replace(/\.pdf$/i, '') + '.pdf', was: f?.size || 0 }; rows.push(row);
+      try { if (f) { const b = await shrinkFile(new Uint8Array(await f.arrayBuffer()), level); if (b && b.length < row.was * .99) row.out = b; else row.note = t('rzSame'); } else { const r = await makePdf(S.pages, { secure: covers.length > 0 && sec.checked, level, pass: '' }); row.was = r.was; if (r.bytes.length < r.was * .99 || r.rastered) row.out = r.bytes; else row.note = t('rzSame'); if (r.rastered) toast(t('rasterNote')); if (r.missing.size) toast(t('missGlyph') + [...r.missing].join(' '), true); } }
+      catch (e) { if (!e.known) console.error(e); row.note = e.known ? e.message : t('rzBad'); }
+    }
+  });
+  const good = rows.filter(r => r.out), used = new Set(), named = good.map(r => { const m = r.name.match(/^(.*?)(\.[^.]*)$/) || [0, r.name, '']; let q = m[1] + '_nen' + m[2]; for (let i = 2; used.has(q.toLowerCase()); i++) q = m[1] + '_nen_' + i + m[2]; used.add(q.toLowerCase()); return [q, r.out]; });
+  const table = h('div', { class: 'rzl', style: 'max-height:48dvh' }, ...rows.map(r => h('div', {}, h('span', {}, r.name, h('small', {}, r.out ? sizeOf(r.was) + ' → ' + sizeOf(r.out.length) : r.note)), ...(r.out ? [h('b', { class: 'ok' }, (r.out.length > r.was ? '+' : '−') + Math.abs(Math.round((1 - r.out.length / r.was) * 100)) + '%')] : [])))), many = good.length > 1, dirs = many && !!window.showDirectoryPicker;
+  for (;;) {
+    const r = await dialog(t('rzDone'), [table, ...(good.length ? [h('p', { class: 'hint' }, t('rzOnly') + (dirs ? ' ' + t('dirHint') : ''))] : [])], !good.length ? [['close', true]] : many ? [['close'], ['saveZip', !dirs], ...(dirs ? [['saveDir', true]] : [])] : [['close'], [window.showSaveFilePicker ? 'pickPlace' : 'saveFile', true]]); if (!r || r === 'close') return;
+    const ext = named[0][0].match(/[^.]*$/)[0].toLowerCase(), to = await saveAt(many ? 'VDM_nen' : named[0][0], { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', pdf: 'application/pdf', docm: 'application/vnd.ms-word.document.macroEnabled.12', xlsm: 'application/vnd.ms-excel.sheet.macroEnabled.12', pptm: 'application/vnd.ms-powerpoint.presentation.macroEnabled.12' }[ext] || MIME[ext] || 'application/octet-stream', many && (r === 'saveZip' ? 'zip' : 'dir')); if (!to) continue;
+    const ok = await withBusy('saving', async () => { await to.put(named); return true; }); to.drop(); if (ok) return toast(t('saved') + ': ' + to.name);
+  }
 }
 async function addPictures(files) {
   if (!files.length) return; const ims = [], pages = [];
@@ -2922,7 +3080,7 @@ function dialog(title, body, buttons) {
 
 /* ===== RIBBON ===== */
 const RIBBON = {
-  file: [['file', [['open', 'act', 'folder-open'], ['save', 'act', 'save', 'pri'], ['share', 'act', 'share-2'], ['print', 'act', 'printer'], ['closeDoc', 'act', 'file-x']]], ['create', [['newDoc', 'act', 'file-plus'], ['picsPdf', 'act', 'images'], ['merge', 'act', 'combine']]], ['exportTo', [['extract', 'act', 'file-output'], ['split', 'act', 'split'], ['toImg', 'act', 'file-image'], ['toTxt', 'act', 'file-text']]]],
+  file: [['file', [['open', 'act', 'folder-open'], ['save', 'act', 'save', 'pri'], ['share', 'act', 'share-2'], ['print', 'act', 'printer'], ['closeDoc', 'act', 'file-x']]], ['create', [['newDoc', 'act', 'file-plus'], ['picsPdf', 'act', 'images'], ['merge', 'act', 'combine']]], ['exportTo', [['extract', 'act', 'file-output'], ['split', 'act', 'split'], ['toImg', 'act', 'file-image'], ['toTxt', 'act', 'file-text'], ['shrink', 'act', 'file-down']]]],
   home: [['file dup', [['open', 'act', 'folder-open'], ['save', 'act', 'save', 'pri']]], ['mode', [['select', 'tool', 'text-cursor'], ['hand', 'tool', 'hand'], ['smartCopy', 'act', 'clipboard-copy']]], ['editing', [['edit', 'tool', 'text-cursor-input'], ['text', 'tool', 'type'], ['image', 'act', 'image']], [['cutAny', 'act', 'scissors'], ['delAny', 'act', 'trash-2']]], ['annotate', [['hl', 'tool', 'highlighter']], [['ul', 'tool', 'underline'], ['st', 'tool', 'strikethrough'], ['note', 'tool', 'message-square-text'], ['pen', 'tool', 'pencil-line']]], ['protect', [['sign', 'act', 'signature'], ['cover', 'tool', 'eye-off']]], ['view', [['find', 'act', 'search']], [['zoomIn', 'act', 'zoom-in'], ['zoomOut', 'act', 'zoom-out'], ['fit', 'act', 'move-horizontal'], ['fitPage', 'act', 'maximize']]]],
   comment: [['mode', [['select', 'tool', 'text-cursor'], ['eraser', 'tool', 'eraser']]], ['removeG', [['delAny', 'act', 'trash-2'], ['cutAny', 'act', 'scissors'], ['clearColor', 'act', 'paint-bucket']]], ['markup', [['hl', 'tool', 'highlighter'], ['ul', 'tool', 'underline'], ['st', 'tool', 'strikethrough']]], ['annotate', [['note', 'tool', 'message-square-text'], ['text', 'tool', 'type']]], ['drawing', [['pen', 'tool', 'pencil-line']], [['rect', 'tool', 'square'], ['ellipse', 'tool', 'circle'], ['line', 'tool', 'minus'], ['arrow', 'tool', 'move-up-right']]], ['insert', [['stamp', 'act', 'stamp'], ['sign', 'act', 'signature'], ['image', 'act', 'image']]]],
   organize: [['rotateG', [['rotL', 'act', 'rotate-ccw'], ['rotR', 'act', 'rotate-cw'], ['crop', 'act', 'crop']]], ['pages', [['blank', 'act', 'file-plus'], ['merge', 'act', 'combine'], ['picsPdf', 'act', 'images'], ['extract', 'act', 'file-output'], ['split', 'act', 'split'], ['dupPage', 'act', 'copy-plus'], ['delPage', 'act', 'trash-2']]], ['order', [['moveUp', 'act', 'arrow-up'], ['moveDown', 'act', 'arrow-down']]], ['marks', [['pageNum', 'act', 'hash'], ['watermark', 'act', 'droplets']]]],
@@ -2934,7 +3092,7 @@ const RIBBON = {
 const TINT = { split: '#c07a00', crop: '#c07a00', shrink: '#12803c', lock: '#b3131b', open: '#c07a00', save: '#b3131b', share: '#12803c', print: '#4b5d73', closeDoc: '#c0121b', newDoc: '#12803c', picsPdf: '#0f8577', merge: '#7a3fb0', extract: '#1f6fc4', toImg: '#0f8577', toTxt: '#1f6fc4', select: '#1f6fc4', hand: '#4b5d73', smartCopy: '#0f8577', edit: '#c0121b', text: '#1f6fc4', image: '#12803c', hl: '#b98600', ul: '#c0121b', st: '#c0121b', note: '#c07a00', pen: '#7a3fb0', sign: '#1f3fa8', cover: '#4b4b4b', find: '#1f6fc4', eraser: '#c2487d', stamp: '#c0121b', rotL: '#12803c', rotR: '#12803c', blank: '#1f6fc4', dupPage: '#7a3fb0', delPage: '#c0121b', moveUp: '#c07a00', moveDown: '#c07a00', pageNum: '#1f6fc4', watermark: '#0f7fa8', ocrAct: '#7a3fb0', themeAct: '#c07a00', skinAct: '#7a3fb0', about: '#1f6fc4', guide: '#c0121b', cafe: '#c97600', quickAct: '#0068ff', mascotAct: '#b98600', delAny: '#c0121b', cutAny: '#c07a00', clearColor: '#7a3fb0' };
 /* Drawn icons used by every theme except the default one. Their colours follow the theme. */
 const ART = { edit: 'edit', toTxt: 'export', merge: 'merge', split: 'split', shrink: 'shrink', sign: 'sign', smartCopy: 'scan', hl: 'hl', stamp: 'stamp', lock: 'lock', image: 'image', rotR: 'rot', rotL: 'rot', ocrAct: 'ocr', pageNum: 'num', delPage: 'del', delAny: 'del', side: 'order', crop: 'crop', cover: 'redact', guide: 'book', print: 'print', share: 'cloud', picsPdf: 'pics', find: 'find', watermark: 'layers' };
-const FREE = ['merge', 'open', 'newDoc', 'picsPdf', 'guide', 'keys', 'about', 'install', 'full', 'themeAct', 'skinAct', 'cafe', 'quickAct', 'mascotAct'];
+const FREE = ['shrink', 'merge', 'open', 'newDoc', 'picsPdf', 'guide', 'keys', 'about', 'install', 'full', 'themeAct', 'skinAct', 'cafe', 'quickAct', 'mascotAct'];
 const labelOf = k => ({ side: 'pages', props: 'properties', undo: 'undo' }[k] || k);
 function labels(root) { root.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); root.querySelectorAll('[data-tip]').forEach(e => { e.title = t(e.dataset.tip); e.setAttribute('aria-label', e.title); }); }
 function showTab(k) {
@@ -2987,7 +3145,7 @@ function showProps() { const a = $('#app').classList; if (innerWidth > 900) retu
 $('#viewer').addEventListener('pointerdown', e => { const a = $('#app').classList; if (a.contains('mauto') && !e.target.closest('.ftb')) a.remove('mprops', 'mauto'); }, true);
 let installEvt = null, closing = false;
 const ACT = {
-  open: () => pick('#fPdf'), share: sharePdf, crop: cropDialog, shrink: () => savePdf(S.pages, '_nho', { title: 'shrink', level: '1' }), lock: () => savePdf(S.pages, '_matkhau', { title: 'lock', lock: true }), save: () => savePdf(S.pages, '_edited'), undo: () => travel(-1), redo: () => travel(1), smartCopy, image: () => pick('#fImg'), sign: signDialog,
+  open: () => pick('#fPdf'), share: sharePdf, crop: cropDialog, shrink: compressDialog, lock: () => savePdf(S.pages, '_matkhau', { title: 'lock', lock: true }), save: () => savePdf(S.pages, '_edited'), undo: () => travel(-1), redo: () => travel(1), smartCopy, image: () => pick('#fImg'), sign: signDialog,
   rotL: () => rotate(-90), rotR: () => rotate(90), blank: addBlank, merge: () => pick('#fMerge'), extract: () => { const a = targets(); savePdf(a, '_p' + a.map(p => S.pages.indexOf(p) + 1).slice(0, 6).join('-')); }, delPage: deletePages,
   ...MORE, side: () => togglePanel('side'), props: () => togglePanel('props'), prev: () => goto(S.cur - 1), next: () => goto(S.cur + 1), zoomIn: () => zoomBy(1.2), zoomOut: () => zoomBy(1 / 1.2), fit: fitWidth,
   newDoc: async () => await okToDiscard() && startDoc('VDM.pdf', [blankPage(595.28, 841.89)]), reopen: () => { closing = false; $('#bye').hidden = true; },
