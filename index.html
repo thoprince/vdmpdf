@@ -84,7 +84,7 @@ button:disabled{opacity:.38;cursor:default}
 #ribbon{display:flex;min-height:90px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 6px 3px;touch-action:pan-x}
 #ribbon::-webkit-scrollbar{display:none}
 .grp{display:flex;flex-direction:column;flex:none;padding:0 7px;border-right:1px solid var(--line)}
-.grp:last-child{border:0}
+.grp:last-child{border:0} .grp.dup{display:none}
 .grp>div{display:flex;gap:2px;flex:1}
 .grp>small{text-align:center;color:var(--mut);font-size:11px;line-height:16px}
 .rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:54px;height:62px;padding:3px 5px;border:1px solid transparent;border-radius:9px;font-size:12px;white-space:nowrap}
@@ -206,7 +206,7 @@ aside>header{display:flex;align-items:center;justify-content:space-between;paddi
 
 /* ===== WELCOME ===== */
 #welcome{position:absolute;inset:0;overflow:auto;z-index:10;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:16px;padding:18px}
-#welcome>*{width:min(1000px,100%);flex:none}
+#welcome>*{width:min(1000px,100%,max(640px,112vh));flex:none}
 #welcome .ban{position:relative;border-radius:14px;box-shadow:var(--shadow);container-type:inline-size;overflow:hidden} .ban .old{display:block;width:100%} .ban .new,.bot .new{display:none}
 .ban .cap{margin:0;font-weight:700;text-transform:uppercase;text-wrap:balance} .ban>.cap{position:absolute;left:42%;width:49%;top:69.5%;text-align:center;font-size:2.05cqw;line-height:1.4;color:#f0d193;text-shadow:0 1px 3px #000a}
 html:not([data-skin=std]) :is(.ban>.old,.ban>.cap,.bot>.old){display:none} html:not([data-skin=std]) :is(.ban,.bot) .new{display:flex}
@@ -226,6 +226,20 @@ html:not([data-skin=std]) #drop{padding:52px 48px;border:1px solid transparent;b
 .feat span{display:flex;flex-direction:column;align-items:center;gap:3px;width:82px}
 .feat img{width:50px;height:50px}
 #welcome .bot .old{border-radius:10px;width:100%} .bot .old{display:block}
+
+.obar{display:flex;align-items:center;justify-content:space-between;gap:0;position:sticky;top:-8px;margin:-8px -8px 6px;padding:7px 8px!important;background:var(--panel);border-bottom:1px solid var(--line);z-index:1}
+#outline .obar button{display:inline-flex;width:auto;align-items:center;justify-content:center;gap:5px;padding:6px 7px} #outline .obar button:first-child{color:var(--accent)} #outline .obar button:disabled{opacity:.35} .obar .lucide{width:16px;height:16px}
+#outline .oi{display:flex;gap:8px;align-items:baseline} #outline .oi span{flex:1;min-width:0} #outline .oi i{font-style:normal;color:var(--mut);font-size:12px} #outline .oi.on{background:var(--act)}
+#recent{padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)} #recent header{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap} #recent header b{font-size:16px;color:var(--accent);margin-right:auto} #recent .chk{font-size:13px} #recent header button{font-size:13px;color:var(--mut);padding:5px 8px;border-radius:7px} #recent header button:hover{background:var(--hover)}
+#recent ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:7px} #recent li{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;min-width:0} #recent li:hover{background:var(--hover)} #recent li>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 0 9px 11px;text-align:left} #recent li span{min-width:0;display:grid} #recent li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600} #recent small{color:var(--mut)} #recent li .lucide{flex:none;width:20px;height:20px;color:var(--accent)} #recent li>button:last-child{flex:none;width:40px;height:44px;display:grid;place-items:center} #recent li>button:last-child .lucide{width:15px;height:15px;color:var(--mut)}
+button{touch-action:manipulation} .tb:active,.sb:active,.rb:active,.tab:active,#skinMenu button:active,#langMenu button:active{filter:brightness(1.25)}
+dialog.scan{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;background:#101214;color:#fff;overflow:hidden} .scan[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.scan header{display:flex;align-items:center;gap:8px;padding:8px 10px} .scan header p{flex:1;margin:0;text-align:center;font-size:14px} .scan header button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#ffffff1f}
+.scst{position:relative;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none} .scst>*{position:absolute;inset:0;width:100%;height:100%} .scst>video,.scst>.still{object-fit:contain} .scst polygon{fill:#22e06a2e;stroke:#22e06a;stroke-linejoin:round} .scst circle{fill:#22e06a59;stroke:#fff;cursor:grab}
+.scst>.loupe{inset:8px auto auto 8px;width:124px;height:124px;border-radius:50%;border:3px solid #22e06a;background:#000}
+.scm{display:flex;justify-content:center;gap:7px;padding:9px 8px 0;flex-wrap:wrap} .scm button{padding:8px 13px;border-radius:20px;background:#ffffff1a;font-size:13.5px} .scm button.on{background:#22c55e;color:#062812;font-weight:700}
+.scf{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:11px 12px calc(13px + env(safe-area-inset-bottom))} .scf>:last-child{justify-self:end} .scf>:first-child{justify-self:start} .scan .shut{width:68px;height:68px;border-radius:50%;background:#fff;border:5px solid #101214;box-shadow:0 0 0 4px #fff} .scan .shut:active{background:#22c55e} .scan .shut:disabled{opacity:.35}
+.scl{display:flex;gap:7px;overflow-x:auto;padding:9px 12px 0;justify-content:safe center} .scl button{flex:none;height:62px;border:2px solid #ffffff55;border-radius:6px;overflow:hidden} .scl canvas{height:100%;display:block} .scan .btn:not(.pri){background:#ffffff1f;border-color:#ffffff40;color:#fff} .scan [hidden]{display:none!important}
 
 /* ===== DIALOG / TOAST ===== */
 dialog{border:1px solid var(--gold);border-radius:15px;padding:0;background:var(--panel);color:var(--txt);width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 30px);box-shadow:0 16px 60px #0008}
@@ -352,6 +366,16 @@ dialog input[type=search]{width:100%;padding:9px 11px;border:1px solid var(--lin
   .rb,.sb.lab{flex-direction:row;height:42px;gap:6px;padding:2px 8px} .rb .ic,.sb.lab .ic{width:30px;height:30px} .rb .ic .lucide,.sb.lab .ic .lucide{width:19px;height:19px}
   #ribbon{padding:2px 4px} #status{padding-top:1px;padding-bottom:calc(1px + env(safe-area-inset-bottom))} #status .sb{height:38px} #props{max-height:88%!important}
 }
+/* Phone held upright: the tools of a tab lie open in a grid, nothing is hidden to the side */
+@media (max-width:560px) and (min-height:481px){
+  #ribbon{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px 3px;padding:8px 6px 9px;max-height:48dvh;overflow:hidden auto;touch-action:pan-y} .grp:not(.dup),.grp>div,.grp>div>.g2{display:contents!important} #ribL,#ribR{display:none!important}
+  .rb,.sb.lab{width:100%;min-width:0;height:66px;padding:5px 1px 2px;gap:4px;justify-content:flex-start;font-size:11.5px;line-height:1.15;white-space:normal;text-align:center;text-wrap:balance}
+  #title .tb{border-color:transparent;background:none;min-width:36px;padding:0 5px} #title .menuwrap .tb[aria-expanded=true]{background:var(--tbh)} #qat .sb .lucide,#title .tb .lucide{width:20px;height:20px}
+  .off #status{display:none} #welcome{padding-bottom:120px}
+  #drop .row{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%} #drop .btn{width:100%;min-height:50px;padding:8px 6px;font-size:14.5px} #drop .btn.pri,#drop #btnInstall{grid-column:1/-1} #drop .btn.pri{font-size:16.5px} #drop #btnInstall{min-height:42px;background:none}
+  .feat{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:10px 4px!important} .feat>span{width:auto!important} #recent{padding:12px}
+  .dfoot .btn{flex:1 1 auto}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -385,11 +409,13 @@ dialog input[type=search]{width:100%;padding:9px 11px;border:1px solid var(--lin
         <h1 data-t="dropTitle"></h1><p data-t="dropSub"></p>
         <div class="row" style="justify-content:center">
           <button class="btn pri" data-act="open"><i data-lucide="folder-open"></i><span data-t="openPdf"></span></button>
+          <button class="btn" data-act="scanDoc"><i data-lucide="camera"></i><span data-t="scanDoc"></span></button>
           <button class="btn" data-act="newDoc"><i data-lucide="file-plus"></i><span data-t="newDoc"></span></button>
           <button class="btn" id="btnInstall" data-act="install"><i data-lucide="monitor-down"></i><span data-t="install"></span></button>
         </div>
         <div class="feat" id="feat"></div>
       </div>
+      <div id="recent" hidden></div>
       <div class="bot"><img class="old" data-img="bot" alt="Copyright © Thọ Prince IT"><div class="new"><img class="art" data-img="art" alt=""><span>Thọ Prince IT</span></div></div>
     </section>
   </div>
@@ -414,6 +440,7 @@ dialog input[type=search]{width:100%;padding:9px 11px;border:1px solid var(--lin
 <input type="file" id="fMerge" accept="application/pdf,.pdf" multiple hidden>
 <input type="file" id="fImg" accept="image/*" hidden>
 <input type="file" id="fPics" accept="image/*" multiple hidden>
+<input type="file" id="fScan" accept="image/*" multiple hidden>
 
 <script>
 /* ===== EMBEDDED IMAGES ===== */
@@ -626,7 +653,8 @@ function lib(name) {
     document.head.append(h('script', { src, integrity, crossorigin: 'anonymous', onload: ok, onerror: () => { delete libs[name]; no(new Error(t('noNet'))); } }));
   });
 }
-const icons = () => window.lucide?.createIcons();
+/* Only icons not drawn yet: finished ones lose the mark, so a click no longer redraws every icon in the app. */
+const icons = () => { if (window.lucide && document.querySelector('i[data-lucide]')) { lucide.createIcons(); $$('svg[data-lucide]').forEach(e => e.removeAttribute('data-lucide')); } };
 function toast(msg, err) { const e = h('div', { class: 'toast' + (err ? ' err' : '') }, msg); $('#toasts').append(e); setTimeout(() => e.remove(), err ? 7000 : 3500); }
 function busy(msg) { $('#busy').hidden = !msg; $('#busy span').textContent = msg || ''; }
 const nextFrame = () => new Promise(r => setTimeout(r, 30));
@@ -805,6 +833,17 @@ const T = {
   shareZalo: ["Zalo Web","Zalo Web","Zalo Web"],
   shareOther: ["Ứng dụng khác","Another app","其他应用"],
   shareNo: ["Trình duyệt này không gửi tệp trực tiếp được. Tệp đã được tải về, bạn mở Zalo hoặc email rồi đính kèm tệp đó.","This browser cannot send files directly. The file was downloaded, so attach it in Zalo or email.","此浏览器无法直接发送文件。文件已下载，请在 Zalo 或邮件中添加附件。"],
+  scanDoc: ["Quét tài liệu","Scan document","扫描文档"], scanDocTip: ["Chụp giấy bằng camera, tự dò mép và làm phẳng thành PDF","Photograph paper with the camera; edges are found and flattened into a PDF","用相机拍摄纸张，自动识别边缘并拉平为 PDF"],
+  scSeen: ["Đã thấy tờ giấy. Bấm nút tròn để chụp","Paper found. Press the round button","已识别纸张，请按圆形按钮拍摄"], scLook: ["Đưa cả tờ giấy vào khung hình","Fit the whole sheet in the frame","请将整张纸放入画面"],
+  scFix: ["Kéo 4 góc nếu viền xanh chưa khớp mép giấy","Drag the corners if the green line misses the paper edge","若绿框未对齐纸张边缘，请拖动四角"], scMiss: ["Chưa thấy mép giấy. Kéo 4 góc vào đúng góc tờ giấy","No paper edge found. Drag the corners onto the sheet","未识别到边缘，请将四角拖到纸张角上"],
+  scWork: ["Đang làm phẳng...","Flattening...","正在拉平..."], scStart: ["Đang mở camera...","Starting the camera...","正在打开相机..."], scNoCam: ["Không mở được camera. Hãy cho phép trình duyệt dùng camera, hoặc bấm Chọn ảnh.","The camera could not be opened. Allow camera access in the browser, or choose photos.","无法打开相机。请允许浏览器使用相机，或选择照片。"],
+  scPick: ["Chọn ảnh","Choose photos","选择照片"], scShot: ["Chụp","Take photo","拍摄"], scAgain: ["Chụp lại","Retake","重拍"], scSkip: ["Bỏ ảnh này","Skip","跳过"], scUse: ["Dùng trang này","Use this page","使用此页"], scDone: ["Tạo PDF","Create PDF","创建 PDF"], scAdd: ["Thêm vào tệp","Add to file","添加到文件"], scTorch: ["Bật tắt đèn","Light on or off","开关手电筒"],
+  scPage: ["Trang đã quét","Scanned page","已扫描页面"], scLeave: ["Bỏ các trang vừa quét?","Discard the scanned pages?","放弃已扫描的页面？"], scKeep: ["Quét tiếp","Keep scanning","继续扫描"], scDrop: ["Bỏ hết","Discard","放弃"], scMode: ["Kiểu ảnh","Picture style","图片样式"],
+  scEn: ["Tăng cường","Enhanced","增强"], scGr: ["Xám","Grey","灰度"], scBw: ["Đen trắng","Black & white","黑白"], scOr: ["Ảnh gốc","Original","原图"],
+  onePage: ["Trang","Page","页"], mkAdd: ["Thêm mục","Add entry","添加条目"], mkAddTip: ["Thêm trang đang xem vào mục lục","Add the current page to the outline","将当前页添加到目录"], mkName: ["Tên mục","Entry name","条目名称"], mkRen: ["Đổi tên","Rename","重命名"], mkIn: ["Lùi vào làm mục con","Make it a sub-entry","设为子条目"], mkOut: ["Đưa ra mục cấp trên","Move up a level","提升一级"], mkDel: ["Xóa mục","Delete entry","删除条目"],
+  recT: ["Mở gần đây","Recent files","最近打开"], recKeep: ["Ghi nhớ tệp đã mở","Remember opened files","记住打开过的文件"], recClear: ["Xóa danh sách","Clear list","清除列表"], recDrop: ["Bỏ khỏi danh sách","Remove from list","从列表移除"], recGone: ["Không mở được tệp này. Tệp có thể đã bị chuyển chỗ, đổi tên hoặc xóa.","This file could not be opened. It may have been moved, renamed or deleted.","无法打开此文件，可能已被移动、重命名或删除。"], recDeny: ["Cần cho phép đọc tệp để mở lại.","Allow reading the file to open it again.","需要允许读取文件才能重新打开。"],
+  q12: ["Danh sách mở gần đây lưu những gì?","What does the recent files list keep?","最近打开列表保存了什么？"],
+  a12: ["Danh sách chỉ nằm trên máy này, tối đa 8 tệp. Với Edge và Chrome trên máy tính, ứng dụng chỉ nhớ chỗ của tệp. Trên điện thoại và trình duyệt khác, ứng dụng giữ một bản sao của tệp dưới 25 MB để mở lại được. Nếu dùng chung máy với người khác, hãy tắt \"Ghi nhớ tệp đã mở\" ở màn hình đầu, danh sách và bản sao sẽ bị xóa.","The list stays on this device and holds up to 8 files. In Edge and Chrome on a computer the app only remembers where a file is. On phones and in other browsers it keeps a copy of files under 25 MB so they can be opened again. On a shared device, turn off \"Remember opened files\" on the start screen; the list and the copies are then removed.","列表仅保存在本机，最多 8 个文件。在电脑的 Edge 和 Chrome 中，应用只记住文件位置；在手机和其他浏览器中，会保留 25 MB 以下文件的副本以便重新打开。若与他人共用设备，请在首页关闭“记住打开过的文件”，列表和副本将被删除。"],
   q9: ["Lỡ tắt ứng dụng khi chưa lưu thì sao?","What if the app closes before I save?","未保存就关闭了怎么办？"],
   a9: ["Ứng dụng tự lưu bản nháp trên máy sau mỗi thay đổi. Mở lại ứng dụng và bấm \"Mở lại\" để làm tiếp. Bản nháp tự xóa khi bạn lưu tệp hoặc chọn bỏ thay đổi. Nó chỉ nằm trên máy này, không gửi lên mạng.","The app keeps a draft on this device after every change. Open the app again and press \"Open it\" to continue. The draft is removed when you save the file or discard the changes. It stays on this device and is never uploaded.","每次更改后应用都会在本机自动保存草稿。重新打开应用并点击“重新打开”即可继续。保存文件或放弃更改后草稿会自动删除。草稿仅保存在本机，不会上传。"],
   fieldFail: ["không ghi được nội dung các ô đã điền.","the form fields could not be written.","无法写入表单内容。"],
@@ -890,7 +929,7 @@ function applyLang() {
   $$('[data-tip]').forEach(e => { e.title = t(e.dataset.tip); e.setAttribute('aria-label', e.title); });
   $$('#langMenu button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
   if (S.pages.length) { drawFtb(); }
-  renderProps();
+  renderProps(); recNext(() => {});
 }
 
 /* ===== STATE ===== */
@@ -927,6 +966,7 @@ function runName(s) {
   e.style.visibility = s ? '' : 'hidden'; for (const i of e.firstChild.children) if (i.textContent !== s) i.textContent = s;
 }
 function histUi() {
+  drawOutline();
   const on = S.pages.length > 0;
   $$('[data-act=undo]').forEach(b => b.disabled = !on || H.i <= 0);
   $$('[data-act=redo]').forEach(b => b.disabled = !on || H.i >= H.list.length - 1);
@@ -946,7 +986,7 @@ function draftSave() {
   return draftNext(async () => {
     if (!dirty()) return; const pages = JSON.stringify(S.pages), srcs = [...new Set(S.pages.map(p => p.src).filter(Boolean))], ims = [...new Set(S.pages.flatMap(p => p.objs).map(o => o.img).filter(Boolean))], fresh = [];
     for (const k of srcs) if (!DRAFT.kept.has(k) && sources.has(k)) fresh.push(['src/' + k, sources.get(k).bytes, k]); for (const k of ims) if (!DRAFT.kept.has(k) && images.has(k)) { const { url, w, h } = images.get(k); fresh.push(['img/' + k, { url, w, h }, k]); }
-    await draftDo('readwrite', st => { for (const [k, v] of fresh) st.put(v, DRAFT.id + '/' + k); st.put({ name: S.name, pages, srcs, ims, cur: S.cur, at: Date.now() }, DRAFT.id + '/meta'); }); fresh.forEach(x => DRAFT.kept.add(x[2]));
+    await draftDo('readwrite', st => { for (const [k, v] of fresh) st.put(v, DRAFT.id + '/' + k); st.put({ v: 21, name: S.name, pages, srcs, ims, cur: S.cur, at: Date.now() }, DRAFT.id + '/meta'); }); fresh.forEach(x => DRAFT.kept.add(x[2]));
     $('#fname').title = t('draftKept') + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   });
 }
@@ -969,6 +1009,7 @@ async function draftOpen(m) {
     const pages = JSON.parse(m.pages), ims = []; for (const k of m.srcs) { const bytes = await draftDo('readonly', s => s.get(m.id + '/src/' + k)), pdf = bytes && await loadPdf(bytes); if (!pdf) { busy(); if (!bytes) toast(t('draftFail'), true); return; } sources.set(k, { bytes, pdf }); }
     for (const k of m.ims) { const im = await draftDo('readonly', s => s.get(m.id + '/img/' + k)); if (im) ims.push([k, im]); }
     await Promise.all(pages.flatMap(p => p.objs).filter(o => o.type === 'text').map(needFonts)).catch(e => toast(e.message, true));
+    if (!m.v) for (const k of m.srcs) for (const [i, a] of await readMarks(k)) { const p = pages.find(p => p.src === k && p.idx === i); if (p) p.marks = a; }
     startDoc(m.name, pages, ims); H.saved = -1; histUi(); if (m.cur) goto(clamp(m.cur, 0, pages.length - 1)); await draftSave(); draftDrop(m.id);
   } catch (e) { console.error(e); toast(t('draftFail'), true); }
   busy();
@@ -1217,6 +1258,7 @@ async function readPdf(file) {
     const part = await Promise.all(Array.from({ length: Math.min(40, pdf.numPages - i) }, (_, k) => pdf.getPage(i + k + 1)));
     part.forEach((pg, k) => { const v = pg.view; pages.push({ id: uid(), src: id, idx: i + k, view: v, w: v[2] - v[0], h: v[3] - v[1], rot: ((pg.rotate % 360) + 360) % 360, objs: [] }); });
   }
+  for (const [i, m] of await readMarks(id)) if (pages[i]) pages[i].marks = m;
   return pages;
 }
 /* A cropped page answers with its own window, so drawing, text, links and fields all line up with it. */
@@ -1225,11 +1267,38 @@ async function getPg(p) {
   return new Proxy(pg, { get: (o, k) => { if (k === 'view') return p.view; if (k === 'getViewport') return a => o.getViewport.call({ view: p.view, rotate: o.rotate, userUnit: o.userUnit }, a); const v = Reflect.get(o, k, o); return typeof v === 'function' ? v.bind(o) : v; } });
 }
 const blankPage = (w, hh) => ({ id: uid(), src: null, view: [0, 0, w, hh], w, h: hh, rot: 0, objs: [] });
-async function openFile(file) {
+async function openFile(file, handle) {
   if (!file || !await okToDiscard()) return;
-  busy(t('loading'));
-  try { const pages = await readPdf(file); if (pages) startDoc(file.name, pages); } catch (e) { toast(e.message, true); }
-  busy();
+  busy(t('loading')); let ok = false;
+  try { const pages = await readPdf(file); if (pages) { startDoc(file.name, pages); ok = true; } } catch (e) { toast(e.message, true); }
+  busy(); if (ok) recNext(() => recAdd(file, handle, S.pages.length));
+}
+/* Recent files: a file handle where the browser has them, otherwise a copy kept in this browser. */
+const REC = { max: 8, big: 25 * 1048576, queue: Promise.resolve(), run: 0 }, recNext = fn => REC.queue = REC.queue.then(fn).then(recDraw).catch(e => console.info('Recent:', e?.message || e));
+const recDb = () => REC.db ||= new Promise((ok, no) => { const r = indexedDB.open('vdmpdf-recent', 1); r.onupgradeneeded = () => { r.result.createObjectStore('list'); r.result.createObjectStore('data'); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+async function recDo(mode, fn) { const db = await recDb(); return new Promise((ok, no) => { const x = db.transaction(['list', 'data'], mode), r = fn(x.objectStore('list'), x.objectStore('data')); x.oncomplete = () => ok(r?.result); x.onabort = x.onerror = () => no(x.error); }); }
+const recAll = async () => (await recDo('readonly', l => l.getAll())).sort((a, b) => b.at - a.at), recDel = id => recDo('readwrite', (l, d) => { l.delete(id); d.delete(id); });
+async function recAdd(file, handle, n) {
+  if (!store.get('recent', true) || !handle && file.size > REC.big) return; const all = await recAll(); let old = null;
+  for (const r of all) if (r.name === file.name && (handle ? r.handle && await r.handle.isSameEntry(handle) : !r.handle && r.size === file.size)) { old = r; break; }
+  const it = { id: old?.id || uid(), name: file.name, size: file.size, n, at: Date.now(), ...(handle ? { handle } : {}) }, data = handle ? null : new Uint8Array(await file.arrayBuffer());
+  const gone = all.filter(r => r !== old).slice(REC.max - 1); await recDo('readwrite', (l, d) => { l.put(it, it.id); if (data) d.put(data, it.id); gone.forEach(r => { l.delete(r.id); d.delete(r.id); }); });
+}
+async function recOpen(r) {
+  try {
+    if (r.handle) { if (await r.handle.queryPermission({ mode: 'read' }) !== 'granted' && await r.handle.requestPermission({ mode: 'read' }) !== 'granted') return toast(t('recDeny'), true); return await openFile(await r.handle.getFile(), r.handle); }
+    const b = await recDo('readonly', (l, d) => d.get(r.id)); if (!b) throw 0; await openFile(new File([b], r.name, { type: 'application/pdf' }));
+  } catch (e) { console.info('Recent:', e?.message || e); toast(t('recGone'), true); recNext(() => recDel(r.id)); }
+}
+async function recDraw() {
+  const run = ++REC.run, on = store.get('recent', true), all = on ? await recAll() : [], box = $('#recent'); if (run !== REC.run) return; box.hidden = on && !all.length; if (box.hidden) return;
+  const day = r => new Date(r.at).toLocaleString({ vi: 'vi-VN', en: 'en-GB', zh: 'zh-CN' }[lang], { dateStyle: 'short', timeStyle: 'short' });
+  box.replaceChildren(h('header', {}, h('b', {}, t('recT')), h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: on, onchange: e => { store.set('recent', e.target.checked); recNext(() => e.target.checked || recDo('readwrite', (l, d) => { l.clear(); d.clear(); })); } }), h('span', {}, t('recKeep'))), ...(all.length ? [h('button', { onclick: () => recNext(() => recDo('readwrite', (l, d) => { l.clear(); d.clear(); })) }, t('recClear'))] : [])),
+    ...(all.length ? [h('ul', {}, ...all.map(r => h('li', {}, h('button', { title: r.name, onclick: () => recOpen(r) }, h('i', { 'data-lucide': 'file-text' }), h('span', {}, h('b', {}, r.name), h('small', {}, day(r) + ' · ' + sizeOf(r.size) + ' · ' + r.n + ' ' + t('onePage').toLowerCase()))), h('button', { title: t('recDrop'), 'aria-label': t('recDrop') + ': ' + r.name, onclick: () => recNext(() => recDel(r.id)) }, h('i', { 'data-lucide': 'x' })))))] : [])); if (window.lucide) icons();
+}
+async function openPick() {
+  if (!window.showOpenFilePicker) return pick('#fPdf'); let f; try { [f] = await showOpenFilePicker({ id: 'vdmpdf', types: [{ description: 'PDF', accept: { 'application/pdf': ['.pdf'] } }] }); } catch (e) { if (e.name !== 'AbortError') pick('#fPdf'); return; }
+  try { await openFile(await f.getFile(), f); } catch (e) { console.error(e); toast(t('openFail'), true); }
 }
 function startDoc(name, pages, ims) {
   const used = new Set(pages.map(p => p.src));
@@ -1405,10 +1474,11 @@ function linkAt(ev) {
   if (!['select', 'hand'].includes(S.tool) || ev.target.closest?.('[data-o],[data-h],.ftb,textarea')) return null; const el = ev.target.closest?.('.page'); if (!el?._links?.length) return null;
   const p = pageOf(el._id), [x, y] = clientToBase(p, ev.clientX, ev.clientY), a = el._links.find(l => x >= l.x0 && x <= l.x1 && y >= l.y0 && y <= l.y1); return a && { a, p };
 }
+function goY(i, y, x) { goto(i); const p = S.pages[i]; if (y == null) return; const [, v] = baseToDisp(p, (x || 0) - p.view[0], p.view[3] - y); $('#viewer').scrollTop = pageEl(p).offsetTop + Math.max(0, v) * S.zoom - 14; }
 async function followDest(src, dest) {
   try {
     const pdf = sources.get(src).pdf, d = typeof dest === 'string' ? await pdf.getDestination(dest) : dest; if (!d) return; const idx = typeof d[0] === 'object' ? await pdf.getPageIndex(d[0]) : d[0], i = S.pages.findIndex(p => p.src === src && p.idx === idx); if (i < 0) return toast(t('noTarget'), true);
-    goto(i); const p = S.pages[i]; if (d[1]?.name === 'XYZ' && d[3] != null) { const [, v] = baseToDisp(p, (d[2] || 0) - p.view[0], p.view[3] - d[3]); $('#viewer').scrollTop = pageEl(p).offsetTop + Math.max(0, v) * S.zoom - 14; }
+    goY(i, d[1]?.name === 'XYZ' ? d[3] : null, d[2]);
   } catch (e) { console.error(e); toast(t('noTarget'), true); }
 }
 let downAt = [0, 0];
@@ -1421,11 +1491,39 @@ $('#viewer').addEventListener('click', async e => {
 });
 $('#pickAll').onclick = () => { if (S.picks.size) S.picks.clear(); else S.pages.forEach(p => S.picks.add(p.id)); pageUi(); };
 function sideTab(k) { $('#pickAll').hidden = $('#thumbs').hidden = k !== 'pages'; $('#outline').hidden = k !== 'outline'; $$('#side .st').forEach(b => b.classList.toggle('on', b.dataset.st === k)); }
-async function loadOutline() {
-  const src = S.pages.find(p => p.src)?.src, box = $('#outline'); let list = null; try { list = src && await sources.get(src).pdf.getOutline(); } catch {}
-  const mk = it => [h('button', { onclick: () => { if (it.dest) followDest(src, it.dest); if (innerWidth <= 900) togglePanel('side', false); } }, it.title), ...(it.items?.length ? [h('div', {}, ...it.items.flatMap(mk))] : [])];
-  box.replaceChildren(...(list?.length ? list.flatMap(mk) : [h('p', { 'data-t': 'noOutline' }, t('noOutline'))])); sideTab(list?.length && innerWidth > 900 ? 'outline' : 'pages');
+const loadOutline = () => sideTab(S.pages.some(p => p.marks?.length) && innerWidth > 900 ? 'outline' : 'pages');
+/* Each page keeps its own entries: k id, up parent id, t title, y height on the page, c b i look, x closed. */
+async function readMarks(id) {
+  const out = new Map(), pdf = sources.get(id).pdf; let list; try { list = await pdf.getOutline(); } catch {} if (!list?.length) return out;
+  const spot = async dest => { try { const d = typeof dest === 'string' ? await pdf.getDestination(dest) : dest; if (!d) return null; const y = d[1]?.name === 'XYZ' ? d[3] : /^FitB?H$/.test(d[1]?.name) ? d[2] : null; return [typeof d[0] === 'object' ? await pdf.getPageIndex(d[0]) : d[0], y]; } catch { return null; } };
+  const walk = async (its, up) => { const at = await Promise.all(its.map(i => i.dest && spot(i.dest))); let first = null; for (const [n, it] of its.entries()) { const k = uid(), m = { k, t: it.title || '…' }; if (up) m.up = up; let q = at[n]; const own = []; if (q) add(q, m); else own.push(m); const sub = it.items?.length ? await walk(it.items, k) : null; if (!q && sub) { q = [sub[0], null]; add(q, own[0], true); } if (it.bold) m.b = 1; if (it.italic) m.i = 1; if (it.color?.some(v => v)) m.c = [...it.color]; if (it.count < 0) m.x = 1; first ||= q; } return first; };
+  const add = ([i, y], m, front) => { if (typeof y === 'number') m.y = +y.toFixed(1); if (!out.has(i)) out.set(i, []); front ? out.get(i).unshift(m) : out.get(i).push(m); };
+  await walk(list, null); return out;
 }
+function markTree(pages) { const all = pages.flatMap((p, n) => (p.marks || []).map(m => ({ m, p, n, kids: [] }))), by = new Map(all.map(x => [x.m.k, x])), top = []; for (const x of all) (by.get(x.m.up)?.kids || top).push(x); return top; }
+const markKey = (tree, at) => JSON.stringify(tree.map(x => [x.m.t, at(x), x.m.y ?? null, markKey(x.kids, at)]));
+function writeMarks(L, out, pages, made) {
+  const cx = out.context, N = k => L.PDFName.of(k), tree = markTree(pages), sheets = out.getPages(); if (!tree.length) { out.catalog.delete(N('Outlines')); return; }
+  const put = (kids, parent) => { const refs = kids.map(() => cx.nextRef()); let n = 0; kids.forEach((x, i) => {
+    const { m, p } = x, d = cx.obj({ Title: L.PDFHexString.fromText(m.t), Parent: parent, Dest: [sheets[x.n].ref, N('XYZ'), null, m.y == null ? null : m.y - (made.has(p) ? 0 : p.view[1]), null] });
+    if (i) d.set(N('Prev'), refs[i - 1]); if (refs[i + 1]) d.set(N('Next'), refs[i + 1]); if (m.c) d.set(N('C'), cx.obj(m.c.map(v => v / 255))); if (m.b || m.i) d.set(N('F'), L.PDFNumber.of((m.i ? 1 : 0) + (m.b ? 2 : 0)));
+    n++; if (x.kids.length) { const [a, z, c] = put(x.kids, refs[i]); d.set(N('First'), a); d.set(N('Last'), z); d.set(N('Count'), L.PDFNumber.of(m.x ? -c : c)); if (!m.x) n += c; } cx.assign(refs[i], d);
+  }); return [refs[0], refs.at(-1), n]; }, root = cx.nextRef(), [a, z, c] = put(tree, root);
+  cx.assign(root, cx.obj({ Type: 'Outlines', First: a, Last: z, Count: c })); out.catalog.set(N('Outlines'), root);
+}
+let markSel = null, markWas = '';
+function drawOutline(force) {
+  const box = $('#outline'), key = S.pages.map((p, n) => p.marks?.length ? n + JSON.stringify(p.marks) : '').join('') + '|' + markSel + S.pages.length; if (!force && key === markWas) return; markWas = key;
+  const tree = markTree(S.pages), row = x => [h('button', { class: 'oi' + (x.m.k === markSel ? ' on' : ''), onclick: () => { markSel = x.m.k; goY(x.n, x.m.y); drawOutline(); if (innerWidth <= 900 && !box.dataset.edit) togglePanel('side', false); } }, h('span', {}, x.m.t), h('i', {}, String(x.n + 1))), ...(x.kids.length ? [h('div', {}, ...x.kids.flatMap(row))] : [])];
+  const sel = markAt(tree), tool = (k, i, fn, off) => h('button', { 'data-tip': k, title: t(k), 'aria-label': t(k), disabled: off, onclick: fn }, h('i', { 'data-lucide': i }));
+  const top = box.scrollTop; box.replaceChildren(...(S.pages.length ? [h('div', { class: 'obar' }, h('button', { 'data-tip': 'mkAddTip', title: t('mkAddTip'), 'aria-label': t('mkAddTip'), onclick: markAdd }, h('i', { 'data-lucide': 'bookmark-plus' })), tool('mkRen', 'pencil', markRename, !sel), tool('mkOut', 'indent-decrease', () => markMove(-1), !sel?.up), tool('mkIn', 'indent-increase', () => markMove(1), !sel?.prev), tool('mkDel', 'trash-2', markDrop, !sel))] : []), ...(tree.length ? tree.flatMap(row) : [h('p', { 'data-t': 'noOutline' }, t('noOutline'))])); box.scrollTop = top; if (window.lucide) icons();
+}
+function markAt(tree = markTree(S.pages), up = null) { for (const [i, x] of tree.entries()) { if (x.m.k === markSel) return { x, up, prev: tree[i - 1] }; const q = markAt(x.kids, x); if (q) return q; } return null; }
+async function markAsk(title, v) { const e = h('input', { type: 'text', value: v, maxlength: 300 }); return await dialog(t(title), [field('mkName', e)], [['cancel'], ['ok', true]]) === 'ok' ? e.value.trim() : ''; }
+async function markAdd() { const p = S.pages[S.cur], sel = String(getSelection()).replace(/\s+/g, ' ').trim().slice(0, 200), v = await markAsk('mkAdd', sel || t('onePage') + ' ' + (S.cur + 1)); if (!v || !S.pages.includes(p)) return; const m = { k: uid(), t: v }, q = markAt(); if (q?.x.m.up) m.up = q.x.m.up; (p.marks ||= []).push(m); markSel = m.k; commit(); }
+async function markRename() { const q = markAt(); if (!q) return; const v = await markAsk('mkRen', q.x.m.t); if (v) { q.x.m.t = v; commit(); } }
+function markMove(d) { const q = markAt(); if (!q) return; if (d > 0 && q.prev) q.x.m.up = q.prev.m.k; else if (d < 0 && q.up) { if (q.up.m.up) q.x.m.up = q.up.m.up; else delete q.x.m.up; } commit(); }
+function markDrop() { const q = markAt(); if (!q) return; for (const c of q.x.kids) if (q.x.m.up) c.m.up = q.x.m.up; else delete c.m.up; q.x.p.marks = q.x.p.marks.filter(m => m !== q.x.m); markSel = null; commit(); }
 
 /* ===== OCR FOR SCANNED PAGES ===== */
 const ocrDone = new Map(), OCR_LANGS = [['vie', 'Tiếng Việt'], ['eng', 'English'], ['chi_tra', '繁體中文'], ['chi_sim', '简体中文']];
@@ -2068,7 +2166,7 @@ const targets = () => S.picks.size ? S.pages.filter(p => S.picks.has(p.id)) : [S
 function changePages(fn) { finishEdit(); S.sel = null; fn(); syncPages(); commit(); renderProps(); if (S.fit) fitWidth(); }
 const rotate = d => changePages(() => targets().forEach(p => p.rot = (p.rot + d + 360) % 360));
 function deletePages() { const k = new Set(targets()); if (k.size >= S.pages.length) return toast(t('lastPage'), true); changePages(() => { S.pages = S.pages.filter(p => !k.has(p)); S.picks.clear(); }); goto(S.cur); }
-function dupPages() { const a = targets(), at = S.pages.indexOf(a.at(-1)) + 1; changePages(() => S.pages.splice(at, 0, ...a.map(p => { const c = clone(p); c.id = uid(); c.objs.forEach(o => o.id = uid()); return c; }))); goto(at); }
+function dupPages() { const a = targets(), at = S.pages.indexOf(a.at(-1)) + 1; changePages(() => S.pages.splice(at, 0, ...a.map(p => { const c = clone(p); delete c.marks; c.id = uid(); c.objs.forEach(o => o.id = uid()); return c; }))); goto(at); }
 let dragId = null;
 function dragThumb(th, id) {
   th.draggable = true; const off = () => $$('.dropa,.dropb').forEach(e => e.classList.remove('dropa', 'dropb')), low = e => { const q = th.getBoundingClientRect(); return e.clientY > q.top + q.height / 2; };
@@ -2155,6 +2253,9 @@ async function buildPdf(pages, secure) {
     if (objs.length) await writeObjs(L, out, g, view, objs, { fonts, pics, missing });
     if (i % 10 === 9) await nextFrame();
   }
+  /* An outline nobody touched stays exactly as it was in the file. */
+  let same = false; if (inPlace && !pages.some(p => p.src !== main && p.marks?.length)) { const was = await readMarks(main), all = mine.map((p, i) => ({ marks: was.get(i) })), at = x => x.n; same = markKey(markTree(all), at) === markKey(markTree(mine), at); }
+  if (!same) writeMarks(L, out, pages, made);
   return { bytes: await out.save({ updateFieldAppearances: false }), rastered, missing };
 }
 /* fontkit writes a short glyph index, which breaks when a glyph has an odd byte length (common in Chinese fonts). */
@@ -2829,6 +2930,113 @@ async function addPictures(files) {
   if (S.pages.length) { ims.forEach(([k, v]) => images.set(k, v)); const at = S.cur + 1; changePages(() => S.pages.splice(at, 0, ...pages)); goto(at); } else { startDoc(files[0].name.replace(/\.[^.]+$/, '') + '.pdf', pages, ims); H.saved = -1; histUi(); }
 }
 
+/* ===== SCANNER =====
+   Finds the sheet by its four straight edges (a Hough transform on a small copy), then flattens and brightens it. Nothing leaves the device. */
+function pixels(src, w, hh, max) { const k = Math.min(1, max / Math.max(w, hh)), c = h('canvas', { width: Math.max(8, Math.round(w * k)), height: Math.max(8, Math.round(hh * k)) }), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, c.width, c.height); return { d: g.getImageData(0, 0, c.width, c.height).data, W: c.width, H: c.height, k: c.width / w }; }
+/* Edge strength and direction, from whichever colour channel changes most. */
+function edges({ d, W, H }) {
+  const n = W * H, mag = new Float32Array(n), ang = new Float32Array(n), lum = new Float32Array(n), a = new Float32Array(n), b = new Float32Array(n);
+  for (let ch = 0; ch < 3; ch++) {
+    for (let i = 0; i < n; i++) { a[i] = d[i * 4 + ch]; lum[i] += a[i] / 3; }
+    for (let r = 0; r < 2; r++) { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; b[i] = (a[x ? i - 1 : i] + 2 * a[i] + a[x < W - 1 ? i + 1 : i]) / 4; } for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; a[i] = (b[y ? i - W : i] + 2 * b[i] + b[y < H - 1 ? i + W : i]) / 4; } }
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x, gx = a[i + 1] - a[i - 1] + (a[i + 1 - W] - a[i - 1 - W] + a[i + 1 + W] - a[i - 1 + W]) / 2, gy = a[i + W] - a[i - W] + (a[i + W - 1] - a[i - W - 1] + a[i + W + 1] - a[i - W + 1]) / 2, m = Math.hypot(gx, gy); if (m > mag[i]) { mag[i] = m; ang[i] = Math.atan2(gy, gx); } }
+  }
+  return { mag, ang, lum, W, H };
+}
+const meet = (a, b) => { const d = a.c * b.s - a.s * b.c; return Math.abs(d) < .05 ? null : [(a.r * b.s - b.r * a.s) / d, (a.c * b.r - b.c * a.r) / d]; };
+function findSheet(im) {
+  const E = edges(im), { mag, ang, lum, W, H } = E, n = W * H, hist = new Uint32Array(1024); for (let i = 0; i < n; i++) hist[Math.min(1023, mag[i] * 2 | 0)]++;
+  let q = 0, sum = 0; for (q = 1023; q > 0 && (sum += hist[q]) < n * .13; q--); const th = Math.max(9, q / 2), T = 180, D = Math.ceil(Math.hypot(W, H)), acc = new Float32Array(T * (2 * D + 1)), cs = [], sn = []; for (let t = 0; t < T; t++) { cs.push(Math.cos(t * Math.PI / T)); sn.push(Math.sin(t * Math.PI / T)); }
+  for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) { const i = y * W + x, m = mag[i]; if (m < th) continue; const c = Math.round(ang[i] * T / Math.PI), w = Math.min(m, th * 3) / th; for (let k = -3; k <= 3; k++) { const t = ((c + k) % T + T) % T; acc[t * (2 * D + 1) + Math.round(x * cs[t] + y * sn[t]) + D] += w; } }
+  const fam = [[], []]; /* 0: upright lines, 1: level lines */
+  for (const f of [0, 1]) for (let j = 0; j < 9; j++) {
+    let best = 0, bt = 0, br = 0; for (let t = 0; t < T; t++) { if ((t < 45 || t >= 135) !== !f) continue; const o = t * (2 * D + 1); for (let r = 1; r < 2 * D; r++) { const v = acc[o + r] + (acc[o + r - 1] + acc[o + r + 1]) * .5; if (v > best) { best = v; bt = t; br = r; } } }
+    if (best < Math.min(W, H) * .12) break; fam[f].push({ c: cs[bt], s: sn[bt], r: br - D });
+    for (let dt = -7; dt <= 7; dt++) { let t = bt + dt, flip = false; if (t < 0) { t += T; flip = true; } else if (t >= T) { t -= T; flip = true; } const o = t * (2 * D + 1), r0 = flip ? 2 * D - br : br; for (let r = Math.max(0, r0 - 5); r <= Math.min(2 * D, r0 + 5); r++) acc[o + r] = 0; }
+  }
+  /* How much of a side really lies on an edge, and whether the inside is the brighter part. */
+  const side = (a, b, cx, cy) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), N = Math.max(8, Math.round(L / 3)), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L; let nx = -uy, ny = ux; if (nx * (cx - a[0]) + ny * (cy - a[1]) < 0) { nx = -nx; ny = -ny; } let hit = 0, seen = 0, br = 0, out = 0; for (let i = 1; i < N; i++) { const x = a[0] + (b[0] - a[0]) * i / N, y = a[1] + (b[1] - a[1]) * i / N; if (x < 2 || y < 2 || x > W - 3 || y > H - 3) { out++; continue; } seen++; let ok = false; for (let k = -2; k <= 2 && !ok; k++) { const j = Math.round(y + ny * k) * W + Math.round(x + nx * k); ok = mag[j] >= th * .6 && Math.abs(Math.cos(ang[j]) * nx + Math.sin(ang[j]) * ny) > .86; } if (ok) hit++; const p = (s) => { const X = Math.round(x + nx * s), Y = Math.round(y + ny * s); return X < 0 || Y < 0 || X >= W || Y >= H ? null : lum[Y * W + X]; }, u = p(4), v = p(-4); if (u != null && v != null && u > v + 4) br++; } return [seen ? hit / (seen + out * .8) : 0, seen ? br / seen : 0, L]; };
+  let win = null; const V = fam[0], Z = fam[1], mx = W * .06, my = H * .06;
+  for (let i = 0; i < V.length; i++) for (let j = i + 1; j < V.length; j++) for (let k = 0; k < Z.length; k++) for (let l = k + 1; l < Z.length; l++) {
+    const P = [meet(V[i], Z[k]), meet(V[j], Z[k]), meet(V[j], Z[l]), meet(V[i], Z[l])]; if (P.some(p => !p || p[0] < -mx || p[1] < -my || p[0] > W + mx || p[1] > H + my)) continue;
+    let area = 0, sign = 0, bad = false; for (let a = 0; a < 4; a++) { const o = P[a], b = P[(a + 1) % 4], c = P[(a + 2) % 4], x1 = b[0] - o[0], y1 = b[1] - o[1], x2 = c[0] - b[0], y2 = c[1] - b[1], z = x1 * y2 - y1 * x2, l1 = Math.hypot(x1, y1), l2 = Math.hypot(x2, y2); area += (o[0] * b[1] - b[0] * o[1]) / 2; if (l1 < 14 || Math.abs(z) < l1 * l2 * .72 || sign && Math.sign(z) !== sign) { bad = true; break; } sign = Math.sign(z); }
+    area = Math.abs(area) / n; if (bad || area < .1 || win && .5 + .5 * Math.sqrt(Math.min(1, area)) <= win.score) continue; const cx = P.reduce((s, p) => s + p[0], 0) / 4, cy = P.reduce((s, p) => s + p[1], 0) / 4, q = P.map((p, a) => side(p, P[(a + 1) % 4], cx, cy)), low = Math.min(...q.map(x => x[0])); if (low < .4) continue;
+    const len = q.reduce((s, x) => s + x[2], 0), on = q.reduce((s, x) => s + x[0] * x[2], 0) / len, br = q.reduce((s, x) => s + x[1] * x[2], 0) / len, score = on * (.5 + .5 * Math.sqrt(Math.min(1, area))) * (.6 + .4 * br) * (.8 + .2 * low); if (on > .6 && (!win || score > win.score)) win = { score, P };
+  }
+  return win && order(win.P.map(p => [p[0] / W, p[1] / H]));
+}
+/* Corners clockwise from the top left. */
+function order(P) { const cx = (P[0][0] + P[1][0] + P[2][0] + P[3][0]) / 4, cy = (P[0][1] + P[1][1] + P[2][1] + P[3][1]) / 4, a = [...P].sort((p, q) => Math.atan2(p[1] - cy, p[0] - cx) - Math.atan2(q[1] - cy, q[0] - cx)); let f = 0; a.forEach((p, i) => { if (p[0] + p[1] < a[f][0] + a[f][1]) f = i; }); return [...a.slice(f), ...a.slice(0, f)]; }
+/* Second look at a larger copy: every side is moved onto the strongest edge next to it. */
+function sharpen(im, quad) {
+  const { mag, ang, W, H } = edges(im), P = quad.map(p => [p[0] * W, p[1] * H]), R = Math.max(5, Math.round(W / 90)), lines = [];
+  for (let s = 0; s < 4; s++) {
+    const a = P[s], b = P[(s + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, nx = -uy, ny = ux; let pts = []; for (let i = L * .04; i < L * .96; i += Math.max(2, L / 160)) { const x = a[0] + ux * i, y = a[1] + uy * i; let best = 7, at = null; for (let k = -R; k <= R; k++) { const X = Math.round(x + nx * k), Y = Math.round(y + ny * k); if (X < 1 || Y < 1 || X >= W - 1 || Y >= H - 1) continue; const j = Y * W + X, m = mag[j] * Math.abs(Math.cos(ang[j]) * nx + Math.sin(ang[j]) * ny) * (1 - Math.abs(k) / R * .35); if (m > best) { best = m; at = k; } } if (at != null) pts.push([i, at]); }
+    const fit = q => { let n = q.length, sx = 0, sy = 0, xx = 0, xy = 0; for (const [x, y] of q) { sx += x; sy += y; xx += x * x; xy += x * y; } const m = (n * xy - sx * sy) / (n * xx - sx * sx || 1); return [m, (sy - m * sx) / n]; }; let f = [0, 0]; if (pts.length > 12) for (let r = 0; r < 4; r++) { f = r ? fit(pts) : [0, [...pts].sort((a, b) => a[1] - b[1])[pts.length >> 1][1]]; const keep = pts.filter(([x, y]) => Math.abs(y - f[0] * x - f[1]) < [R * .7, R * .45, 2.5, 1.6][r]); if (keep.length < 10) break; pts = keep; }
+    const p0 = [a[0] + nx * f[1], a[1] + ny * f[1]], p1 = [a[0] + ux * L + nx * (f[1] + f[0] * L), a[1] + uy * L + ny * (f[1] + f[0] * L)], l = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), c = -(p1[1] - p0[1]) / l, sn = (p1[0] - p0[0]) / l; lines.push({ c, s: sn, r: c * p0[0] + sn * p0[1] });
+  }
+  return P.map((p, i) => { const q = meet(lines[(i + 3) % 4], lines[i]); return q && Math.hypot(q[0] - p[0], q[1] - p[1]) < R * 2.5 ? [clamp(q[0] / W, 0, 1), clamp(q[1] / H, 0, 1)] : [clamp(p[0] / W, 0, 1), clamp(p[1] / H, 0, 1)]; });
+}
+function sheetIn(src, w, hh) { const big = q => q.reduce((s, p, i) => s + p[0] * q[(i + 1) % 4][1] - q[(i + 1) % 4][0] * p[1], 0), q = [220, 270].map(m => findSheet(pixels(src, w, hh, m))).filter(Boolean).sort((a, b) => big(b) - big(a))[0]; return q && sharpen(pixels(src, w, hh, 800), q); }
+/* Flat page from four corners (fractions of the picture). */
+function flatten(src, quad, mode) {
+  const w = src.width, hh = src.height, P = quad.map(p => [p[0] * w, p[1] * hh]), len = (a, b) => Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1]); let W = (len(0, 1) + len(3, 2)) / 2, H = (len(0, 3) + len(1, 2)) / 2; const r = Math.max(W, H) / Math.min(W, H), big = Math.min(2600, Math.max(W, H)) / Math.max(W, H); if (Math.abs(r - Math.SQRT2) < .17) if (H > W) W = H / Math.SQRT2; else H = W / Math.SQRT2; W = Math.max(20, Math.round(W * big)); H = Math.max(20, Math.round(H * big));
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = P, dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3, z = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / z, k = (dx1 * dy3 - dx3 * dy1) / z, a = x1 - x0 + g * x1, b = x3 - x0 + k * x3, d = y1 - y0 + g * y1, e = y3 - y0 + k * y3;
+  const S0 = src.getContext('2d').getImageData(0, 0, w, hh).data, out = new ImageData(W, H), o = out.data;
+  for (let y = 0, i = 0; y < H; y++) { const v = .004 + .992 * (y + .5) / H; for (let x = 0; x < W; x++, i += 4) { const u = .004 + .992 * (x + .5) / W, q = g * u + k * v + 1; let X = (a * u + b * v + x0) / q - .5, Y = (d * u + e * v + y0) / q - .5; X = X < 0 ? 0 : X > w - 1.001 ? w - 1.001 : X; Y = Y < 0 ? 0 : Y > hh - 1.001 ? hh - 1.001 : Y; const xi = X | 0, yi = Y | 0, fx = X - xi, fy = Y - yi, j = (yi * w + xi) * 4, m = j + w * 4, A = (1 - fx) * (1 - fy), B = fx * (1 - fy), C = (1 - fx) * fy, D = fx * fy; o[i] = S0[j] * A + S0[j + 4] * B + S0[m] * C + S0[m + 4] * D; o[i + 1] = S0[j + 1] * A + S0[j + 5] * B + S0[m + 1] * C + S0[m + 5] * D; o[i + 2] = S0[j + 2] * A + S0[j + 6] * B + S0[m + 2] * C + S0[m + 6] * D; o[i + 3] = 255; } }
+  if (mode !== 'scOr') brighten(out, mode); const c = h('canvas', { width: W, height: H }); c.getContext('2d').putImageData(out, 0, 0); return c;
+}
+/* Takes the lamp light and shadows out: the paper around every spot is measured and becomes white. */
+function brighten({ data: d, width: W, height: H }, mode) {
+  const B = Math.max(8, Math.round(Math.max(W, H) / 100)), gw = Math.ceil(W / B), gh = Math.ceil(H / B), bg = [0, 1, 2].map(() => new Float32Array(gw * gh)), hist = new Uint16Array(256);
+  for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) for (let ch = 0; ch < 3; ch++) { hist.fill(0); let n = 0; for (let y = gy * B; y < Math.min(H, gy * B + B); y += 2) for (let x = gx * B; x < Math.min(W, gx * B + B); x += 2) { hist[d[(y * W + x) * 4 + ch]]++; n++; } let s = 0, v = 255; for (; v > 0 && (s += hist[v]) < n * .2; v--); bg[ch][gy * gw + gx] = v; }
+  const pass = (a, f) => { const o = new Float32Array(a.length); for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { let m = 0, lo = 255, s = 0, n = 0; for (let j = Math.max(0, y - 1); j <= Math.min(gh - 1, y + 1); j++) for (let i = Math.max(0, x - 1); i <= Math.min(gw - 1, x + 1); i++) { const v = a[j * gw + i]; if (v > m) m = v; if (v < lo) lo = v; s += v; n++; } o[y * gw + x] = f === 1 ? m : f === 2 ? lo : s / n; } return o; };
+  for (let ch = 0; ch < 3; ch++) { let a = bg[ch]; const top = Float32Array.from(a).sort()[Math.floor(a.length * .8)]; for (const f of [1, 1, 1, 2, 2, 2]) a = pass(a, f); a = a.map(v => Math.max(v, top * .42)); bg[ch] = pass(a); }
+  const lut = new Uint8ClampedArray(512); for (let i = 0; i < 512; i++) { const v = i / 255; lut[i] = 255 * (mode === 'scBw' ? clamp((v - .56) / .16, 0, 1) : Math.pow(clamp((v - .1) / .8, 0, 1), 1.25)); }
+  for (let y = 0, i = 0; y < H; y++) { const fy = clamp((y + .5) / B - .5, 0, gh - 1.001), j = fy | 0, v = fy - j, j2 = Math.min(gh - 1, j + 1); for (let x = 0; x < W; x++, i += 4) { const fx = clamp((x + .5) / B - .5, 0, gw - 1.001), k = fx | 0, u = fx - k, k2 = Math.min(gw - 1, k + 1); let r = 0; for (let ch = 0; ch < 3; ch++) { const b = bg[ch], p = (b[j * gw + k] * (1 - u) + b[j * gw + k2] * u) * (1 - v) + (b[j2 * gw + k] * (1 - u) + b[j2 * gw + k2] * u) * v, q = Math.min(511, d[i + ch] / p * 255); if (mode === 'scEn') d[i + ch] = lut[q | 0]; else r += q * [.3, .59, .11][ch]; } if (mode !== 'scEn') d[i] = d[i + 1] = d[i + 2] = lut[Math.min(511, r) | 0]; } }
+}
+function scanDialog() {
+  if ($('dialog.scan')) return; finishEdit();
+  const ib = (k, i, fn, cls) => h('button', { class: cls || '', title: t(k), 'aria-label': t(k), onclick: fn }, h('i', { 'data-lucide': i })), tb = (k, fn, pri) => h('button', { class: 'btn' + (pri ? ' pri' : ''), onclick: fn }, t(k));
+  const video = h('video', { playsinline: true, muted: true, autoplay: true }), still = h('canvas', { class: 'still', hidden: true }), over = svg('svg'), loupe = h('canvas', { class: 'loupe', width: 248, height: 248, hidden: true }), stage = h('div', { class: 'scst' }, video, still, over, loupe), msg = h('p', { role: 'status' }), torch = ib('scTorch', 'flashlight', () => light(!lit)), strip = h('div', { class: 'scl' }), modes = h('div', { class: 'scm', role: 'group', 'aria-label': t('scMode') }), foot = h('div', { class: 'scf' });
+  const d = h('dialog', { class: 'scan', 'aria-label': t('scanDoc') }, h('header', {}, ib('close', 'x', () => leave()), msg, torch), stage, h('div', {}, modes, strip), foot); video.muted = true; torch.hidden = true;
+  let stream = null, lit = false, quad = null, live = null, miss = 0, mode = store.get('scan', 'scEn'), review = false, working = false, over_ = false, shots = [], queue = [], timer = 0, noCam = false;
+  const say = k => { if (msg.dataset.k !== k) { msg.dataset.k = k; msg.textContent = t(k); } }, size = () => review ? [still.width, still.height] : [video.videoWidth || 4, video.videoHeight || 3];
+  const draw = () => {
+    const [w, hh] = size(); over.setAttribute('viewBox', '0 0 ' + w + ' ' + hh); const q = review ? quad : live, px = 1 / (Math.min(stage.clientWidth / w, stage.clientHeight / hh) || 1); if (!q) return over.replaceChildren();
+    const P = q.map(p => [p[0] * w, p[1] * hh]), poly = svg('polygon', { points: P.map(p => p.join()).join(' '), 'stroke-width': 3 * px }); if (!review) return over.replaceChildren(poly); over.replaceChildren(poly, ...P.map((p, i) => svg('circle', { cx: p[0], cy: p[1], r: 13 * px, 'stroke-width': 2.5 * px, 'data-i': i })));
+  };
+  const light = on => { const tr = stream?.getVideoTracks()[0]; tr?.applyConstraints({ advanced: [{ torch: on }] }).then(() => lit = on, () => {}); };
+  const stop = () => { stream?.getTracks().forEach(x => x.stop()); stream = null; lit = false; };
+  const start = async () => {
+    say('scStart'); noCam = false; try { const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 2560 }, height: { ideal: 1920 } } }); if (over_) return s.getTracks().forEach(x => x.stop()); stop(); stream = s; video.srcObject = s; await video.play().catch(() => {}); torch.hidden = !s.getVideoTracks()[0].getCapabilities?.().torch; say('scLook'); } catch (e) { console.info('Camera:', e?.message || e); noCam = true; if (!review) say('scNoCam'); } bar();
+  };
+  const look = () => {
+    if (over_) return; if (!review && !working && !document.hidden && video.videoWidth && stream) { const q = findSheet(pixels(video, video.videoWidth, video.videoHeight, 220)); if (q) { const near = live && q.every((p, i) => Math.hypot(p[0] - live[i][0], p[1] - live[i][1]) < .06); live = near ? q.map((p, i) => [p[0] * .6 + live[i][0] * .4, p[1] * .6 + live[i][1] * .4]) : q; miss = 0; } else if (++miss > 5) live = null; say(live ? 'scSeen' : 'scLook'); draw(); } timer = setTimeout(look, 130);
+  };
+  /* The still picture is searched again; the live outline is the fallback, so the corners stay where they were seen. */
+  const judge = (src, w, hh) => { const k = Math.min(1, 3400 / Math.max(w, hh)); still.width = Math.round(w * k); still.height = Math.round(hh * k); still.getContext('2d', { willReadFrequently: true }).drawImage(src, 0, 0, still.width, still.height); const q = sheetIn(still, still.width, still.height) || (src === video && live ? live.map(p => p.map(v => clamp(v, 0, 1))) : null); quad = q || [[.04, .04], [.96, .04], [.96, .96], [.04, .96]]; review = true; video.hidden = true; still.hidden = false; say(q ? 'scFix' : 'scMiss'); draw(); bar(); };
+  const next = async () => { review = false; still.hidden = true; video.hidden = false; quad = null; while (queue.length) { const f = queue.shift(); try { const b = await createImageBitmap(f, { imageOrientation: 'from-image' }); judge(b, b.width, b.height); b.close(); return; } catch { toast(f.name + ': ' + t('badImg'), true); } } say(noCam ? 'scNoCam' : 'scLook'); draw(); bar(); };
+  const use = async () => { if (working) return; working = true; say('scWork'); bar(); await nextFrame(); await new Promise(r => setTimeout(r, 20)); try { const c = flatten(still, quad, mode), blob = await new Promise(r => c.toBlob(r, 'image/jpeg', mode === 'scOr' ? .9 : .86)), k = 124 / c.height, th = h('canvas', { width: Math.max(1, Math.round(c.width * k)), height: 124 }); th.getContext('2d').drawImage(c, 0, 0, th.width, 124); shots.push({ blob, th }); c.width = 0; } catch (e) { console.error(e); toast(t('badImg'), true); } working = false; await next(); };
+  const show = async s => { const b = await createImageBitmap(s.blob), c = h('canvas', { width: b.width, height: b.height, style: 'display:block;margin:auto;max-width:100%;max-height:62vh;border:1px solid var(--line)' }); c.getContext('2d').drawImage(b, 0, 0); b.close(); if (await dialog(t('scPage') + ' ' + (shots.indexOf(s) + 1), [c], [['del'], ['ok', true]]) === 'del') { shots = shots.filter(x => x !== s); bar(); } };
+  const bar = () => {
+    if (over_) return; modes.hidden = !review; modes.replaceChildren(...['scEn', 'scGr', 'scBw', 'scOr'].map(k => h('button', { class: k === mode ? 'on' : '', 'aria-pressed': String(k === mode), onclick: () => { store.set('scan', mode = k); bar(); } }, t(k))));
+    strip.hidden = review || !shots.length; strip.replaceChildren(...shots.map((s, i) => h('button', { 'aria-label': t('scPage') + ' ' + (i + 1), onclick: () => show(s) }, s.th)));
+    const done = tb(S.pages.length ? 'scAdd' : 'scDone', finish, true); done.append(' (' + shots.length + ')'); foot.replaceChildren(...(review ? [tb(queue.length || noCam ? 'scSkip' : 'scAgain', next), h('span'), tb('scUse', use, true)] : [tb('scPick', () => pick('#fScan')), h('button', { class: 'shut', title: t('scShot'), 'aria-label': t('scShot'), disabled: noCam || !stream, onclick: () => { if (video.videoWidth) judge(video, video.videoWidth, video.videoHeight); } }), shots.length ? done : h('span')])); foot.querySelectorAll('button').forEach(b => b.disabled ||= working); icons(); if (!strip.hidden) strip.scrollLeft = 1e5;
+  };
+  stage.onpointerdown = e => {
+    if (!review || working) return; const m = over.getScreenCTM(), at = ev => { const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()); return [p.x, p.y]; }, [w, hh] = size(), s = at(e); let i = 0, far = 1e9; quad.forEach((p, k) => { const r = Math.hypot(p[0] * w - s[0], p[1] * hh - s[1]) * m.a; if (r < far) { far = r; i = k; } }); if (far > 60) return; e.preventDefault(); stage.setPointerCapture(e.pointerId); const o = quad[i], g = loupe.getContext('2d');
+    const move = ev => { const p = at(ev); quad[i] = [clamp(o[0] + (p[0] - s[0]) / w, 0, 1), clamp(o[1] + (p[1] - s[1]) / hh, 0, 1)]; draw(); const x = quad[i][0] * w, y = quad[i][1] * hh, r = 45 / m.a; loupe.hidden = false; loupe.style.inset = quad[i][0] < .5 && quad[i][1] < .5 ? '8px 8px auto auto' : '8px auto auto 8px'; g.fillStyle = '#000'; g.fillRect(0, 0, 248, 248); g.drawImage(still, x - r, y - r, r * 2, r * 2, 0, 0, 248, 248); g.strokeStyle = '#22e06a'; g.lineWidth = 3; g.beginPath(); g.moveTo(124, 94); g.lineTo(124, 154); g.moveTo(94, 124); g.lineTo(154, 124); g.stroke(); };
+    move(e); stage.onpointermove = move; stage.onpointerup = stage.onpointercancel = () => { stage.onpointermove = stage.onpointerup = stage.onpointercancel = null; loupe.hidden = true; };
+  };
+  const end = () => { over_ = true; clearTimeout(timer); stop(); removeEventListener('resize', draw); document.removeEventListener('visibilitychange', wake); d.close(); d.remove(); }, wake = () => { if (!document.hidden && !noCam && stream?.getVideoTracks()[0].readyState === 'ended') start(); };
+  const leave = async () => { if (!shots.length || await dialog(t('scLeave'), [h('p', {}, t('scPage') + ': ' + shots.length)], [['scDrop'], ['scKeep', true]]) === 'scDrop') end(); };
+  const finish = () => { const n = new Date(), z = v => String(v).padStart(2, '0'), nm = 'Scan_' + n.getFullYear() + z(n.getMonth() + 1) + z(n.getDate()) + '_' + z(n.getHours()) + z(n.getMinutes()), a = shots.map(s => new File([s.blob], nm + '.jpg', { type: 'image/jpeg' })); end(); addPictures(a); };
+  $('#fScan').onchange = e => { const a = [...e.target.files]; if (!a.length || over_) return; queue.push(...a); if (!review) next(); };
+  d.oncancel = e => { e.preventDefault(); leave(); }; d.onkeydown = e => { e.stopPropagation(); if (e.key === ' ' && !review && !e.target.closest('button')) { e.preventDefault(); foot.querySelector('.shut')?.click(); } };
+  addEventListener('resize', draw); document.addEventListener('visibilitychange', wake); document.body.append(d); bar(); d.showModal(); start(); look();
+}
+
 /* ===== CROP =====
    Cropping changes the visible window of a page; p.full keeps the original one. A new id makes the page redraw from scratch. */
 function withView(p, view) {
@@ -2943,7 +3151,7 @@ async function guideDialog() {
     h('div', { class: 'gcols' },
       card('gStart', h('ol', { class: 'gsteps' }, ...['g1', 'g2', 'g3', 'g4', 'g5'].map(k => h('li', {}, h('span', {}, t(k)))))),
       card('gCheck', h('ul', { class: 'gchk' }, ...checks.map(([k, ok, no, act, run]) => h('li', { class: ok ? 'ok' : '' }, h('span', {}, t(k)), h('b', {}, h('i', { 'data-lucide': ok ? 'circle-check' : 'circle-minus' }), t(ok ? 'yes' : no || 'no'), !ok && act ? h('button', { class: 'btn pri gdo', 'data-k': k, disabled: k !== 'c7' && PACK.busy, onclick: run }, k === 'c8' && PACK.busy ? packText() : t(act)) : '')))))),
-    card('gFaq', ...[['q1', 'a1'], ['q2', 'a2'], ['q3', 'a3'], ['q9', 'a9'], ['q10', 'a10'], ['q11', 'a11'], ['q4', 'a4'], ['q5', 'a5'], ['q6', ios ? 'iosInstall' : 'howInstall'], ['q8', 'a8'], ['q7', 'a7']].map(([a, b]) => h('details', {}, h('summary', {}, t(a)), h('p', {}, t(b))))),
+    card('gFaq', ...[['q1', 'a1'], ['q2', 'a2'], ['q3', 'a3'], ['q9', 'a9'], ['q12', 'a12'], ['q10', 'a10'], ['q11', 'a11'], ['q4', 'a4'], ['q5', 'a5'], ['q6', ios ? 'iosInstall' : 'howInstall'], ['q8', 'a8'], ['q7', 'a7']].map(([a, b]) => h('details', {}, h('summary', {}, t(a)), h('p', {}, t(b))))),
     h('div', { class: 'abox' }, h('div', {}, h('b', {}, t('zaloHelp')), ' ', h('a', { href: 'https://zalo.me/0978144450', target: '_blank', rel: 'noopener noreferrer', title: t('zaloTip') }, 'Thọ Prince (0978.144.450)', h('i', { 'data-lucide': 'external-link' }))))], [['close', true]]);
   const d = [...$$('dialog')].at(-1); d.classList.add('guide'); d.scrollTop = 0; return done;
 }
@@ -3080,19 +3288,19 @@ function dialog(title, body, buttons) {
 
 /* ===== RIBBON ===== */
 const RIBBON = {
-  file: [['file', [['open', 'act', 'folder-open'], ['save', 'act', 'save', 'pri'], ['share', 'act', 'share-2'], ['print', 'act', 'printer'], ['closeDoc', 'act', 'file-x']]], ['create', [['newDoc', 'act', 'file-plus'], ['picsPdf', 'act', 'images'], ['merge', 'act', 'combine']]], ['exportTo', [['extract', 'act', 'file-output'], ['split', 'act', 'split'], ['toImg', 'act', 'file-image'], ['toTxt', 'act', 'file-text'], ['shrink', 'act', 'file-down']]]],
+  file: [['file', [['open', 'act', 'folder-open'], ['save', 'act', 'save', 'pri'], ['share', 'act', 'share-2'], ['print', 'act', 'printer'], ['closeDoc', 'act', 'file-x']]], ['create', [['scanDoc', 'act', 'camera'], ['newDoc', 'act', 'file-plus'], ['picsPdf', 'act', 'images'], ['merge', 'act', 'combine']]], ['exportTo', [['extract', 'act', 'file-output'], ['split', 'act', 'split'], ['toImg', 'act', 'file-image'], ['toTxt', 'act', 'file-text'], ['shrink', 'act', 'file-down']]]],
   home: [['file dup', [['open', 'act', 'folder-open'], ['save', 'act', 'save', 'pri']]], ['mode', [['select', 'tool', 'text-cursor'], ['hand', 'tool', 'hand'], ['smartCopy', 'act', 'clipboard-copy']]], ['editing', [['edit', 'tool', 'text-cursor-input'], ['text', 'tool', 'type'], ['image', 'act', 'image']], [['cutAny', 'act', 'scissors'], ['delAny', 'act', 'trash-2']]], ['annotate', [['hl', 'tool', 'highlighter']], [['ul', 'tool', 'underline'], ['st', 'tool', 'strikethrough'], ['note', 'tool', 'message-square-text'], ['pen', 'tool', 'pencil-line']]], ['protect', [['sign', 'act', 'signature'], ['cover', 'tool', 'eye-off']]], ['view', [['find', 'act', 'search']], [['zoomIn', 'act', 'zoom-in'], ['zoomOut', 'act', 'zoom-out'], ['fit', 'act', 'move-horizontal'], ['fitPage', 'act', 'maximize']]]],
   comment: [['mode', [['select', 'tool', 'text-cursor'], ['eraser', 'tool', 'eraser']]], ['removeG', [['delAny', 'act', 'trash-2'], ['cutAny', 'act', 'scissors'], ['clearColor', 'act', 'paint-bucket']]], ['markup', [['hl', 'tool', 'highlighter'], ['ul', 'tool', 'underline'], ['st', 'tool', 'strikethrough']]], ['annotate', [['note', 'tool', 'message-square-text'], ['text', 'tool', 'type']]], ['drawing', [['pen', 'tool', 'pencil-line']], [['rect', 'tool', 'square'], ['ellipse', 'tool', 'circle'], ['line', 'tool', 'minus'], ['arrow', 'tool', 'move-up-right']]], ['insert', [['stamp', 'act', 'stamp'], ['sign', 'act', 'signature'], ['image', 'act', 'image']]]],
   organize: [['rotateG', [['rotL', 'act', 'rotate-ccw'], ['rotR', 'act', 'rotate-cw'], ['crop', 'act', 'crop']]], ['pages', [['blank', 'act', 'file-plus'], ['merge', 'act', 'combine'], ['picsPdf', 'act', 'images'], ['extract', 'act', 'file-output'], ['split', 'act', 'split'], ['dupPage', 'act', 'copy-plus'], ['delPage', 'act', 'trash-2']]], ['order', [['moveUp', 'act', 'arrow-up'], ['moveDown', 'act', 'arrow-down']]], ['marks', [['pageNum', 'act', 'hash'], ['watermark', 'act', 'droplets']]]],
-  convert: [['exportTo', [['toImg', 'act', 'file-image'], ['toTxt', 'act', 'file-text']]], ['create', [['picsPdf', 'act', 'images']]], ['fileSize', [['shrink', 'act', 'file-down']]], ['ocr', [['ocrAct', 'act', 'scan-text']]]],
+  convert: [['exportTo', [['toImg', 'act', 'file-image'], ['toTxt', 'act', 'file-text']]], ['create', [['scanDoc', 'act', 'camera'], ['picsPdf', 'act', 'images']]], ['fileSize', [['shrink', 'act', 'file-down']]], ['ocr', [['ocrAct', 'act', 'scan-text']]]],
   protect: [['protect', [['lock', 'act', 'lock-keyhole'], ['cover', 'tool', 'eye-off'], ['sign', 'act', 'signature'], ['watermark', 'act', 'droplets'], ['stamp', 'act', 'stamp']]]],
   view: [['zoomG', [['zoomIn', 'act', 'zoom-in'], ['zoomOut', 'act', 'zoom-out'], ['actual', 'act', 'rectangle-horizontal'], ['fit', 'act', 'move-horizontal'], ['fitPage', 'act', 'maximize']]], ['panels', [['side', 'act', 'panel-left'], ['props', 'act', 'sliders-horizontal'], ['full', 'act', 'fullscreen'], ['themeAct', 'act', 'moon'], ['skinAct', 'act', 'palette']]], ['find', [['find', 'act', 'search']]]],
   help: [['help', [['guide', 'act', 'circle-help'], ['keys', 'act', 'keyboard'], ['about', 'act', 'info'], ['install', 'act', 'monitor-down']]], ['cafe', [['cafe', 'act', 'coffee'], ['quickAct', 'act', 'message-circle'], ['mascotAct', 'act', 'smile']]]],
 };
-const TINT = { split: '#c07a00', crop: '#c07a00', shrink: '#12803c', lock: '#b3131b', open: '#c07a00', save: '#b3131b', share: '#12803c', print: '#4b5d73', closeDoc: '#c0121b', newDoc: '#12803c', picsPdf: '#0f8577', merge: '#7a3fb0', extract: '#1f6fc4', toImg: '#0f8577', toTxt: '#1f6fc4', select: '#1f6fc4', hand: '#4b5d73', smartCopy: '#0f8577', edit: '#c0121b', text: '#1f6fc4', image: '#12803c', hl: '#b98600', ul: '#c0121b', st: '#c0121b', note: '#c07a00', pen: '#7a3fb0', sign: '#1f3fa8', cover: '#4b4b4b', find: '#1f6fc4', eraser: '#c2487d', stamp: '#c0121b', rotL: '#12803c', rotR: '#12803c', blank: '#1f6fc4', dupPage: '#7a3fb0', delPage: '#c0121b', moveUp: '#c07a00', moveDown: '#c07a00', pageNum: '#1f6fc4', watermark: '#0f7fa8', ocrAct: '#7a3fb0', themeAct: '#c07a00', skinAct: '#7a3fb0', about: '#1f6fc4', guide: '#c0121b', cafe: '#c97600', quickAct: '#0068ff', mascotAct: '#b98600', delAny: '#c0121b', cutAny: '#c07a00', clearColor: '#7a3fb0' };
+const TINT = { scanDoc: '#12803c', split: '#c07a00', crop: '#c07a00', shrink: '#12803c', lock: '#b3131b', open: '#c07a00', save: '#b3131b', share: '#12803c', print: '#4b5d73', closeDoc: '#c0121b', newDoc: '#12803c', picsPdf: '#0f8577', merge: '#7a3fb0', extract: '#1f6fc4', toImg: '#0f8577', toTxt: '#1f6fc4', select: '#1f6fc4', hand: '#4b5d73', smartCopy: '#0f8577', edit: '#c0121b', text: '#1f6fc4', image: '#12803c', hl: '#b98600', ul: '#c0121b', st: '#c0121b', note: '#c07a00', pen: '#7a3fb0', sign: '#1f3fa8', cover: '#4b4b4b', find: '#1f6fc4', eraser: '#c2487d', stamp: '#c0121b', rotL: '#12803c', rotR: '#12803c', blank: '#1f6fc4', dupPage: '#7a3fb0', delPage: '#c0121b', moveUp: '#c07a00', moveDown: '#c07a00', pageNum: '#1f6fc4', watermark: '#0f7fa8', ocrAct: '#7a3fb0', themeAct: '#c07a00', skinAct: '#7a3fb0', about: '#1f6fc4', guide: '#c0121b', cafe: '#c97600', quickAct: '#0068ff', mascotAct: '#b98600', delAny: '#c0121b', cutAny: '#c07a00', clearColor: '#7a3fb0' };
 /* Drawn icons used by every theme except the default one. Their colours follow the theme. */
-const ART = { edit: 'edit', toTxt: 'export', merge: 'merge', split: 'split', shrink: 'shrink', sign: 'sign', smartCopy: 'scan', hl: 'hl', stamp: 'stamp', lock: 'lock', image: 'image', rotR: 'rot', rotL: 'rot', ocrAct: 'ocr', pageNum: 'num', delPage: 'del', delAny: 'del', side: 'order', crop: 'crop', cover: 'redact', guide: 'book', print: 'print', share: 'cloud', picsPdf: 'pics', find: 'find', watermark: 'layers' };
-const FREE = ['shrink', 'merge', 'open', 'newDoc', 'picsPdf', 'guide', 'keys', 'about', 'install', 'full', 'themeAct', 'skinAct', 'cafe', 'quickAct', 'mascotAct'];
+const ART = { scanDoc: 'scan', edit: 'edit', toTxt: 'export', merge: 'merge', split: 'split', shrink: 'shrink', sign: 'sign', smartCopy: 'scan', hl: 'hl', stamp: 'stamp', lock: 'lock', image: 'image', rotR: 'rot', rotL: 'rot', ocrAct: 'ocr', pageNum: 'num', delPage: 'del', delAny: 'del', side: 'order', crop: 'crop', cover: 'redact', guide: 'book', print: 'print', share: 'cloud', picsPdf: 'pics', find: 'find', watermark: 'layers' };
+const FREE = ['scanDoc', 'shrink', 'merge', 'open', 'newDoc', 'picsPdf', 'guide', 'keys', 'about', 'install', 'full', 'themeAct', 'skinAct', 'cafe', 'quickAct', 'mascotAct'];
 const labelOf = k => ({ side: 'pages', props: 'properties', undo: 'undo' }[k] || k);
 function labels(root) { root.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); root.querySelectorAll('[data-tip]').forEach(e => { e.title = t(e.dataset.tip); e.setAttribute('aria-label', e.title); }); }
 function showTab(k) {
@@ -3145,7 +3353,7 @@ function showProps() { const a = $('#app').classList; if (innerWidth > 900) retu
 $('#viewer').addEventListener('pointerdown', e => { const a = $('#app').classList; if (a.contains('mauto') && !e.target.closest('.ftb')) a.remove('mprops', 'mauto'); }, true);
 let installEvt = null, closing = false;
 const ACT = {
-  open: () => pick('#fPdf'), share: sharePdf, crop: cropDialog, shrink: compressDialog, lock: () => savePdf(S.pages, '_matkhau', { title: 'lock', lock: true }), save: () => savePdf(S.pages, '_edited'), undo: () => travel(-1), redo: () => travel(1), smartCopy, image: () => pick('#fImg'), sign: signDialog,
+  open: openPick, scanDoc: scanDialog, share: sharePdf, crop: cropDialog, shrink: compressDialog, lock: () => savePdf(S.pages, '_matkhau', { title: 'lock', lock: true }), save: () => savePdf(S.pages, '_edited'), undo: () => travel(-1), redo: () => travel(1), smartCopy, image: () => pick('#fImg'), sign: signDialog,
   rotL: () => rotate(-90), rotR: () => rotate(90), blank: addBlank, merge: () => pick('#fMerge'), extract: () => { const a = targets(); savePdf(a, '_p' + a.map(p => S.pages.indexOf(p) + 1).slice(0, 6).join('-')); }, delPage: deletePages,
   ...MORE, side: () => togglePanel('side'), props: () => togglePanel('props'), prev: () => goto(S.cur - 1), next: () => goto(S.cur + 1), zoomIn: () => zoomBy(1.2), zoomOut: () => zoomBy(1 / 1.2), fit: fitWidth,
   newDoc: async () => await okToDiscard() && startDoc('VDM.pdf', [blankPage(595.28, 841.89)]), reopen: () => { closing = false; $('#bye').hidden = true; },
@@ -3178,26 +3386,37 @@ const SKINS = {
   pink: { dot: ['#e2487d', '#fde0ea', '#f5a3bf'], bar: '#fde0ea', red: [338, .85, .95, .15], gold: [338, .4, .95, .12], glow: [335, .8, 1.12, .3], art: [338, .8, .9, .16] },
 };
 const SKIN = { id: 'std', made: { red: IMG } }, pic = k => (SKIN.made[SKIN.id] || IMG)[k] || IMG[k];
-async function tintImage(src, s, art) {
-  const im = new Image(); im.src = src; await im.decode(); const c = h('canvas', { width: im.naturalWidth, height: im.naturalHeight }), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
-  const px = g.getImageData(0, 0, c.width, c.height), d = px.data, red = art ? s.art : s.red;
+function tintPx(d, s, red) {
   for (let i = 0; i < d.length; i += 4) {
     if (!d[i + 3]) continue; const R = d[i] / 255, G = d[i + 1] / 255, B = d[i + 2] / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B), q = mx - mn; if (q < .03) continue;
     const H = (mx === R ? ((G - B) / q + 6) % 6 : mx === G ? (B - R) / q + 2 : (R - G) / q + 4) * 60, L = (mx + mn) / 2, m = H < 18 || H > 235 ? red : H < 65 ? s.gold : H > 175 && H < 213 ? s.glow : null; if (!m) continue;
-    const S1 = Math.min(1, Math.max(art ? .6 : 0, q / (1 - Math.abs(2 * L - 1) || 1)) * m[1]), L1 = clamp(L * m[2] + m[3] * Math.min(1, q * 3), 0, 1), a = S1 * Math.min(L1, 1 - L1);
+    const S1 = Math.min(1, Math.max(red === s.art ? .6 : 0, q / (1 - Math.abs(2 * L - 1) || 1)) * m[1]), L1 = Math.min(1, Math.max(0, L * m[2] + m[3] * Math.min(1, q * 3))), a = S1 * Math.min(L1, 1 - L1);
     for (let k = 0; k < 3; k++) { const w = ([0, 8, 4][k] + m[0] / 30) % 12; d[i + k] = (L1 - a * Math.max(-1, Math.min(w - 3, 9 - w, 1))) * 255; }
   }
-  g.putImageData(px, 0, 0); return URL.createObjectURL(await new Promise(r => c.toBlob(r)));
 }
+const blobOf = u => { const [a, b] = u.split(','), s = atob(b), n = new Uint8Array(s.length); for (let i = 0; i < n.length; i++) n[i] = s.charCodeAt(i); return new Blob([n], { type: a.slice(5).split(';')[0] }); }, short = {}, shortUrl = k => short[k] ||= URL.createObjectURL(blobOf(IMG[k]));
+let tinter = null, tintJobs = new Map();
+function tintWork(blob, s, art) {
+  if (!window.OffscreenCanvas || !window.Worker) return Promise.reject(new Error('no worker'));
+  if (!tinter) { tinter = new Worker(URL.createObjectURL(new Blob([tintPx + ';onmessage=async e=>{const{id,blob,s,art}=e.data;try{const b=await createImageBitmap(blob),c=new OffscreenCanvas(b.width,b.height),g=c.getContext("2d",{willReadFrequently:true});g.drawImage(b,0,0);const p=g.getImageData(0,0,c.width,c.height);tintPx(p.data,s,art?s.art:s.red);g.putImageData(p,0,0);postMessage({id,blob:await c.convertToBlob()})}catch(x){postMessage({id,err:String(x)})}}'], { type: 'text/javascript' }))); tinter.onmessage = ({ data }) => { const j = tintJobs.get(data.id); tintJobs.delete(data.id); data.blob ? j[0](data.blob) : j[1](new Error(data.err)); }; tinter.onerror = () => { tintJobs.forEach(j => j[1](new Error('worker'))); tintJobs.clear(); }; }
+  return new Promise((ok, no) => { const id = uid(); tintJobs.set(id, [ok, no]); tinter.postMessage({ id, blob, s, art }); });
+}
+async function tintImage(blob, s, art) {
+  try { return URL.createObjectURL(await tintWork(blob, s, art)); } catch {}
+  await nextFrame(); const b = await createImageBitmap(blob), c = h('canvas', { width: b.width, height: b.height }), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(b, 0, 0); const px = g.getImageData(0, 0, c.width, c.height); tintPx(px.data, s, art ? s.art : s.red); g.putImageData(px, 0, 0); return URL.createObjectURL(await new Promise(r => c.toBlob(r)));
+}
+const skinJobs = {}, skinArt = v => skinJobs[v] ||= (async () => { const out = {}; for (const k of ['logo', 'art', 'frame', ...Object.keys(IMG).filter(k => k.startsWith('i_'))]) { await 0; out[k] = await tintImage(blobOf(IMG[k]), SKINS[v], k === 'art'); } SKIN.made[v] = out; })().catch(e => { console.error(e); delete skinJobs[v]; });
+/* The other themes are prepared while the list is open. */
+let skinReady = false; async function skinAhead() { if (skinReady) return; skinReady = true; await new Promise(r => setTimeout(r, 250)); for (const v of Object.keys(SKINS)) if (SKINS[v].red) await skinArt(v); }
 function paintSkin() {
   $$('[data-img]').forEach(e => { const v = pic(e.dataset.img); if (e.src !== v) e.src = v; });
-  document.documentElement.style.setProperty('--frame', `url(${pic('frame')})`);
+  document.documentElement.style.setProperty('--frame', `url(${SKIN.made[SKIN.id]?.frame && SKIN.id !== 'red' ? pic('frame') : shortUrl('frame')})`);
 }
 async function setSkin(v) {
   if (!SKINS[v]) v = 'std'; SKIN.id = v; store.set('skin', v); document.documentElement.dataset.skin = v; $('meta[name=theme-color]').content = SKINS[v].bar;
   const list = v === 'std' ? [['text', 'ic9'], ['hl', 'ic10'], ['image', 'ic3'], ['sign', 'ic6'], ['cover', 'ic4'], ['merge', 'ic8'], ['extract', 'ic1'], ['smartCopy', 'ic5']] : [['edit', 'edit'], ['exportTo', 'export'], ['merge', 'merge'], ['split', 'split'], ['shrink', 'shrink'], ['sign', 'sign'], ['ocrAct', 'scan'], ['hl', 'hl'], ['stamp', 'stamp'], ['lock', 'lock'], ['image', 'image'], ['rotateG', 'rot']].map(([k, i]) => [k, 'i_' + i]);
   if (v !== 'std' && !SKIN.made[v]) {
-    try { const keys = ['logo', 'art', 'frame', ...Object.keys(IMG).filter(k => k.startsWith('i_'))], out = {}; await Promise.all(keys.map(async k => { out[k] = await tintImage(IMG[k], SKINS[v], k === 'art'); })); SKIN.made[v] = out; } catch (e) { console.error(e); }
+    await skinArt(v);
     if (SKIN.id !== v) return;
   }
   $('#feat').replaceChildren(...list.map(([k, i]) => h('span', {}, h('img', { 'data-img': i, alt: '' }), h('span', { 'data-t': k }, t(k))))); paintSkin();
@@ -3206,11 +3425,11 @@ function skinMenu(open) {
   const m = $('#skinMenu'), dark = document.documentElement.dataset.theme === 'dark'; m.hidden = !open; $('#btnSkin').setAttribute('aria-expanded', open); if (!open) return; $('#langMenu').hidden = true;
   m.replaceChildren(...Object.entries(SKINS).map(([k, s]) => h('button', { class: k === SKIN.id ? 'on' : '', 'data-skin-id': k, 'aria-pressed': k === SKIN.id, onclick: () => { skinMenu(false); setSkin(k); } }, h('span', { class: 'dot', style: s.dot.map((c, i) => `--d${i + 1}:${c}`).join(';') }), h('span', {}, t('skin_' + k)), ...(k === SKIN.id ? [h('i', { 'data-lucide': 'check' })] : []))),
     h('hr', {}), h('div', { class: 'duo' }, ...[['light', 'sun', 'lightM'], ['dark', 'moon', 'darkM']].map(([k, i, n]) => h('button', { class: (k === 'dark') === dark ? 'on' : '', onclick: () => { skinMenu(false); setTheme(k); } }, h('i', { 'data-lucide': i }), h('span', {}, t(n))))));
-  icons();
+  icons(); skinAhead();
 }
 $('#btnSkin').onclick = () => skinMenu($('#skinMenu').hidden);
 function setTheme(v) {
-  document.documentElement.dataset.theme = v; store.set('theme', v); document.documentElement.style.setProperty('--bgimg', `url(${v === 'dark' ? IMG.bgd : IMG.bgl})`);
+  document.documentElement.dataset.theme = v; store.set('theme', v); document.documentElement.style.setProperty('--bgimg', `url(${shortUrl(v === 'dark' ? 'bgd' : 'bgl')})`);
   $('#btnTheme').replaceChildren(h('i', { 'data-lucide': v === 'dark' ? 'sun' : 'moon' })); icons();
 }
 $('#btnTheme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
@@ -3250,8 +3469,8 @@ document.addEventListener('keydown', e => {
 document.addEventListener('dragover', e => { if (dragId) return; e.preventDefault(); $('#drop').classList.add('over'); });
 document.addEventListener('dragleave', e => { if (!e.relatedTarget) $('#drop').classList.remove('over'); });
 document.addEventListener('drop', async e => {
-  e.preventDefault(); $('#drop').classList.remove('over'); const f = e.dataTransfer.files[0]; if (!f) return; const many = [...e.dataTransfer.files].filter(q => /\.pdf$/i.test(q.name)); if (many.length > 1) return mergeFiles(many);
-  if (f.type.startsWith('image/') && S.pages.length) { const el = e.target.closest?.('.page'), p = el ? pageOf(el._id) : S.pages[S.cur], at = el && clientToDisp(p, e.clientX, e.clientY); try { putImage(await imageFrom(f), .5, p, at); } catch (x) { toast(x.message, true); } } else openFile(f);
+  e.preventDefault(); $('#drop').classList.remove('over'); const f = e.dataTransfer.files[0]; if (!f) return; const hd = Promise.resolve(/\.pdf$/i.test(f.name) ? e.dataTransfer.items[0]?.getAsFileSystemHandle?.() : null).catch(() => null); const many = [...e.dataTransfer.files].filter(q => /\.pdf$/i.test(q.name)); if (many.length > 1) return mergeFiles(many);
+  if (f.type.startsWith('image/') && S.pages.length) { const el = e.target.closest?.('.page'), p = el ? pageOf(el._id) : S.pages[S.cur], at = el && clientToDisp(p, e.clientX, e.clientY); try { putImage(await imageFrom(f), .5, p, at); } catch (x) { toast(x.message, true); } } else openFile(f, await hd);
 });
 
 /* ===== PWA ===== */
@@ -3265,7 +3484,7 @@ function setupPwa() {
   };
   document.head.append(h('link', { rel: 'manifest', href: 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)) }));
   navigator.serviceWorker?.register('sw.js').catch(e => console.info('Offline mode is off:', e.message));
-  window.launchQueue?.setConsumer(async e => { if (!e.files?.length) return; DRAFT.launched = true; try { await openFile(await e.files[0].getFile()); } catch (x) { console.error(x); toast(t('openFail'), true); } });
+  window.launchQueue?.setConsumer(async e => { if (!e.files?.length) return; DRAFT.launched = true; try { await openFile(await e.files[0].getFile(), e.files[0]); } catch (x) { console.error(x); toast(t('openFail'), true); } });
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; store.set('installed', false); instCard(); });
   window.addEventListener('appinstalled', () => { installEvt = null; store.set('installed', true); $('#btnInstall').hidden = true; instCard(); });
   $('#instGo').onclick = async () => { await ACT.install(); instCard(); }; $('#instX').onclick = () => { store.set('instHide', Date.now()); instCard(); };
