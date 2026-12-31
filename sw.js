@@ -1,5 +1,5 @@
 // Offline cache for VDM PDF. Bump VERSION whenever index.html changes.
-const VERSION = 'vdmpdf-17';
+const VERSION = 'vdmpdf-18';
 const LIBS = 'vdmpdf-libs'; // fixed versions, kept when the app is updated
 const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const CORE = [
