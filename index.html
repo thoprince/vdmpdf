@@ -36,13 +36,13 @@ button:disabled{opacity:.38;cursor:default}
 .lucide{width:18px;height:18px;flex:none}
 
 /* ===== LAYOUT ===== */
-#app{height:100dvh;display:grid;grid-template:auto auto auto minmax(0,1fr) auto/minmax(0,1fr)}
-#title{display:flex;align-items:center;gap:10px;padding:calc(5px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 5px calc(12px + env(safe-area-inset-left));
+#app{height:100dvh;display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr)}
+#title{display:flex;align-items:center;gap:10px;padding:calc(3px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 3px calc(12px + env(safe-area-inset-left));
   background:linear-gradient(100deg,#8f1218,#5b0f13 38%,#1a0d0d 82%,#111);border-bottom:2px solid;border-image:linear-gradient(90deg,var(--gold-d),var(--gold-l) 28%,var(--gold) 60%,var(--gold-d)) 1;color:#fff}
-#title img{width:38px;height:38px}
+#title img{width:34px;height:34px}
 #title b{font-size:19px;letter-spacing:.4px;white-space:nowrap}
 #fname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f1dfba;font-size:13px}
-.tb{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:38px;padding:0 9px;border:1px solid #c9a14a88;border-radius:9px;color:#fbe7b8;background:#0003;font-weight:600;font-size:13px;white-space:nowrap}
+.tb{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:38px;padding:0 9px;border:1px solid #c9a14a88;border-radius:9px;color:#fbe7b8;background:#0003;font-weight:600;font-size:13px;white-space:nowrap}
 .tb:hover{background:#c9a14a33}
 #btnClose:hover{background:#d0121f;color:#fff;border-color:#ff9a8a}
 .menuwrap{position:relative}
@@ -51,16 +51,17 @@ button:disabled{opacity:.38;cursor:default}
 #langMenu button:hover{background:var(--hover)}
 #langMenu button.on{background:var(--act);font-weight:700}
 
-#tabs{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;background:var(--panel2);padding:4px 8px 0;border-bottom:1px solid var(--line)}
+#qat{display:flex;align-items:center;gap:2px;flex:none;padding:0 8px;border-left:1px solid #c9a14a66;border-right:1px solid #c9a14a66}
+#qat .sb{height:34px;min-width:36px;color:#fbe7b8} #qat .sb .lucide{color:inherit;width:19px;height:19px} #qat .sb:hover:not(:disabled){background:#c9a14a40}
+#tabs{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;background:var(--panel2);padding:2px 8px;border-bottom:1px solid var(--line)}
+#now{position:sticky;right:0;margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;height:28px;padding:0 8px 0 10px;border:1px solid var(--act-line);border-radius:15px;background:var(--act);font-size:12.5px;font-weight:600;white-space:nowrap} #now .lucide{width:16px;height:16px} #now .lucide:last-child{width:14px;height:14px;opacity:.7}
 #tabs::-webkit-scrollbar{display:none}
-#tabs .sb{height:32px;flex:none}
-#tabs i.sep{width:1px;height:20px;background:var(--line);margin:0 6px;flex:none}
-.tab{flex:none;height:33px;padding:0 14px;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;font-size:14px;white-space:nowrap}
+.tab{flex:none;height:28px;padding:0 13px;border:1px solid transparent;border-radius:7px;font-size:14px;white-space:nowrap}
 .tab:hover{background:var(--hover)}
-.tab.on{background:var(--panel);border-color:var(--line);font-weight:700;color:var(--accent);margin-bottom:-1px;height:34px}
+.tab.on{background:var(--act);border-color:var(--act-line);color:var(--accent)}
 .tab[data-tab=file]{background:linear-gradient(#c81a22,#8f1218);color:#fff;font-weight:600}
 .tab[data-tab=file].on{box-shadow:inset 0 -3px var(--gold-l)}
-#ribbon{display:flex;min-height:90px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 6px 3px;touch-action:pan-x}
+#ribbon{display:flex;min-height:90px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 6px 3px;touch-action:pan-x}
 #ribbon::-webkit-scrollbar{display:none}
 .grp{display:flex;flex-direction:column;flex:none;padding:0 7px;border-right:1px solid var(--line)}
 .grp:last-child{border:0}
@@ -78,11 +79,13 @@ button:disabled{opacity:.38;cursor:default}
 .rb .ic .lucide{width:23px;height:23px;stroke-width:2}
 [data-theme=dark] .ic{color:color-mix(in srgb,var(--c) 45%,#fff)} [data-theme=dark] .rb .ic{background:color-mix(in srgb,var(--c) 38%,transparent)}
 .rb.pri .ic,[data-theme=dark] .rb.pri .ic{background:#0002;color:var(--gold-l)}
-#ribwrap{position:relative;min-width:0} .norib #ribwrap{display:none} .norib #ribTog .lucide{transform:rotate(180deg)}
+/* The tools float over the page, so opening them never moves the document. */
+#ribwrap,#main{grid-row:3;grid-column:1} #status{grid-row:4}
+#ribwrap{position:relative;justify-self:start;align-self:start;min-width:0;max-width:100%;z-index:40;overflow:hidden;background:var(--panel);border:1px solid var(--gold);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 10px 26px #0005;animation:drop .13s ease-out} .norib #ribwrap{display:none}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
 #ribL,#ribR{position:absolute;top:0;bottom:1px;width:34px;z-index:5;display:flex;align-items:center;justify-content:center;color:var(--accent)}
 #ribL{left:0;background:linear-gradient(90deg,var(--panel) 62%,transparent)} #ribR{right:0;background:linear-gradient(270deg,var(--panel) 62%,transparent)}
 #ribL .lucide,#ribR .lucide{width:24px;height:24px;stroke-width:2.6}
-#ribTog{margin-left:auto}
 #side>header{gap:4px} #side>header .st{flex:1;white-space:nowrap;padding:0 4px;height:32px;border-radius:7px;font-size:13px;color:var(--mut)} #side>header .st.on{background:var(--act);color:var(--txt);font-weight:700}
 #outline{flex:1;overflow:auto;padding:8px;font-size:13px} #outline button{display:block;width:100%;text-align:left;padding:7px 8px;border-radius:6px;overflow-wrap:anywhere} #outline button:hover{background:var(--hover)} #outline div{padding-left:12px} #outline p{margin:8px;color:var(--mut)}
 .th.dropb{box-shadow:0 -3px var(--red)} .th.dropa{box-shadow:0 3px var(--red)}
@@ -104,6 +107,11 @@ aside>header{display:flex;align-items:center;justify-content:space-between;paddi
 .th{position:relative;padding:5px;border:2px solid transparent;border-radius:8px;flex:none}
 .th.cur{border-color:var(--gold)}
 .th.pick{background:var(--act)}
+.th .tk{position:absolute;top:0;right:0;width:36px;height:36px;padding:0;z-index:2}
+.th .tk::before{content:'';position:absolute;top:8px;right:8px;width:18px;height:18px;border:2px solid #6b6b6b;border-radius:5px;background:#fffffff0;box-sizing:border-box}
+.th.pick .tk::before{background:var(--red,#b3131b);border-color:var(--red,#b3131b)}
+.th.pick .tk::after{content:'';position:absolute;top:11px;right:14px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);box-sizing:border-box}
+#pickAll{margin:8px 12px 0;min-height:32px;padding:4px 8px;font-size:13px;justify-content:center} .off #pickAll,#pickAll[hidden]{display:none}
 .th>div{position:relative;background:#fff;box-shadow:0 1px 5px #0004;overflow:hidden}
 .th canvas,.th svg{position:absolute;inset:0;width:100%;height:100%}
 .th svg.hl{mix-blend-mode:multiply}
@@ -288,10 +296,10 @@ dialog input[type=search]{width:100%;padding:9px 11px;border:1px solid var(--lin
 }
 /* Finger-sized controls */
 @media (max-width:900px),(pointer:coarse){
-  .tb{height:42px;min-width:42px} .tab{height:40px} .tab.on{height:41px} #tabs .sb{height:40px;min-width:40px}
+  .tb{height:42px;min-width:42px} .tab{height:38px} #now{height:34px} #qat .sb{height:42px;min-width:40px}
   #status .sb{min-width:42px;height:42px} #status input{height:36px;font-size:16px} aside .sb{min-width:42px;height:40px}
   .ftb button{width:44px;height:42px} .sw button{width:36px;height:36px} .sw{gap:8px} .sw input{width:40px;height:38px} .btn{min-height:44px} #langMenu{top:48px} #langMenu button{padding:12px 11px}
-  .rb{height:76px} .sb.lab{height:37px} #ribTog{display:none} #find .sb{min-width:40px;height:40px} #find{right:8px} #find input{width:min(230px,32vw)} #side>header .st{height:40px} #outline button{padding:11px 8px}
+  .rb{height:76px} .sb.lab{height:37px} #find .sb{min-width:40px;height:40px} #find{right:8px} #find input{width:min(230px,32vw)} #side>header .st{height:40px} #outline button{padding:11px 8px}
 }
 /* Phones: one row of equal buttons */
 @media (max-width:560px),(max-height:480px){
@@ -300,14 +308,16 @@ dialog input[type=search]{width:100%;padding:9px 11px;border:1px solid var(--lin
   .rb{height:60px;min-width:60px}
   .sb.lab .ic,.rb .ic{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--c) 13%,transparent)} .sb.lab .ic .lucide{width:22px;height:22px}
   [data-theme=dark] .sb.lab .ic{background:color-mix(in srgb,var(--c) 38%,transparent)}
-  #tabs [data-act=print]{display:none}
+  #ribwrap{width:100%;border-radius:0;border-left:0;border-right:0}
 }
 @media (max-width:560px){#selbar .w{padding:0 7px;gap:0;flex-direction:column;font-size:11px;height:50px} #zoomv{display:none} #status{justify-content:space-between} #status .sp{display:none} #status .sb{min-width:38px}}
-@media (max-width:350px){#title b{display:none} #status{padding-left:2px;padding-right:2px} #status .sb{min-width:33px;padding:0} #status input{width:38px}}
+/* Phones: with a document open the buttons take the place of the name */
+@media (max-width:560px){#qat{gap:0;padding:0;border:0} #qat [data-act=print],.off #qat [data-doc],#app:not(.off) #title b,#btnLang .lucide{display:none} #qat .sb{min-width:36px;padding:0} #title{gap:5px;padding-left:8px;padding-right:8px} .tb{min-width:38px} #fname{visibility:hidden} #now span{display:none} #now{padding:0 9px}}
+@media (max-width:350px){#qat [data-act=share]{display:none} #title{gap:3px;padding-left:5px;padding-right:5px} #title b{display:none} #status{padding-left:2px;padding-right:2px} #status .sb{min-width:33px;padding:0} #status input{width:38px}}
 /* Phone held sideways: keep room for the page */
 @media (max-height:480px){
   #title{padding-top:2px;padding-bottom:2px} #title img{width:28px;height:28px} .tb{height:36px}
-  .tab{height:34px} .tab.on{height:35px} #tabs{padding-top:2px} #tabs .sb{height:34px}
+  .tab{height:30px} #now{height:28px} #tabs{padding-top:1px;padding-bottom:1px} #qat .sb{height:36px}
   .rb,.sb.lab{flex-direction:row;height:42px;gap:6px;padding:2px 8px} .rb .ic,.sb.lab .ic{width:30px;height:30px} .rb .ic .lucide,.sb.lab .ic .lucide{width:19px;height:19px}
   #ribbon{padding:2px 4px} #status{padding-top:1px;padding-bottom:calc(1px + env(safe-area-inset-bottom))} #status .sb{height:38px} #props{max-height:88%!important}
 }
@@ -315,9 +325,9 @@ dialog input[type=search]{width:100%;padding:9px 11px;border:1px solid var(--lin
 </style>
 </head>
 <body>
-<div id="app" class="off">
+<div id="app" class="off norib">
   <header id="title">
-    <img data-img="logo" alt=""><b>VDM PDF</b><span id="fname"></span>
+    <img data-img="logo" alt=""><b>VDM PDF</b><div id="qat"></div><span id="fname"></span>
     <button class="tb" id="btnTheme" data-tip="theme"><i data-lucide="moon"></i></button>
     <div class="menuwrap">
       <button class="tb" id="btnLang" data-tip="language" aria-haspopup="true" aria-expanded="false"><i data-lucide="languages"></i><span id="langCur">VI</span></button>
@@ -330,7 +340,7 @@ dialog input[type=search]{width:100%;padding:9px 11px;border:1px solid var(--lin
   <div id="tabs"></div>
   <div id="ribwrap"><button id="ribL" data-tip="more" hidden><i data-lucide="chevron-left"></i></button><nav id="ribbon"></nav><button id="ribR" data-tip="more" hidden><i data-lucide="chevron-right"></i></button></div>
   <div id="main">
-    <aside id="side"><header><button class="st on" data-st="pages" data-t="pages"></button><button class="st" data-st="outline" data-t="outline"></button><button class="sb" data-act="side" data-tip="hidePanel"><i data-lucide="panel-left-close"></i></button></header><div id="thumbs"></div><div id="outline" hidden></div></aside>
+    <aside id="side"><header><button class="st on" data-st="pages" data-t="pages"></button><button class="st" data-st="outline" data-t="outline"></button><button class="sb" data-act="side" data-tip="hidePanel"><i data-lucide="panel-left-close"></i></button></header><button class="btn" id="pickAll"></button><div id="thumbs"></div><div id="outline" hidden></div></aside>
     <div id="viewer"><div id="pages"></div></div>
     <div id="find" hidden><input type="text" id="findQ"><span id="findN"></span><button class="sb" data-act="findPrev" data-tip="findPrev"><i data-lucide="chevron-up"></i></button><button class="sb" data-act="findNext" data-tip="findNext"><i data-lucide="chevron-down"></i></button><button class="sb" data-act="findClose" data-tip="close"><i data-lucide="x"></i></button></div>
     <aside id="props"><header><span id="ptitle"></span><button class="sb" data-act="props" data-tip="hidePanel"><i data-lucide="x"></i></button></header><div id="pbody"></div></aside>
@@ -369,7 +379,7 @@ dialog input[type=search]{width:100%;padding:9px 11px;border:1px solid var(--lin
 <div id="inst" hidden><img data-img="logo" alt=""><div><b>VDM PDF</b><span data-t="instSub"></span></div><button class="btn pri" id="instGo" data-t="instGo"></button><button id="instX" data-tip="close"><i data-lucide="x"></i></button></div>
 <div id="bye" hidden><img data-img="logo" alt=""><p data-t="byeText"></p><button class="btn pri" data-act="reopen" data-t="reopen"></button></div>
 <input type="file" id="fPdf" accept="application/pdf,.pdf" hidden>
-<input type="file" id="fMerge" accept="application/pdf,.pdf" hidden>
+<input type="file" id="fMerge" accept="application/pdf,.pdf" multiple hidden>
 <input type="file" id="fImg" accept="image/*" hidden>
 <input type="file" id="fPics" accept="image/*" multiple hidden>
 
@@ -586,7 +596,7 @@ const T = {
   password: ['Tệp có mật khẩu', 'Password required', '需要密码'], passText: ['Nhập mật khẩu để mở tệp.', 'Enter the password to open this file.', '请输入密码以打开文件。'], passWrong: ['Mật khẩu không đúng, hãy nhập lại.', 'Wrong password, try again.', '密码错误，请重试。'],
   unsaved: ['Có thay đổi chưa lưu', 'Unsaved changes', '有未保存的更改'], unsavedText: ['Các thay đổi chưa lưu sẽ mất. Vẫn tiếp tục?', 'Your unsaved changes will be lost. Continue?', '未保存的更改将丢失，是否继续？'], discard: ['Bỏ thay đổi', 'Discard changes', '放弃更改'],
   mergeAt: ['Vị trí chèn', 'Insert position', '插入位置'], atEnd: ['Cuối tài liệu', 'End of document', '文档末尾'], afterCur: ['Sau trang hiện tại', 'After current page', '当前页之后'], atStart: ['Đầu tài liệu', 'Start of document', '文档开头'], range: ['Trang cần gộp (vd: 1-3, 5)', 'Pages to merge (e.g. 1-3, 5)', '要合并的页（如 1-3, 5）'], badRange: ['Số trang không hợp lệ.', 'Invalid page range.', '页码无效。'], merged: ['Đã gộp số trang: ', 'Pages merged: ', '已合并页数：'],
-  lastPage: ['Tài liệu phải còn ít nhất một trang.', 'A document needs at least one page.', '文档至少需要保留一页。'], pickTip: ['Giữ Ctrl để chọn nhiều trang', 'Hold Ctrl to pick several pages', '按住 Ctrl 可选择多页'],
+  lastPage: ['Tài liệu phải còn ít nhất một trang.', 'A document needs at least one page.', '文档至少需要保留一页。'], pickTip: ['Bấm ô vuông ở góc để chọn nhiều trang', 'Tick the corner box to pick several pages', '勾选角上的方框可选择多页'], pickAll: ['Chọn tất cả', 'Select all', '全选'], pickNone: ['Bỏ chọn', 'Clear selection', '取消选择'], split: ['Tách tệp', 'Split file', '拆分文件'], splitBy: ['Cách tách', 'Split by', '拆分方式'], splitN: ['Mỗi tệp có số trang bằng nhau', 'Same number of pages per file', '每个文件页数相同'], splitR: ['Theo khoảng trang tự nhập', 'By the ranges I type', '按输入的页码范围'], splitEach: ['Số trang mỗi tệp', 'Pages per file', '每个文件的页数'], splitList: ['Các khoảng, mỗi khoảng thành một tệp (vd: 1-3, 4-6)', 'Ranges, each becomes one file (e.g. 1-3, 4-6)', '每个范围生成一个文件（如 1-3, 4-6）'], splitOne: ['Cách tách này chỉ ra một tệp. Hãy chọn lại.', 'This gives only one file. Choose again.', '这样只会得到一个文件，请重新选择。'], mergeOrder: ['Các tệp được gộp theo thứ tự này:', 'The files are merged in this order:', '文件按此顺序合并：'],
   signDraw: ['Ký vào khung bên dưới bằng chuột hoặc ngón tay.', 'Sign below with your mouse or finger.', '用鼠标或手指在下方签名。'], signUp: ['Tải ảnh chữ ký', 'Upload image', '上传签名图片'], clear: ['Xóa nét', 'Clear', '清除'], rmWhite: ['Làm trong suốt nền trắng của ảnh', 'Make the white background transparent', '将图片白色背景变透明'], useSign: ['Chèn chữ ký', 'Insert signature', '插入签名'], signEmpty: ['Chưa có chữ ký.', 'There is no signature yet.', '尚未签名。'],
   copied: ['Đã sao chép, giữ nguyên định dạng', 'Copied with formatting', '已保留格式复制'],  copyFail: ['Trình duyệt chặn nút sao chép. Chữ đã được chọn sẵn, hãy nhấn Ctrl+C.', 'The browser blocked the copy button. The text is selected, so press Ctrl+C.', '浏览器阻止了复制按钮。文字已选中，请按 Ctrl+C。'], noText: ['Trang này không có chữ để sao chép (có thể là ảnh quét).', 'This page has no text to copy (it may be a scan).', '此页没有可复制的文字（可能是扫描件）。'], badImg: ['Không đọc được ảnh này.', 'This image could not be read.', '无法读取此图片。'],
   editObj: ['Sửa nội dung', 'Edit content', '编辑内容'],
@@ -790,7 +800,7 @@ const T = {
   kMove: ['Dời đối tượng đang chọn', 'Move the selected object', '移动所选对象'],
   kEsc: ['Bỏ chọn / về chế độ chọn chữ', 'Deselect / back to select mode', '取消选择 / 返回选择模式'],
   dupPage: ['Nhân đôi trang', 'Duplicate', '复制页面'], outline: ['Mục lục', 'Outline', '目录'], noOutline: ['Tệp này không có mục lục.', 'This file has no outline.', '此文件没有目录。'], noTarget: ['Không tìm thấy trang đích.', 'The target page was not found.', '未找到目标页面。'], openLink: ['Mở liên kết', 'Open link', '打开链接'], openLinkText: ['Tài liệu muốn mở địa chỉ này. Chỉ mở nếu bạn tin cậy.', 'The document wants to open this address. Open it only if you trust it.', '文档要打开此地址，请仅在信任时打开。'],
-  ribTog: ['Thu gọn / mở thanh công cụ', 'Collapse / expand toolbar', '收起/展开工具栏'], more: ['Xem thêm công cụ', 'More tools', '更多工具'], selTouch: ['Nhấn giữ vào chữ để chọn, rồi bấm "Sao chép" để giữ định dạng. Chạm vào đối tượng đã thêm để sửa.', 'Press and hold text to select it, then tap "Copy" to keep formatting. Tap an added object to edit it.', '长按文字进行选择，再点"复制"可保留格式。点按已添加的对象可编辑。'],
+  nowTip: ['Đang dùng công cụ này. Bấm để trở về Chọn chữ', 'This tool is in use. Click to go back to selecting text', '正在使用此工具，点击返回选择文字'], more: ['Xem thêm công cụ', 'More tools', '更多工具'], selTouch: ['Nhấn giữ vào chữ để chọn, rồi bấm "Sao chép" để giữ định dạng. Chạm vào đối tượng đã thêm để sửa.', 'Press and hold text to select it, then tap "Copy" to keep formatting. Tap an added object to edit it.', '长按文字进行选择，再点"复制"可保留格式。点按已添加的对象可编辑。'],
   ocr: ['Nhận dạng chữ', 'Recognize text', '识别文字'], ocrAsk: ['Trang này là ảnh nên chưa có chữ để chọn hay sao chép. Nhận dạng chữ trong ảnh ngay trên máy của bạn?', 'This page is an image, so there is no text to select or copy yet. Recognize the text on your device?', '此页是图片，还没有可选择或复制的文字。是否在本机识别文字？'], ocrLang: ['Ngôn ngữ trong trang', 'Languages on the page', '页面语言'], ocrRun: ['Đang nhận dạng chữ…', 'Recognizing text…', '正在识别文字…'], ocrGo: ['Nhận dạng', 'Recognize', '识别'],
   ocrDone: ['Đã nhận dạng xong. Kéo chuột để chọn chữ như bình thường. Nên đọc lại vì có thể sai vài ký tự.', 'Done. Drag to select text as usual. Check it over, as a few characters may be wrong.', '识别完成，可像平常一样拖动选择文字。个别字符可能有误，请核对。'], ocrCopy: ['Đã nhận dạng xong chữ của trang này. Nên đọc lại sau khi dán vì có thể sai vài ký tự.', 'The text on this page is ready. Check it after pasting, as a few characters may be wrong.', '本页文字已识别完成。粘贴后请核对，个别字符可能有误。'], ocrNone: ['Không tìm thấy chữ nào trong ảnh này.', 'No text was found in this image.', '此图片中未找到文字。'], ocrHint: ['Trang này là ảnh. Bấm "Chọn chữ" hoặc "Sao chép" để nhận dạng chữ.', 'This page is an image. Press "Select" or "Copy" to recognize its text.', '此页是图片。点击"选择文字"或"复制"即可识别文字。'], close: ['Đóng', 'Close', '关闭'],
   byeText: ['Trình duyệt không cho ứng dụng tự đóng thẻ này. Tài liệu đã được đóng, bạn có thể tắt thẻ hoặc cửa sổ.', 'The browser does not let the app close this tab. Your document is closed, so you can close the tab or window.', '浏览器不允许应用关闭此标签页。文档已关闭，您可以关闭标签页或窗口。'], reopen: ['Mở lại ứng dụng', 'Reopen app', '重新打开应用'],
@@ -1159,7 +1169,7 @@ function closeDoc() {
   finishEdit(); findClose(); S.pages = []; S.sel = null; sources.forEach(s => s.pdf.destroy()); sources.clear(); images.clear();
   $('#pages').replaceChildren(); $('#thumbs').replaceChildren(); $('#welcome').hidden = false; $('#app').classList.add('off'); docUi(); histUi(); pageUi(); renderProps();
 }
-const docUi = () => $$('[data-doc]').forEach(b => b.disabled = !S.pages.length);
+const docUi = () => { $$('[data-doc]').forEach(b => b.disabled = !S.pages.length); nowTool(); };
 async function okToDiscard() { return !dirty() || await dialog(t('unsaved'), [h('p', {}, t('unsavedText'))], [['cancel'], ['discard', true]]) === 'discard'; }
 
 /* ===== PAGE LIST & RENDERING ===== */
@@ -1183,8 +1193,9 @@ function syncPages() {
     drawObjs(p);
     let th = document.getElementById('th-' + p.id);
     if (!th) {
-      th = h('button', { class: 'th', id: 'th-' + p.id, title: t('pickTip') }, h('div'), h('span')); th._id = p.id; dragThumb(th, p.id);
-      th.onclick = ev => { if (ev.ctrlKey || ev.metaKey) { S.picks.has(p.id) ? S.picks.delete(p.id) : S.picks.add(p.id); } else S.picks.clear(); goto(S.pages.findIndex(q => q.id === p.id)); pageUi(); if (innerWidth <= 900) togglePanel('side', false); };
+      th = h('button', { class: 'th', id: 'th-' + p.id, title: t('pickTip') }, h('div'), h('i', { class: 'tk' }), h('span')); th._id = p.id; dragThumb(th, p.id);
+      th.onclick = ev => { const flip = () => S.picks.has(p.id) ? S.picks.delete(p.id) : S.picks.add(p.id); if (ev.target.closest('.tk')) { flip(); return pageUi(); }
+        if (ev.shiftKey) { const a = S.cur, b = S.pages.findIndex(q => q.id === p.id); S.pages.slice(Math.min(a, b), Math.max(a, b) + 1).forEach(q => S.picks.add(q.id)); return pageUi(); } if (ev.ctrlKey || ev.metaKey) flip(); else S.picks.clear(); goto(S.pages.findIndex(q => q.id === p.id)); pageUi(); if (innerWidth <= 900) togglePanel('side', false); };
     }
     if (tb.children[i] !== th) tb.insertBefore(th, tb.children[i] || null);
     const s = 122 / Math.max(w, hh * .75), d = th.firstChild; d.style.width = w * s + 'px'; d.style.height = hh * s + 'px'; th.lastChild.textContent = i + 1;
@@ -1334,7 +1345,8 @@ $('#viewer').addEventListener('click', async e => {
   if (!k.a.url) return followDest(k.p.src, k.a.dest);
   if (await dialog(t('openLink'), [h('p', {}, t('openLinkText')), h('p', { style: 'overflow-wrap:anywhere;font-weight:600' }, k.a.url)], [['cancel'], ['open', true]]) === 'open') window.open(k.a.url, '_blank', 'noopener,noreferrer');
 });
-function sideTab(k) { $('#thumbs').hidden = k !== 'pages'; $('#outline').hidden = k !== 'outline'; $$('#side .st').forEach(b => b.classList.toggle('on', b.dataset.st === k)); }
+$('#pickAll').onclick = () => { if (S.picks.size) S.picks.clear(); else S.pages.forEach(p => S.picks.add(p.id)); pageUi(); };
+function sideTab(k) { $('#pickAll').hidden = $('#thumbs').hidden = k !== 'pages'; $('#outline').hidden = k !== 'outline'; $$('#side .st').forEach(b => b.classList.toggle('on', b.dataset.st === k)); }
 async function loadOutline() {
   const src = S.pages.find(p => p.src)?.src, box = $('#outline'); let list = null; try { list = src && await sources.get(src).pdf.getOutline(); } catch {}
   const mk = it => [h('button', { onclick: () => { if (it.dest) followDest(src, it.dest); if (innerWidth <= 900) togglePanel('side', false); } }, it.title), ...(it.items?.length ? [h('div', {}, ...it.items.flatMap(mk))] : [])];
@@ -1413,7 +1425,7 @@ const zoomBy = (f, x, y) => { S.fit = false; setZoom(S.zoom * f, x, y); };
 function goto(i) { const p = S.pages[i]; if (!p) return; $('#viewer').scrollTop = pageEl(p).offsetTop - 10; centerX(p); S.cur = i; pageUi(); }
 function pageUi() {
   $('#pnum').value = S.pages.length ? S.cur + 1 : 0; $('#pcount').textContent = '/ ' + S.pages.length;
-  $$('.th').forEach(e => { const on = e._id === S.pages[S.cur]?.id; if (on && !e.classList.contains('cur')) e.scrollIntoView({ block: 'nearest' }); e.classList.toggle('cur', on); e.classList.toggle('pick', S.picks.has(e._id)); });
+  $$('.th').forEach(e => { const on = e._id === S.pages[S.cur]?.id; if (on && !e.classList.contains('cur')) e.scrollIntoView({ block: 'nearest' }); e.classList.toggle('cur', on); e.classList.toggle('pick', S.picks.has(e._id)); }); $('#pickAll').textContent = S.picks.size ? t('pickNone') + ' (' + S.picks.size + ')' : t('pickAll');
 }
 let scrollRaf;
 $('#viewer').addEventListener('scroll', () => {
@@ -2006,6 +2018,30 @@ async function mergeFile(file) {
   changePages(() => S.pages.splice(at, 0, ...list.map(i => add[i]))); goto(at); toast(t('merged') + list.length);
 }
 
+async function mergeFiles(files) {
+  if (!files.length) return; if (files.length < 2 && S.pages.length) return mergeFile(files[0]);
+  files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })); const pos = opts(['atEnd', 'afterCur', 'atStart'].map(k => [k, t(k)]), 'atEnd');
+  if (files.length > 1 && await dialog(t('merge'), [h('p', {}, t('mergeOrder')), h('ol', { style: 'margin:0;padding-left:24px;overflow-wrap:anywhere;max-height:40vh;overflow:auto' }, ...files.map(f => h('li', {}, f.name))), ...(S.pages.length ? [field('mergeAt', pos)] : [])], [['cancel'], ['ok', true]]) !== 'ok') return;
+  const add = []; for (const f of files) { busy(t('loading')); try { add.push(...await readPdf(f) || []); } catch (e) { toast(f.name + ': ' + e.message, true); } } busy(); if (!add.length) return;
+  if (S.pages.length) { const at = { atEnd: S.pages.length, afterCur: S.cur + 1, atStart: 0 }[pos.value]; changePages(() => S.pages.splice(at, 0, ...add)); goto(at); }
+  else { startDoc(files[0].name, add); if (files.length > 1) { S.name = files[0].name.replace(/\.pdf$/i, '') + '_merged.pdf'; H.saved = -1; histUi(); renderProps(); } }
+  if (files.length > 1) toast(t('merged') + add.length);
+}
+async function splitPdf() {
+  finishEdit(); const n = S.pages.length; if (n < 2) return toast(t('splitOne'), true);
+  const how = opts([['n', t('splitN')], ['r', t('splitR')]], 'n'), each = h('input', { type: 'number', min: 1, max: n - 1, value: 1 }), rg = h('input', { type: 'text', placeholder: '1-' + Math.ceil(n / 2) + ', ' + (Math.ceil(n / 2) + 1) + '-' + n }), A = field('splitEach', each), B = field('splitList', rg); B.hidden = true; how.onchange = () => { A.hidden = how.value !== 'n'; B.hidden = !A.hidden; };
+  let parts; for (;;) {
+    if (await dialog(t('split'), [field('splitBy', how), A, B], [['cancel'], ['split', true]]) !== 'split') return;
+    if (how.value === 'n') { const k = Math.max(1, Math.floor(+each.value) || 1); parts = []; for (let i = 0; i < n; i += k) parts.push(Array.from({ length: Math.min(k, n - i) }, (_, j) => i + j)); if (parts.length > 1) break; toast(t('splitOne'), true); }
+    else { parts = rg.value.split(/[,;，]/).filter(x => x.trim()).map(x => parseRange(x, n)); if (parts.length && parts.every(Boolean)) break; toast(t('badRange'), true); }
+  }
+  await withBusy('saving', async () => {
+    const nm = S.name.replace(/\.pdf$/i, ''), used = new Map(), out = [], lost = new Set();
+    for (const [i, a] of parts.entries()) { busy(t('saving') + ' ' + (i + 1) + '/' + parts.length); await nextFrame(); const r = await buildPdf(a.map(k => S.pages[k]), false); r.missing.forEach(c => lost.add(c)); const key = a.length > 1 ? a[0] + 1 + '-' + (a.at(-1) + 1) : String(a[0] + 1).padStart(String(n).length, '0'), c = used.get(key) || 0; used.set(key, c + 1); out.push([nm + '_p' + key + (c ? '_' + (c + 1) : '') + '.pdf', r.bytes]); }
+    const one = out.length === 1, name = one ? out[0][0] : nm + '_split.zip'; download(one ? out[0][1] : zip(out), name, one ? undefined : 'application/zip'); toast(t('saved') + ': ' + name); if (lost.size) toast(t('missGlyph') + [...lost].join(' '), true);
+  });
+}
+
 /* ===== PDF EXPORT ===== */
 const rgb01 = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
 async function buildPdf(pages, secure) {
@@ -2186,11 +2222,13 @@ async function pageItems(p) {
   return out.filter(i => !i.s.trim() || !editedAt(p, i.tx));
 }
 const fold = s => plainHan(s).normalize('NFC').toLowerCase();
+/* A search typed without accents also finds accented words; one typed with accents stays exact. */
+const bare = s => fold(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').normalize('NFC');
 async function findAll(q) {
-  const run = ++findRun, out = [], old = new Set(hits.map(x => x.pid)); q = fold(q).trim();
+  const run = ++findRun, out = [], old = new Set(hits.map(x => x.pid)); q = fold(q).trim(); const low = bare(q) === q ? bare : fold;
   if (q) for (const p of S.pages) {
     let str = ''; const map = [];
-    for (const it of await pageItems(p)) { const s = fold(it.s); map.push({ ...it, at: str.length, n: s.length }); str += s + (it.eol ? ' ' : ''); }
+    for (const it of await pageItems(p)) { const s = low(it.s); map.push({ ...it, at: str.length, n: s.length }); str += s + (it.eol ? ' ' : ''); }
     if (run !== findRun) return false;
     for (let i = str.indexOf(q); i >= 0; i = str.indexOf(q, i + q.length)) {
       const rects = [];
@@ -2199,7 +2237,7 @@ async function findAll(q) {
         rects.push([Math.min(A[0], B[0]), Math.min(A[1], B[1]), Math.abs(A[0] - B[0]), Math.abs(A[1] - B[1])]); }
       if (rects.length) out.push({ pid: p.id, rects });
     }
-    for (const o of p.objs) if (o.text && !o.wm && fold(o.text).includes(q)) { const b = bbox(o); out.push({ pid: p.id, rects: [[b.x, b.y, b.w, b.h]] }); }
+    for (const o of p.objs) if (o.text && !o.wm && low(o.text).includes(q)) { const b = bbox(o); out.push({ pid: p.id, rects: [[b.x, b.y, b.w, b.h]] }); }
   }
   hits = out; hitAt = -1; for (const p of S.pages) if (old.has(p.id) || out.some(x => x.pid === p.id)) drawObjs(p); return true;
 }
@@ -2280,7 +2318,7 @@ async function officePages() {
   try {
     d = await pdfjsLib.getDocument({ data: bytes, cMapUrl: CDN.data + 'cmaps/', cMapPacked: true, standardFontDataUrl: CDN.data + 'standard_fonts/', isEvalSupported: false, canvasFactory }).promise;
     for (let i = 0; i < S.pages.length; i++) {
-      busy(t('saving') + ' ' + (i + 1) + '/' + S.pages.length); await nextFrame(); const p = S.pages[i], g = await d.getPage(i + 1), [W, HH] = dispSize(p), K = Math.min(2, Math.sqrt(9e6 / (W * HH))), vp = g.getViewport({ scale: K }), shot = async off => { hide = off; const c = h('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height); const x = quiet(c); await g.render({ canvasContext: x, viewport: vp }).promise; hide = false; return [c, x]; };
+      busy(t('saving') + ' ' + (i + 1) + '/' + S.pages.length); await nextFrame(); const p = S.pages[i], g = await d.getPage(i + 1), [W, HH] = dispSize(p), K = Math.min(2, Math.sqrt(9e6 / (W * HH))), vp = g.getViewport({ scale: K }), shot = async off => { hide = off; const c = h('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height); const x = quiet(c); await g.render({ canvasContext: x, viewport: vp, intent: 'print' }).promise; hide = false; return [c, x]; };
       const [ca, xa] = await shot(false), [cb, xb] = await shot(true), A = xa.getImageData(0, 0, ca.width, ca.height).data, B = xb.getImageData(0, 0, cb.width, cb.height).data; ca.width = 0;
       out.push(await officePage({ p, g, W, HH, K, vp, A, B, cb, xb, w: cb.width, hh: cb.height })); g.cleanup();
     }
@@ -2559,7 +2597,7 @@ async function toOffice(kind) {
 function officeMenu() {
   const old = $('#offMenu'), btn = [...$$('[data-act=toTxt]')].find(b => b.offsetWidth); if (old) return old._shut(); if (!btn) return;
   const shut = () => { m.remove(); btn.setAttribute('aria-expanded', 'false'); removeEventListener('pointerdown', away, true); removeEventListener('keydown', key, true); removeEventListener('resize', shut); }, away = e => { if (!m.contains(e.target) && !btn.contains(e.target)) shut(); }, key = e => { const all = [...m.querySelectorAll('button')], i = all.indexOf(document.activeElement); if (e.key === 'Escape') { e.stopPropagation(); shut(); btn.focus(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); all[(i + (e.key === 'ArrowDown' ? 1 : -1) + all.length) % all.length].focus(); } };
-  const m = h('div', { id: 'offMenu', role: 'menu' }, ...OFFICE.map(([k, n, ic, c]) => h('button', { role: 'menuitem', 'data-kind': k, onclick: () => { shut(); toOffice(k); } }, h('span', { class: 'ic', style: '--c:' + c }, h('i', { 'data-lucide': ic })), h('span', {}, n || t('plainText')), h('b', {}, '.' + k)))); m._shut = shut;
+  const m = h('div', { id: 'offMenu', role: 'menu' }, ...OFFICE.map(([k, n, ic, c]) => h('button', { role: 'menuitem', 'data-kind': k, onclick: () => { shut(); ribShut(); toOffice(k); } }, h('span', { class: 'ic', style: '--c:' + c }, h('i', { 'data-lucide': ic })), h('span', {}, n || t('plainText')), h('b', {}, '.' + k)))); m._shut = shut;
   document.body.append(m); icons(); const r = btn.getBoundingClientRect(); m.style.left = clamp(r.left, 6, Math.max(6, innerWidth - m.offsetWidth - 6)) + 'px'; m.style.top = r.bottom + 4 + 'px'; m.style.maxHeight = innerHeight - r.bottom - 12 + 'px'; btn.setAttribute('aria-expanded', 'true'); m.querySelector('button').focus({ preventScroll: true }); addEventListener('pointerdown', away, true); addEventListener('keydown', key, true); addEventListener('resize', shut);
 }
 async function addPictures(files) {
@@ -2731,7 +2769,7 @@ function quickShow(on) { store.set('quick', on); $('#quick').hidden = !on; }
 const MORE = {
   mascotAct: () => { const on = $('#mascot').hidden; mascotShow(on); if (!on) toast(t('mascotGone')); }, cafe: cafeDialog, quickAct: () => { const on = $('#quick').hidden; quickShow(on); if (!on) toast(t('quickHidden')); },
   delAny: () => delAny(), cutAny, clearColor,
-  dupPage: dupPages,
+  dupPage: dupPages, split: splitPdf,
   print: printPdf, find: findOpen, findNext: () => findGo(1), findPrev: () => findGo(-1), findClose, toImg: toImages, toTxt: officeMenu, picsPdf: () => pick('#fPics'), stamp: stampDialog, pageNum: pageNumbers, watermark, moveUp: () => movePages(-1), moveDown: () => movePages(1), keys: keysDialog, about: aboutDialog, guide: guideDialog,
   actual: () => { S.fit = false; setZoom(1); }, fitPage: () => { const [w, hh] = dispSize(S.pages[S.cur]); S.fit = false; setZoom(Math.min((v0.clientWidth - 40) / w, (v0.clientHeight - 24) / hh)); goto(S.cur); }, full: () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); }, themeAct: () => $('#btnTheme').click(),
   closeDoc: async () => { finishEdit(); if (await okToDiscard()) closeDoc(); }, ocrAct: async () => { const p = S.pages[S.cur]; await textReady(p); if (!isImagePage(p)) return toast(t('ocrHas')); setTool('select'); offerOcr(p); },
@@ -2795,36 +2833,48 @@ function dialog(title, body, buttons) {
 
 /* ===== RIBBON ===== */
 const RIBBON = {
-  file: [['file', [['open', 'act', 'folder-open'], ['save', 'act', 'save', 'pri'], ['share', 'act', 'share-2'], ['print', 'act', 'printer'], ['closeDoc', 'act', 'file-x']]], ['create', [['newDoc', 'act', 'file-plus'], ['picsPdf', 'act', 'images'], ['merge', 'act', 'combine']]], ['exportTo', [['extract', 'act', 'file-output'], ['toImg', 'act', 'file-image'], ['toTxt', 'act', 'file-text']]]],
+  file: [['file', [['open', 'act', 'folder-open'], ['save', 'act', 'save', 'pri'], ['share', 'act', 'share-2'], ['print', 'act', 'printer'], ['closeDoc', 'act', 'file-x']]], ['create', [['newDoc', 'act', 'file-plus'], ['picsPdf', 'act', 'images'], ['merge', 'act', 'combine']]], ['exportTo', [['extract', 'act', 'file-output'], ['split', 'act', 'split'], ['toImg', 'act', 'file-image'], ['toTxt', 'act', 'file-text']]]],
   home: [['file dup', [['open', 'act', 'folder-open'], ['save', 'act', 'save', 'pri']]], ['mode', [['select', 'tool', 'text-cursor'], ['hand', 'tool', 'hand'], ['smartCopy', 'act', 'clipboard-copy']]], ['editing', [['edit', 'tool', 'text-cursor-input'], ['text', 'tool', 'type'], ['image', 'act', 'image']], [['cutAny', 'act', 'scissors'], ['delAny', 'act', 'trash-2']]], ['annotate', [['hl', 'tool', 'highlighter']], [['ul', 'tool', 'underline'], ['st', 'tool', 'strikethrough'], ['note', 'tool', 'message-square-text'], ['pen', 'tool', 'pencil-line']]], ['protect', [['sign', 'act', 'signature'], ['cover', 'tool', 'eye-off']]], ['view', [['find', 'act', 'search']], [['zoomIn', 'act', 'zoom-in'], ['zoomOut', 'act', 'zoom-out'], ['fit', 'act', 'move-horizontal'], ['fitPage', 'act', 'maximize']]]],
   comment: [['mode', [['select', 'tool', 'text-cursor'], ['eraser', 'tool', 'eraser']]], ['removeG', [['delAny', 'act', 'trash-2'], ['cutAny', 'act', 'scissors'], ['clearColor', 'act', 'paint-bucket']]], ['markup', [['hl', 'tool', 'highlighter'], ['ul', 'tool', 'underline'], ['st', 'tool', 'strikethrough']]], ['annotate', [['note', 'tool', 'message-square-text'], ['text', 'tool', 'type']]], ['drawing', [['pen', 'tool', 'pencil-line']], [['rect', 'tool', 'square'], ['ellipse', 'tool', 'circle'], ['line', 'tool', 'minus'], ['arrow', 'tool', 'move-up-right']]], ['insert', [['stamp', 'act', 'stamp'], ['sign', 'act', 'signature'], ['image', 'act', 'image']]]],
-  organize: [['rotateG', [['rotL', 'act', 'rotate-ccw'], ['rotR', 'act', 'rotate-cw'], ['crop', 'act', 'crop']]], ['pages', [['blank', 'act', 'file-plus'], ['merge', 'act', 'combine'], ['picsPdf', 'act', 'images'], ['extract', 'act', 'file-output'], ['dupPage', 'act', 'copy-plus'], ['delPage', 'act', 'trash-2']]], ['order', [['moveUp', 'act', 'arrow-up'], ['moveDown', 'act', 'arrow-down']]], ['marks', [['pageNum', 'act', 'hash'], ['watermark', 'act', 'droplets']]]],
+  organize: [['rotateG', [['rotL', 'act', 'rotate-ccw'], ['rotR', 'act', 'rotate-cw'], ['crop', 'act', 'crop']]], ['pages', [['blank', 'act', 'file-plus'], ['merge', 'act', 'combine'], ['picsPdf', 'act', 'images'], ['extract', 'act', 'file-output'], ['split', 'act', 'split'], ['dupPage', 'act', 'copy-plus'], ['delPage', 'act', 'trash-2']]], ['order', [['moveUp', 'act', 'arrow-up'], ['moveDown', 'act', 'arrow-down']]], ['marks', [['pageNum', 'act', 'hash'], ['watermark', 'act', 'droplets']]]],
   convert: [['exportTo', [['toImg', 'act', 'file-image'], ['toTxt', 'act', 'file-text']]], ['create', [['picsPdf', 'act', 'images']]], ['fileSize', [['shrink', 'act', 'file-down']]], ['ocr', [['ocrAct', 'act', 'scan-text']]]],
   protect: [['protect', [['lock', 'act', 'lock-keyhole'], ['cover', 'tool', 'eye-off'], ['sign', 'act', 'signature'], ['watermark', 'act', 'droplets'], ['stamp', 'act', 'stamp']]]],
   view: [['zoomG', [['zoomIn', 'act', 'zoom-in'], ['zoomOut', 'act', 'zoom-out'], ['actual', 'act', 'rectangle-horizontal'], ['fit', 'act', 'move-horizontal'], ['fitPage', 'act', 'maximize']]], ['panels', [['side', 'act', 'panel-left'], ['props', 'act', 'sliders-horizontal'], ['full', 'act', 'fullscreen'], ['themeAct', 'act', 'moon']]], ['find', [['find', 'act', 'search']]]],
   help: [['help', [['guide', 'act', 'circle-help'], ['keys', 'act', 'keyboard'], ['about', 'act', 'info'], ['install', 'act', 'monitor-down']]], ['cafe', [['cafe', 'act', 'coffee'], ['quickAct', 'act', 'message-circle'], ['mascotAct', 'act', 'smile']]]],
 };
-const TINT = { crop: '#c07a00', shrink: '#12803c', lock: '#b3131b', open: '#c07a00', save: '#b3131b', share: '#12803c', print: '#4b5d73', closeDoc: '#c0121b', newDoc: '#12803c', picsPdf: '#0f8577', merge: '#7a3fb0', extract: '#1f6fc4', toImg: '#0f8577', toTxt: '#1f6fc4', select: '#1f6fc4', hand: '#4b5d73', smartCopy: '#0f8577', edit: '#c0121b', text: '#1f6fc4', image: '#12803c', hl: '#b98600', ul: '#c0121b', st: '#c0121b', note: '#c07a00', pen: '#7a3fb0', sign: '#1f3fa8', cover: '#4b4b4b', find: '#1f6fc4', eraser: '#c2487d', stamp: '#c0121b', rotL: '#12803c', rotR: '#12803c', blank: '#1f6fc4', dupPage: '#7a3fb0', delPage: '#c0121b', moveUp: '#c07a00', moveDown: '#c07a00', pageNum: '#1f6fc4', watermark: '#0f7fa8', ocrAct: '#7a3fb0', themeAct: '#c07a00', about: '#1f6fc4', guide: '#c0121b', cafe: '#c97600', quickAct: '#0068ff', mascotAct: '#b98600', delAny: '#c0121b', cutAny: '#c07a00', clearColor: '#7a3fb0' };
-const FREE = ['open', 'newDoc', 'picsPdf', 'guide', 'keys', 'about', 'install', 'full', 'themeAct', 'cafe', 'quickAct', 'mascotAct'];
+const TINT = { split: '#c07a00', crop: '#c07a00', shrink: '#12803c', lock: '#b3131b', open: '#c07a00', save: '#b3131b', share: '#12803c', print: '#4b5d73', closeDoc: '#c0121b', newDoc: '#12803c', picsPdf: '#0f8577', merge: '#7a3fb0', extract: '#1f6fc4', toImg: '#0f8577', toTxt: '#1f6fc4', select: '#1f6fc4', hand: '#4b5d73', smartCopy: '#0f8577', edit: '#c0121b', text: '#1f6fc4', image: '#12803c', hl: '#b98600', ul: '#c0121b', st: '#c0121b', note: '#c07a00', pen: '#7a3fb0', sign: '#1f3fa8', cover: '#4b4b4b', find: '#1f6fc4', eraser: '#c2487d', stamp: '#c0121b', rotL: '#12803c', rotR: '#12803c', blank: '#1f6fc4', dupPage: '#7a3fb0', delPage: '#c0121b', moveUp: '#c07a00', moveDown: '#c07a00', pageNum: '#1f6fc4', watermark: '#0f7fa8', ocrAct: '#7a3fb0', themeAct: '#c07a00', about: '#1f6fc4', guide: '#c0121b', cafe: '#c97600', quickAct: '#0068ff', mascotAct: '#b98600', delAny: '#c0121b', cutAny: '#c07a00', clearColor: '#7a3fb0' };
+const FREE = ['merge', 'open', 'newDoc', 'picsPdf', 'guide', 'keys', 'about', 'install', 'full', 'themeAct', 'cafe', 'quickAct', 'mascotAct'];
 const labelOf = k => ({ side: 'pages', props: 'properties', undo: 'undo' }[k] || k);
 function labels(root) { root.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); root.querySelectorAll('[data-tip]').forEach(e => { e.title = t(e.dataset.tip); e.setAttribute('aria-label', e.title); }); }
 function showTab(k) {
-  if (!RIBBON[k]) k = 'home'; store.set('tab', k); const ic = (v, q) => h('span', { class: 'ic', style: '--c:' + (TINT[q] || '#4b5d73') }, h('i', { 'data-lucide': v })), need = q => !FREE.includes(q) && !S.pages.length;
+  if (!RIBBON[k]) k = 'home'; const ic = (v, q) => h('span', { class: 'ic', style: '--c:' + (TINT[q] || '#4b5d73') }, h('i', { 'data-lucide': v })), need = q => !FREE.includes(q) && !S.pages.length;
   const big = ([q, type, i, cls]) => h('button', { class: 'rb ' + (cls || ''), ['data-' + type]: q, 'data-tip': T[q + 'Tip'] ? q + 'Tip' : labelOf(q), 'data-doc': !FREE.includes(q), disabled: need(q) }, ic(i, q), h('span', { 'data-t': labelOf(q) }));
   const small = ([q, type, i]) => h('button', { class: 'sb lab', ['data-' + type]: q, 'data-tip': labelOf(q), 'data-doc': !FREE.includes(q), disabled: need(q) }, ic(i, q), h('span', { 'data-t': labelOf(q) }));
   $('#ribbon').replaceChildren(...RIBBON[k].map(([name, a, b]) => h('div', { class: 'grp' + (name.endsWith(' dup') ? ' dup' : '') }, h('div', {}, ...a.map(big), ...(b ? [h('div', { class: 'g2' }, ...b.map(small))] : [])), h('small', { 'data-t': name.split(' ')[0] }))));
-  $('#app').classList.remove('norib'); requestAnimationFrame(ribArrows);
+  $('#app').classList.remove('norib');
   $('#ribbon').scrollLeft = 0; labels($('#ribbon')); markTool(); icons();
-  $$('.tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === k); b.setAttribute('aria-selected', b.dataset.tab === k); });
+  $$('.tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === k); b.setAttribute('aria-expanded', b.dataset.tab === k); }); ribPlace();
 }
 /* Arrows tell that more tools are hidden to the side. */
 function ribArrows() { const e = $('#ribbon'), m = e.scrollWidth - e.clientWidth; $('#ribL').hidden = e.scrollLeft < 6; $('#ribR').hidden = e.scrollLeft > m - 6; }
 $('#ribbon').addEventListener('scroll', ribArrows, { passive: true }); new ResizeObserver(ribArrows).observe($('#ribbon'));
 for (const [q, d] of [['#ribL', -1], ['#ribR', 1]]) $(q).onclick = () => $('#ribbon').scrollBy({ left: d * $('#ribbon').clientWidth * .75, behavior: 'smooth' });
-function markTool() { $$('[data-tool]').forEach(b => { b.classList.toggle('on', b.dataset.tool === S.tool); b.setAttribute('aria-pressed', b.dataset.tool === S.tool); }); }
+/* The tools of a tab drop down below it and go away after use, at a click elsewhere, or when the mouse has left them for a while. */
+const RIB = { timer: 0, stay: ['zoomIn', 'zoomOut', 'rotL', 'rotR', 'moveUp', 'moveDown'] };
+function ribShut() { clearTimeout(RIB.timer); if ($('#app').classList.contains('norib')) return false; $('#app').classList.add('norib'); $$('.tab').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); }); return true; }
+function ribPlace() { const w = $('#ribwrap'), b = $('.tab.on'); if (b && !$('#app').classList.contains('norib')) { w.style.marginLeft = 0; w.style.marginLeft = clamp(b.getBoundingClientRect().left - 6, 0, Math.max(0, innerWidth - w.offsetWidth)) + 'px'; ribArrows(); } }
+addEventListener('resize', ribPlace);
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#ribwrap,.tab,#offMenu')) ribShut(); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dialog') && ribShut()) { e.preventDefault(); e.stopPropagation(); } }, true);
+for (const q of ['#ribwrap', '#tabs']) { $(q).addEventListener('pointerenter', () => clearTimeout(RIB.timer)); $(q).addEventListener('pointerleave', e => { clearTimeout(RIB.timer); if (e.pointerType === 'mouse') RIB.timer = setTimeout(() => { if (!$('#offMenu')) ribShut(); }, 1200); }); }
+/* With the tools folded away, this shows which one is in use. A click goes back to selecting text. */
+function nowTool() {
+  $('#now')?.remove(); if (S.tool === 'select' || !S.pages.length) return; const q = Object.values(RIBBON).flat().flatMap(g => [...g[1], ...(g[2] || [])]).find(x => x[0] === S.tool && x[1] === 'tool'); if (!q) return;
+  $('#tabs').append(h('button', { id: 'now', 'data-tip': 'nowTip', title: t('nowTip'), 'aria-label': t('nowTip'), onclick: () => setTool('select') }, h('i', { 'data-lucide': q[2] }), h('span', { 'data-t': labelOf(q[0]) }, t(labelOf(q[0]))), h('i', { 'data-lucide': 'x' }))); icons();
+}
+function markTool() { nowTool(); $$('[data-tool]').forEach(b => { b.classList.toggle('on', b.dataset.tool === S.tool); b.setAttribute('aria-pressed', b.dataset.tool === S.tool); }); }
 function buildRibbon() {
-  $('#tabs').append(...[['open', 'folder-open'], ['save', 'save'], ['share', 'share-2'], ['print', 'printer'], ['undo', 'undo-2'], ['redo', 'redo-2']].map(([k, ic]) => h('button', { class: 'sb', 'data-act': k, 'data-tip': k, 'data-doc': k !== 'open' }, h('i', { 'data-lucide': ic }))), h('i', { class: 'sep' }), ...Object.keys(RIBBON).map(k => h('button', { class: 'tab', role: 'tab', 'data-tab': k, 'data-t': 'tab_' + k, onclick: e => { const a = $('#app').classList; if (e.currentTarget.classList.contains('on') && !a.contains('norib')) return a.add('norib'); showTab(k); e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } })), h('button', { class: 'sb', id: 'ribTog', 'data-tip': 'ribTog', onclick: () => $('#app').classList.toggle('norib') }, h('i', { 'data-lucide': 'chevron-up' })));
-  showTab(store.get('tab', 'home'));
+  $('#qat').append(...[['open', 'folder-open'], ['save', 'save'], ['share', 'share-2'], ['print', 'printer'], ['undo', 'undo-2'], ['redo', 'redo-2']].map(([k, ic]) => h('button', { class: 'sb', 'data-act': k, 'data-tip': k, 'data-doc': k !== 'open' }, h('i', { 'data-lucide': ic })))); $('#tabs').append(...Object.keys(RIBBON).map(k => h('button', { class: 'tab', 'aria-expanded': 'false', 'data-tab': k, 'data-t': 'tab_' + k, onclick: e => { if (e.currentTarget.classList.contains('on')) return ribShut(); e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' }); showTab(k); } })));
   for (const [k, ic] of [['text', 'ic9'], ['hl', 'ic10'], ['image', 'ic3'], ['sign', 'ic6'], ['cover', 'ic4'], ['merge', 'ic8'], ['extract', 'ic1'], ['smartCopy', 'ic5']]) $('#feat').append(h('span', {}, h('img', { src: IMG[ic], alt: '' }), h('span', { 'data-t': k })));
   for (const q of ['#ribbon', '#tabs']) $(q).addEventListener('wheel', e => { if (!e.ctrlKey && Math.abs(e.deltaY) > Math.abs(e.deltaX)) $(q).scrollLeft += e.deltaY; }, { passive: true });
 }
@@ -2847,7 +2897,7 @@ const ACT = {
   install: async () => { if (installEvt) { const ev = installEvt; installEvt = null; ev.prompt(); if ((await ev.userChoice).outcome === 'accepted') store.set('installed', true); } else if (matchMedia('(display-mode:standalone)').matches || navigator.standalone) toast(t('installed')); else await dialog(t('install'), [h('p', {}, t(/iP(hone|ad|od)|Macintosh.*Mobile/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)) ? 'iosInstall' : 'howInstall'))], [['ok', true]]); },
 };
 const pick = id => { $(id).value = ''; $(id).click(); };
-$('#fPdf').onchange = e => openFile(e.target.files[0]); $('#fMerge').onchange = e => mergeFile(e.target.files[0]);
+$('#fPdf').onchange = e => openFile(e.target.files[0]); $('#fMerge').onchange = e => mergeFiles([...e.target.files]);
 $('#fPics').onchange = e => addPictures([...e.target.files]);
 $('#fImg').onchange = async e => { try { putImage(await imageFrom(e.target.files[0]), .5); } catch (x) { toast(x.message, true); } };
 document.addEventListener('click', e => {
@@ -2855,13 +2905,14 @@ document.addEventListener('click', e => {
   if (!e.target.closest('.menuwrap')) { $('#langMenu').hidden = true; $('#btnLang').setAttribute('aria-expanded', 'false'); }
   if (!b || b.disabled) return;
   if (b.dataset.tool) { setTool(b.dataset.tool); if (DRAW.includes(b.dataset.tool) && b.dataset.tool !== 'eraser') showProps(); if (['select', 'edit'].includes(b.dataset.tool)) offerOcr(S.pages[S.cur]); } else ACT[b.dataset.act]();
+  if (b.closest('#ribwrap') && !RIB.stay.includes(b.dataset.act) && !$('#offMenu')) ribShut();
 });
 /* Keep the text selection alive while a toolbar button is pressed. */
 for (const q of ['#ribwrap', '#tabs']) $(q).addEventListener('mousedown', e => e.preventDefault());
 $$('#side .st').forEach(b => b.onclick = () => sideTab(b.dataset.st));
 $('#scrim').onclick = () => { $('#app').classList.remove('mside', 'mprops', 'mauto'); $('#scrim').hidden = true; };
 $('#btnLang').onclick = () => { const m = $('#langMenu'); m.hidden = !m.hidden; $('#btnLang').setAttribute('aria-expanded', !m.hidden); };
-$('#langMenu').onclick = e => { const b = e.target.closest('button'); if (b) { lang = b.dataset.lang; store.set('lang', lang); applyLang(); $('#langMenu').hidden = true; } };
+$('#langMenu').onclick = e => { const b = e.target.closest('button'); if (b) { lang = b.dataset.lang; store.set('lang', lang); applyLang(); pageUi(); $('#langMenu').hidden = true; } };
 function setTheme(v) {
   document.documentElement.dataset.theme = v; store.set('theme', v); document.documentElement.style.setProperty('--bgimg', `url(${v === 'dark' ? IMG.bgd : IMG.bgl})`);
   $('#btnTheme').replaceChildren(h('i', { 'data-lucide': v === 'dark' ? 'sun' : 'moon' })); icons();
@@ -2903,7 +2954,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('dragover', e => { if (dragId) return; e.preventDefault(); $('#drop').classList.add('over'); });
 document.addEventListener('dragleave', e => { if (!e.relatedTarget) $('#drop').classList.remove('over'); });
 document.addEventListener('drop', async e => {
-  e.preventDefault(); $('#drop').classList.remove('over'); const f = e.dataTransfer.files[0]; if (!f) return;
+  e.preventDefault(); $('#drop').classList.remove('over'); const f = e.dataTransfer.files[0]; if (!f) return; const many = [...e.dataTransfer.files].filter(q => /\.pdf$/i.test(q.name)); if (many.length > 1) return mergeFiles(many);
   if (f.type.startsWith('image/') && S.pages.length) { const el = e.target.closest?.('.page'), p = el ? pageOf(el._id) : S.pages[S.cur], at = el && clientToDisp(p, e.clientX, e.clientY); try { putImage(await imageFrom(f), .5, p, at); } catch (x) { toast(x.message, true); } } else openFile(f);
 });
 
